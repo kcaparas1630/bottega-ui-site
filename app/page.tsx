@@ -6,31 +6,8 @@ import {
   Receipts,
   StatesDemo,
 } from "./_home/promise-demos";
+import { readReceipts } from "./_home/receipts";
 import { StartBuilding } from "./_home/start-building";
-
-const receipts = [
-  {
-    title: "181 component tests",
-    detail:
-      "From the last full test run: keyboard, focus and every state, most of them in a real browser",
-    value: "Passing",
-  },
-  {
-    title: "111 screenshot states",
-    detail: "Compared pixel for pixel on every change",
-    value: "Matching",
-  },
-  {
-    title: "Accessibility scans of every state",
-    detail: "axe, on every component, in every test run",
-    value: "0 violations",
-  },
-  {
-    title: "15 components in 8 families",
-    detail: "Version 0.1.0, published under the MIT licence",
-    value: "On npm",
-  },
-] as const;
 
 const limits = [
   {
@@ -91,6 +68,8 @@ const upgradeSteps = [
 ] as const;
 
 export default function Home() {
+  const receipts = readReceipts();
+
   return (
     <main>
       <SwitchHero />
@@ -190,9 +169,9 @@ export default function Home() {
               Receipts, not reviews.
             </h2>
             <p className="text-lg leading-relaxed font-medium text-timetable-grey">
-              No testimonials, no logos. These are the numbers for version
-              0.1.0, from the package&apos;s own checks, and anyone can run
-              them.
+              No testimonials, no logos. These are the numbers for version{" "}
+              {receipts.version}, from the package&apos;s own checks, and anyone
+              can run them.
             </p>
             <a
               href="https://github.com/kcaparas1630/bottega-ui"
@@ -201,7 +180,7 @@ export default function Home() {
               Read the tests on GitHub
             </a>
           </div>
-          <Receipts receipts={receipts} />
+          <Receipts receipts={receipts.rows} />
         </div>
       </section>
 
