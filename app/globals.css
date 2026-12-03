@@ -49,7 +49,7 @@ a:focus-visible {
 .hero-thumb {
   /* It stays white: no hover or pressed tint, so the slide is the only change. */
   background-color: var(--color-panel-white) !important;
-  transition: translate 1000ms linear !important;
+  transition: translate 750ms linear !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
