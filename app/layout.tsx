@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteFooter } from "./site-footer";
 import { SiteNavigation } from "./site-navigation";
+import { SmoothScroll } from "./smooth-scroll";
 
 export const metadata: Metadata = {
   title: "bottega-ui · We draw the line",
@@ -13,9 +14,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="antialiased">
       <body className="min-h-dvh bg-stone-ground font-house text-sign-ink">
-        <SiteNavigation />
-        {children}
-        <SiteFooter />
+        <SmoothScroll>
+          <SiteNavigation />
+          {children}
+          <SiteFooter />
+        </SmoothScroll>
       </body>
     </html>
   );

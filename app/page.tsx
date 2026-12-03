@@ -1,6 +1,7 @@
 import { CopyCommand } from "./copy-command";
 import { SwitchHero } from "./_home/switch-hero";
 import { PromiseDemo } from "./_home/promise-demo";
+import { HomeMotion } from "./_home/home-motion";
 import { ReceiptFigure } from "./_home/receipt-figure";
 import { readReceipts } from "./_home/receipts";
 import { componentCount } from "./docs/families";
@@ -94,13 +95,13 @@ export default function Home() {
       >
         <div className="grid max-w-6xl gap-14">
           <div className="grid gap-8">
-            <h2
+            <h2 data-reveal-item
               id="problem"
               className="max-w-4xl text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
             >
               Every app is starting to look the same.
             </h2>
-            <p className="max-w-[38rem] text-xl leading-relaxed font-medium text-timetable-grey">
+            <p data-reveal-item className="max-w-[38rem] text-xl leading-relaxed font-medium text-timetable-grey">
               The same neutral kit, the same default focus ring, the same
               generated landing page. Defaults are fine until they are
               everyone&apos;s. bottega-ui draws the line on the other side of
@@ -110,7 +111,7 @@ export default function Home() {
           <figure className="grid gap-5">
             <div aria-hidden="true" className="grid gap-4 md:grid-cols-3">
               {lookalikes.map((look) => (
-                <div
+                <div data-reveal-item
                   key={look.app}
                   className={`grid gap-3 border border-[#dedede] bg-white p-5 font-[Arial,sans-serif] shadow-[0_1px_3px_rgba(0,0,0,0.08)] ${look.radius}`}
                 >
@@ -126,7 +127,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <figcaption className="text-base font-bold text-timetable-grey">
+            <figcaption data-reveal-item className="text-base font-bold text-timetable-grey">
               Three made-up apps, three kits, one look.
             </figcaption>
           </figure>
@@ -143,7 +144,7 @@ export default function Home() {
               key={heading}
               className="grid items-center gap-10 lg:grid-cols-2 lg:gap-24"
             >
-              <div
+              <div data-reveal-item
                 className={`grid max-w-[34rem] gap-5 ${index % 2 === 1 ? "lg:order-2" : ""}`}
               >
                 <h2 className="text-[clamp(2.25rem,3.8vw,3.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance">
@@ -153,7 +154,7 @@ export default function Home() {
                   {body}
                 </p>
               </div>
-              <div className="rounded-panel bg-panel-white p-6 text-sign-ink md:p-10">
+              <div data-slide={index % 2 === 1 ? "left" : "right"} className="rounded-panel bg-panel-white p-6 text-sign-ink md:p-10">
                 <PromiseDemo name={demo} className={slot} />
               </div>
             </article>
@@ -168,23 +169,25 @@ export default function Home() {
         <div className="grid max-w-6xl gap-16">
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
             <div className="grid gap-5">
-              <h2
+              <h2 data-reveal-item
                 id="upgrade"
                 className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
               >
                 Upgrade, don&apos;t fork.
               </h2>
-              <p className="max-w-[38rem] text-xl leading-relaxed font-medium text-timetable-grey">
+              <p data-reveal-item className="max-w-[38rem] text-xl leading-relaxed font-medium text-timetable-grey">
                 Copy-paste kits hand you the code and leave you to keep it.
                 bottega-ui is a package: it keeps getting better in every app
                 at once.
               </p>
             </div>
-            <CodeBlock code={usage} label="Using bottega-ui" />
+            <div data-reveal-item className="min-w-0">
+              <CodeBlock code={usage} label="Using bottega-ui" />
+            </div>
           </div>
           <ol className="grid gap-10 lg:grid-cols-3 lg:gap-8">
             {upgradeSteps.map((step) => (
-              <li
+              <li data-reveal-item
                 key={step.heading}
                 className="grid content-start gap-4 border-t-2 border-sign-ink pt-6"
               >
@@ -203,19 +206,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section
+      <section data-sweep
         aria-labelledby="receipts"
         className="bg-line-yellow px-9 py-28 md:px-[88px]"
       >
         <div className="grid max-w-6xl gap-16">
           <div className="grid max-w-[44rem] gap-5">
-            <h2
+            <h2 data-reveal-item
               id="receipts"
               className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
             >
               Receipts, not reviews.
             </h2>
-            <p className="text-xl leading-relaxed font-medium text-sign-ink/80">
+            <p data-reveal-item className="text-xl leading-relaxed font-medium text-sign-ink/80">
               No testimonials, no logos. These are the numbers for version{" "}
               {receipts.version}, from the package&apos;s own checks, and anyone
               can run them.
@@ -223,7 +226,7 @@ export default function Home() {
           </div>
           <dl className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {receipts.rows.map((row) => (
-              <div
+              <div data-reveal-item
                 key={row.title}
                 className="grid content-start gap-3 border-t-2 border-sign-ink pt-5"
               >
@@ -253,13 +256,13 @@ export default function Home() {
       <section aria-labelledby="scope" className="px-9 pt-32 pb-24 md:px-[88px]">
         <div className="grid max-w-6xl gap-12">
           <div className="grid max-w-[44rem] gap-5">
-            <h2
+            <h2 data-reveal-item
               id="scope"
               className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
             >
               What it isn&apos;t.
             </h2>
-            <p className="text-xl leading-relaxed font-medium text-timetable-grey">
+            <p data-reveal-item className="text-xl leading-relaxed font-medium text-timetable-grey">
               Not a big neutral kit. {componentCount} components, each designed to the
               last state, rather than fifty you restyle.
             </p>
@@ -267,10 +270,10 @@ export default function Home() {
           <dl className="grid max-w-5xl gap-y-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-x-16">
             {limits.map((limit) => (
               <div key={limit.title} className="contents">
-                <dt className="text-[clamp(1.5rem,2.4vw,2rem)] leading-tight font-extrabold tracking-[-0.02em] text-balance">
+                <dt data-reveal-item className="text-[clamp(1.5rem,2.4vw,2rem)] leading-tight font-extrabold tracking-[-0.02em] text-balance">
                   {limit.title}
                 </dt>
-                <dd className="-mt-5 text-lg leading-relaxed font-medium text-timetable-grey md:mt-0">
+                <dd data-reveal-item className="-mt-5 text-lg leading-relaxed font-medium text-timetable-grey md:mt-0">
                   {limit.detail}
                 </dd>
               </div>
@@ -284,13 +287,13 @@ export default function Home() {
         className="mt-16 bg-sign-ink text-panel-white"
       >
         <div className="grid justify-items-start gap-10 px-9 pt-28 pb-24 md:px-[88px] md:pt-36">
-          <h2
+          <h2 data-split-lines
             id="close"
             className="max-w-5xl text-[clamp(3rem,6.5vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em] text-balance"
           >
             Are you ready to make it yours?
           </h2>
-          <div className="flex flex-wrap items-center gap-3.5">
+          <div data-reveal-item className="flex flex-wrap items-center gap-3.5">
             <StartBuilding />
             <CopyCommand
               command="npm install bottega-ui"
@@ -300,6 +303,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <HomeMotion />
     </main>
   );
 }

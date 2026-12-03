@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useRef } from "react";
 import { useNear } from "../_shared/use-near";
 
 function Waiting({ text }: { text: string }) {
@@ -29,7 +30,8 @@ export function CompositionSlot({
 }: {
   name: keyof typeof compositions;
 }) {
-  const [slot, near] = useNear<HTMLDivElement>("100%");
+  const slot = useRef<HTMLDivElement>(null);
+  const near = useNear(slot, "100%");
 
   const Composition = compositions[name];
 

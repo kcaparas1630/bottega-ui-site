@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useRef } from "react";
 import { useNear } from "../_shared/use-near";
 
 const demos = {
@@ -29,7 +30,8 @@ export function PromiseDemo({
   name: PromiseDemoName;
   className: string;
 }) {
-  const [slot, near] = useNear<HTMLDivElement>("600px");
+  const slot = useRef<HTMLDivElement>(null);
+  const near = useNear(slot, "600px");
 
   const Demo = demos[name];
 

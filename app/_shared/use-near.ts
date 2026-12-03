@@ -1,15 +1,15 @@
 "use client";
 
-import { type RefObject, useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useState } from "react";
 
 /**
  * Whether the element has come within `margin` of the viewport. It turns true
  * once and stays true, so whatever it gates loads once and is never torn down.
  */
-export function useNear<T extends HTMLElement>(
+export function useNear(
+  element: RefObject<HTMLElement | null>,
   margin: string,
-): [RefObject<T | null>, boolean] {
-  const element = useRef<T>(null);
+): boolean {
   const [near, setNear] = useState(false);
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export function useNear<T extends HTMLElement>(
     return () => {
       watcher.disconnect();
     };
-  }, [margin]);
+  }, [element, margin]);
 
-  return [element, near];
+  return near;
 }
