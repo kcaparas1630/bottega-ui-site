@@ -8,7 +8,7 @@ import { loadMotion, prefersStillness } from "./_shared/motion";
  * Pages that scroll smoothly. Others keep native scrolling, because a smoothed
  * page is moved by a transform, which stops their sticky panels sticking.
  */
-const smoothPages = new Set(["/"]);
+const smoothPages = new Set(["/", "/about"]);
 
 /**
  * Wraps the whole site in the two elements ScrollSmoother needs, and turns
