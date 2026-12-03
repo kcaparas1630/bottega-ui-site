@@ -96,6 +96,13 @@ export function MobileMenu({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const sheet = useRef<HTMLDialogElement>(null);
+  const floating = useRef<HTMLButtonElement>(null);
+
+  // The floating button lives in the top layer, above everything on the page.
+  useEffect(() => {
+    const button = floating.current;
+    if (button && !button.matches(":popover-open")) button.showPopover();
+  }, []);
   const drag = useRef<{ y: number; time: number; down: number } | null>(null);
 
   useEffect(() => {
@@ -159,7 +166,9 @@ export function MobileMenu({
         type="button"
         aria-label="Menu"
         aria-haspopup="dialog"
-        className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 grid size-14 sm:hidden place-items-center rounded-full border-2 border-panel-white bg-sign-ink text-panel-white shadow-[0_6px_18px_rgb(23_23_21/0.3)] focus-visible:focus-ring"
+        ref={floating}
+        popover="manual"
+        className="fixed top-auto right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-auto m-0 grid size-14 overflow-visible p-0 sm:hidden place-items-center rounded-full border-2 border-panel-white bg-sign-ink text-panel-white shadow-[0_6px_18px_rgb(23_23_21/0.3)] focus-visible:focus-ring"
         onClick={() => {
           setQuery("");
           setOpen(true);

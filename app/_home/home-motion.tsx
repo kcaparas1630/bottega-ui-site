@@ -7,8 +7,6 @@ import { loadMotion, prefersStillness } from "../_shared/motion";
  * The home page's scroll choreography, attached to marks in the page's markup:
  *
  * - `data-hero-copy` lifts and fades as the hero scrolls away.
- * - `data-rise` (the hero's actions on phones) rises from below the screen
- *   with the scroll.
  * - `data-reveal-item` settles up as it enters; items entering together
  *   follow one another.
  * - `data-slide="left" | "right"` (the promise demos) slides in from that
@@ -42,23 +40,6 @@ export function HomeMotion() {
             },
           });
         }
-        // On phones the hero's actions sit below the checkout; they rise
-        // from below the screen into place as the visitor scrolls to them.
-        for (const rising of gsap.utils.toArray<HTMLElement>("[data-rise]")) {
-          gsap.from(rising, {
-            y: () => window.innerHeight * 0.6,
-            opacity: 0,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: rising,
-              start: "top bottom",
-              end: "clamp(top 60%)",
-              scrub: 0.6,
-              invalidateOnRefresh: true,
-            },
-          });
-        }
-
         const items = gsap.utils.toArray<HTMLElement>("[data-reveal-item]");
         gsap.set(items, { opacity: 0, y: 40 });
         ScrollTrigger.batch(items, {
