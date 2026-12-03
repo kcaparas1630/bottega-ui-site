@@ -131,14 +131,14 @@ export function SwitchHero({ version }: { version: string }) {
       >
         <div
           data-hero-copy
-          className="grid gap-x-12 gap-y-8 pt-9 pb-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-7 lg:pt-10">
+          className="grid gap-x-12 gap-y-6 pt-6 pb-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-7 lg:pt-10 lg:pb-10">
           <h1
             id="claim"
             className="text-[clamp(3.5rem,7.4vw,6rem)] leading-[0.88] font-extrabold tracking-[-0.04em] text-balance lg:col-span-2"
           >
             We draw the line.
           </h1>
-          <div className="grid max-w-[40rem] content-start gap-6">
+          <div className="grid max-w-[40rem] content-start gap-4 lg:gap-6">
             <p className="text-[clamp(1.375rem,2.2vw,1.875rem)] leading-tight font-bold tracking-[-0.015em] text-panel-white/70">
               Between default and designed.
             </p>
@@ -151,7 +151,7 @@ export function SwitchHero({ version }: { version: string }) {
             </div>
           </div>
           <div
-            className="relative grid justify-items-start gap-5 [--sw:13rem] lg:w-(--sw) lg:self-center lg:[--sw:clamp(14rem,26vw,24rem)]"
+            className="relative grid justify-items-start gap-3 [--sw:11rem] lg:gap-5 lg:w-(--sw) lg:self-center lg:[--sw:clamp(14rem,26vw,24rem)]"
             onPointerEnter={preload}
             onFocus={preload}
           >
@@ -204,7 +204,7 @@ export function SwitchHero({ version }: { version: string }) {
       <div className="relative px-6 md:px-14">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-24 bg-sign-ink md:h-28"
+          className="absolute inset-x-0 -top-px h-24 bg-sign-ink md:h-28"
         />
         <div
           data-hero-window

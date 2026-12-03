@@ -6,8 +6,7 @@ import { loadMotion, prefersStillness } from "../_shared/motion";
 /**
  * The home page's scroll choreography, attached to marks in the page's markup:
  *
- * - `data-hero-copy` lifts and fades as the hero scrolls away, while
- *   `data-hero-window` (the checkout) rises to meet it.
+ * - `data-hero-copy` lifts and fades as the hero scrolls away.
  * - `data-rise` (the hero's actions on phones) rises from below the screen
  *   with the scroll.
  * - `data-reveal-item` settles up as it enters; items entering together
@@ -43,20 +42,6 @@ export function HomeMotion() {
             },
           });
         }
-        const checkout = document.querySelector("[data-hero-window]");
-        if (checkout) {
-          gsap.from(checkout, {
-            y: 32,
-            ease: "none",
-            scrollTrigger: {
-              trigger: checkout,
-              start: "top bottom",
-              end: "top 30%",
-              scrub: 0.6,
-            },
-          });
-        }
-
         // On phones the hero's actions sit below the checkout; they rise
         // from below the screen into place as the visitor scrolls to them.
         for (const rising of gsap.utils.toArray<HTMLElement>("[data-rise]")) {
