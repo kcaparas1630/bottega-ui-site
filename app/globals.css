@@ -40,3 +40,42 @@ a:focus-visible {
     0 0 0 3px var(--color-panel-white),
     0 0 0 6px var(--color-sign-ink);
 }
+
+/* The hero switch's thumb stretching as it leaves and settling as it lands.
+   It changes only scale, so the switch's own travel (translate) is untouched.
+   Two names, so each flip starts the animation again. */
+@keyframes thumb-stretch-on {
+  0% {
+    scale: 1 1;
+  }
+  28% {
+    scale: 1.22 0.92;
+  }
+  62% {
+    scale: 0.95 1.04;
+  }
+  82% {
+    scale: 1.02 0.99;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+
+@keyframes thumb-stretch-off {
+  0% {
+    scale: 1 1;
+  }
+  28% {
+    scale: 1.22 0.92;
+  }
+  62% {
+    scale: 0.95 1.04;
+  }
+  82% {
+    scale: 1.02 0.99;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
