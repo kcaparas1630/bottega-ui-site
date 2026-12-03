@@ -83,10 +83,10 @@ export function HomeMotion() {
             gsap.to(entering, {
               opacity: 1,
               y: 0,
-              delay: 0.08,
-              duration: 0.9,
-              ease: "power3.out",
-              stagger: 0.12,
+              delay: 0.05,
+              duration: 1.3,
+              ease: "expo.out",
+              stagger: 0.1,
               overwrite: true,
             });
           },
@@ -105,9 +105,9 @@ export function HomeMotion() {
                 x: wide ? (fromLeft ? -96 : 96) : 0,
                 y: wide ? 0 : 48,
                 opacity: 0,
-                duration: 1.1,
-                delay: 0.15,
-                ease: "power3.out",
+                duration: 1.5,
+                delay: 0.1,
+                ease: "expo.out",
                 scrollTrigger: { trigger: panel, start: "top 85%", once: true },
               });
             }
@@ -144,9 +144,9 @@ export function HomeMotion() {
             onSplit: (split) =>
               gsap.from(split.lines, {
                 yPercent: 110,
-                duration: 1,
-                delay: 0.1,
-                ease: "power4.out",
+                duration: 1.4,
+                delay: 0.05,
+                ease: "expo.out",
                 stagger: 0.14,
                 scrollTrigger: {
                   trigger: closing,

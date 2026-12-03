@@ -2,7 +2,8 @@
 
 import { Switch } from "bottega-ui";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { loadMotion, prefersStillness } from "../_shared/motion";
 import { firstOrder, type Order } from "./checkout-order";
 import { CopyCommand } from "../copy-command";
 import { DefaultCheckout } from "./default-checkout";
@@ -26,16 +27,24 @@ function HeroActions({ tone }: { tone: "stone" | "ink" }) {
 
 export function SwitchHero({ version }: { version: string }) {
   const [designed, setDesigned] = useState(false);
-  const [afterFlip, setAfterFlip] = useState(false);
+  // The designed checkout mounts, hidden, once its code has loaded, so both
+  // looks share one cell and the example never changes height on a flip.
+  const [designedLoaded, setDesignedLoaded] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
   const [order, setOrder] = useState<Order>(firstOrder);
   // A repeated import() is answered from the module cache, so this is cheap.
   const preload = () => {
-    void loadDesignedCheckout();
+    void loadDesignedCheckout().then(() => {
+      setDesignedLoaded(true);
+    });
   };
 
   useEffect(() => {
     const load = () => {
-      void loadDesignedCheckout();
+      void loadDesignedCheckout().then(() => {
+        setDesignedLoaded(true);
+      });
     };
     // Safari has no requestIdleCallback; a short timer stands in for it.
     if (typeof window.requestIdleCallback !== "function") {
@@ -51,9 +60,65 @@ export function SwitchHero({ version }: { version: string }) {
   }, []);
 
   const flip = (next: boolean) => {
-    setAfterFlip(true);
     setDesigned(next);
   };
+
+  // On a flip the outgoing look slides up and away, then the incoming one
+  // rises from below, piece by piece. Under reduced motion it simply swaps.
+  useLayoutEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    const root = stage.current;
+    if (!root || prefersStillness()) return;
+    const look = (name: string) =>
+      root.querySelector<HTMLElement>(`[data-look="${name}"]`);
+    const incoming = look(designed ? "designed" : "default");
+    const outgoing = look(designed ? "default" : "designed");
+
+    let cancelled = false;
+    let timeline: { progress: (value: number) => unknown; kill: () => void } | undefined;
+    void loadMotion().then(({ gsap }) => {
+      if (cancelled) return;
+      const swap = gsap.timeline();
+      if (outgoing) {
+        const leaving = outgoing.querySelectorAll("[data-settle]");
+        swap
+          .set(outgoing, { visibility: "visible" })
+          .to(leaving, {
+            y: -32,
+            autoAlpha: 0,
+            duration: 0.4,
+            ease: "power2.in",
+            stagger: 0.05,
+          })
+          .set(outgoing, { clearProps: "visibility" })
+          .set(leaving, { clearProps: "transform,opacity,visibility" });
+      }
+      if (incoming) {
+        swap.from(
+          incoming.querySelectorAll("[data-settle]"),
+          {
+            y: 56,
+            autoAlpha: 0,
+            duration: 1,
+            ease: "expo.out",
+            stagger: 0.1,
+            clearProps: "transform,opacity,visibility",
+          },
+          outgoing ? "-=0.15" : 0,
+        );
+      }
+      timeline = swap;
+    });
+
+    return () => {
+      cancelled = true;
+      timeline?.progress(1);
+      timeline?.kill();
+    };
+  }, [designed]);
 
   const word = (on: boolean) =>
     `cursor-pointer transition-colors duration-(--motion-quick) motion-reduce:transition-none ${on ? "text-panel-white" : "text-panel-white/35 hover:text-panel-white/60"}`;
@@ -139,7 +204,7 @@ export function SwitchHero({ version }: { version: string }) {
       <div className="relative px-6 md:px-14">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1/2 bg-sign-ink"
+          className="absolute inset-x-0 top-0 h-24 bg-sign-ink md:h-28"
         />
         <div
           data-hero-window
@@ -157,19 +222,22 @@ export function SwitchHero({ version }: { version: string }) {
                 : "This checkout, with a default kit"}
             </span>
           </div>
-          <div className="px-6 py-7 md:px-10 md:py-8">
-            {designed ? (
-              <DesignedCheckout
-                order={order}
-                onChange={setOrder}
-                afterFlip={afterFlip}
-              />
-            ) : (
-              <DefaultCheckout
-                order={order}
-                onChange={setOrder}
-                afterFlip={afterFlip}
-              />
+          <div ref={stage} className="grid px-6 py-7 md:px-10 md:py-8">
+            <div
+              data-look="default"
+              inert={designed}
+              className={`[grid-area:1/1] ${designed ? "invisible" : ""}`}
+            >
+              <DefaultCheckout order={order} onChange={setOrder} />
+            </div>
+            {(designed || designedLoaded) && (
+              <div
+                data-look="designed"
+                inert={!designed}
+                className={`[grid-area:1/1] ${designed ? "" : "invisible"}`}
+              >
+                <DesignedCheckout order={order} onChange={setOrder} />
+              </div>
             )}
           </div>
         </div>

@@ -28,8 +28,8 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       const smoother = ScrollSmoother.create({
         wrapper: "#smooth-wrapper",
         content: "#smooth-content",
-        smooth: 1.1,
-        smoothTouch: 0.1,
+        smooth: 1.4,
+        smoothTouch: 0.2,
       });
 
       const followInPageLink = (event: MouseEvent) => {
