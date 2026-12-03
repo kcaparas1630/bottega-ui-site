@@ -8,7 +8,7 @@ const links = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-sign-ink px-9 pb-12 text-panel-white md:px-[88px]">
+    <footer className="bg-sign-ink px-9 pb-28 text-panel-white lg:pb-12 md:px-[88px]">
       <div className="border-t-2 border-panel-white/15 pt-12">
         <div className="flex flex-wrap items-end justify-between gap-10">
           <div className="grid gap-3">

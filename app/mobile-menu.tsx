@@ -9,31 +9,31 @@ const heading = "px-3 pt-5 pb-1 text-sm font-bold text-timetable-grey";
 const row =
   "flex min-h-11 items-center rounded-control px-3 text-lg font-bold hover:bg-stone-ground focus-visible:focus-ring aria-[current=page]:bg-stone-ground";
 
-/** The panel icon: a frame with its left column marked off. */
-function PanelIcon() {
+/** Three lines, the usual mark for a menu. */
+function MenuIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6">
-      <rect
-        x="3"
-        y="4"
-        width="18"
-        height="16"
-        rx="2"
-        fill="none"
+      <path
+        d="M4 7h16M4 12h16M4 17h16"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="2.5"
       />
-      <path d="M9 4v16" stroke="currentColor" strokeWidth="2" />
     </svg>
   );
 }
 
+/** How far the sheet must be dragged down before letting go closes it. */
+const dragToClose = 120;
+/** A flick faster than this, in pixels per millisecond, closes it too. */
+const flickToClose = 0.6;
+
 /**
- * The one menu on small screens: an icon before the name opens a panel from
- * the left edge with every page of the site in it, under small headings. A
- * search field narrows the list, and the page the visitor is on is scrolled
- * into view. A round back arrow on the panel's edge closes it, as do Escape, a
- * tap outside and choosing a page.
+ * The one menu on small screens. A round button floats at the bottom right,
+ * so the header holds only the name, and opens a sheet that rises from the
+ * bottom with every page of the site in it, under small headings. A search
+ * field narrows the list, and the page the visitor is on is scrolled into
+ * view. Dragging the sheet down by its handle closes it, as do tapping the
+ * handle, Escape, a tap outside and choosing a page.
  */
 export function MobileMenu({
   destinations,
@@ -44,6 +44,7 @@ export function MobileMenu({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const sheet = useRef<HTMLDialogElement>(null);
+  const drag = useRef<{ y: number; time: number; down: number } | null>(null);
 
   useEffect(() => {
     const dialog = sheet.current;
@@ -61,6 +62,13 @@ export function MobileMenu({
     setOpen(false);
   };
 
+  const moveSheet = (down: number | null) => {
+    const dialog = sheet.current;
+    if (!dialog) return;
+    dialog.style.transition = down === null ? "" : "none";
+    dialog.style.translate = down === null ? "" : `0 ${down}px`;
+  };
+
   const wanted = query.trim().toLowerCase();
   const matches = (...words: string[]) =>
     words.some((word) => word.toLowerCase().includes(wanted));
@@ -76,24 +84,24 @@ export function MobileMenu({
     pages.length === 0 && !showGitHub && !showStart && components.length === 0;
 
   return (
-    <div className="-ml-2 mr-2 lg:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-label="Menu"
         aria-haspopup="dialog"
-        className="grid size-11 place-items-center rounded-control hover:bg-panel-white/10 focus-visible:focus-ring"
+        className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full border-2 border-panel-white bg-sign-ink text-panel-white shadow-[0_6px_18px_rgb(23_23_21/0.3)] focus-visible:focus-ring"
         onClick={() => {
           setQuery("");
           setOpen(true);
         }}
       >
-        <PanelIcon />
+        <MenuIcon />
       </button>
       <dialog
         ref={sheet}
         id="mobile-menu"
         aria-label="Menu"
-        className="menu-sheet fixed inset-y-0 right-auto left-0 m-0 h-dvh max-h-none w-[min(22rem,85vw)] max-w-none flex-col overflow-visible border-0 border-r-2 border-sign-ink bg-panel-white text-sign-ink open:flex"
+        className="menu-sheet fixed inset-x-0 top-auto bottom-0 m-0 h-[calc(100dvh-3.5rem)] max-h-none w-full max-w-none flex-col overflow-hidden rounded-t-[1.25rem] border-2 border-b-0 border-sign-ink bg-panel-white text-sign-ink open:flex"
         onClose={close}
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
@@ -102,20 +110,38 @@ export function MobileMenu({
         <button
           type="button"
           aria-label="Close menu"
-          autoFocus
-          className="absolute top-3 -right-[23px] z-10 grid size-11 place-items-center rounded-full border-2 border-sign-ink bg-panel-white text-sign-ink hover:bg-stone-ground focus-visible:focus-ring"
-          onClick={close}
+          className="flex h-8 w-full shrink-0 touch-none cursor-grab items-center justify-center focus-visible:focus-ring active:cursor-grabbing"
+          onClick={() => {
+            if (!drag.current || drag.current.down < 6) close();
+          }}
+          onPointerDown={(event) => {
+            drag.current = { y: event.clientY, time: event.timeStamp, down: 0 };
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={(event) => {
+            if (!drag.current) return;
+            drag.current.down = Math.max(0, event.clientY - drag.current.y);
+            moveSheet(drag.current.down);
+          }}
+          onPointerUp={(event) => {
+            const start = drag.current;
+            if (!start) return;
+            const speed =
+              start.down / Math.max(1, event.timeStamp - start.time);
+            moveSheet(null);
+            if (start.down > dragToClose || speed > flickToClose) close();
+            window.setTimeout(() => {
+              drag.current = null;
+            });
+          }}
+          onPointerCancel={() => {
+            drag.current = null;
+            moveSheet(null);
+          }}
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
-            <path
-              d="M15 5l-7 7 7 7"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-            />
-          </svg>
+          <span className="h-1.5 w-12 rounded-full bg-ahead-grey" />
         </button>
-        <div className="flex shrink-0 py-3 pr-8 pl-3">
+        <div className="flex shrink-0 px-3 pb-3">
           <input
             type="search"
             aria-label="Search the menu"

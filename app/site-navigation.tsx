@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { MobileMenu } from "./mobile-menu";
-import { destinations, NavLinks } from "./nav-links";
+import { NavLinks } from "./nav-links";
 
 export function SiteNavigation() {
   return (
@@ -15,7 +14,6 @@ export function SiteNavigation() {
         aria-label="Site"
         className="relative flex h-[72px] items-center px-6 text-[15px] font-bold md:px-14"
       >
-        <MobileMenu destinations={destinations} />
         <Link
           href="/"
           className="mr-auto inline-flex min-h-11 items-center text-xl font-extrabold tracking-[-0.02em]"
