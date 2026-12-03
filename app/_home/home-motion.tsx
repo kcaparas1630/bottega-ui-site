@@ -8,8 +8,11 @@ import { loadMotion, prefersStillness } from "../_shared/motion";
  *
  * - `data-hero-copy` lifts and fades as the hero scrolls away, while
  *   `data-hero-window` (the checkout) rises to meet it.
- * - `data-reveal-item` settles up as it enters; items entering together
- *   follow one another.
+ * - `data-rise` (the hero's actions on phones) rises from below the screen.
+ * - `data-reveal-item` settles up as it enters.
+ *
+ * Every entrance is scrubbed: it starts once the element is a fifth of the way
+ * into the screen and moves with the scroll, backwards too.
  * - `data-slide="left" | "right"` (the promise demos) slides in from that
  *   side on wide screens, and up on phones.
  * - `data-sweep` (the receipts) opens out from an inset as it arrives.
@@ -55,23 +58,40 @@ export function HomeMotion() {
           });
         }
 
-        const items = gsap.utils.toArray<HTMLElement>("[data-reveal-item]");
-        gsap.set(items, { opacity: 0, y: 40 });
-        ScrollTrigger.batch(items, {
-          start: "top 88%",
-          once: true,
-          onEnter: (entering) => {
-            gsap.to(entering, {
-              opacity: 1,
-              y: 0,
-              delay: 0.08,
-              duration: 0.9,
-              ease: "power3.out",
-              stagger: 0.12,
-              overwrite: true,
-            });
-          },
-        });
+        // On phones the hero's actions sit below the checkout; they rise
+        // from below the screen into place as the visitor scrolls to them.
+        for (const rising of gsap.utils.toArray<HTMLElement>("[data-rise]")) {
+          gsap.from(rising, {
+            y: () => window.innerHeight * 0.6,
+            opacity: 0,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: rising,
+              start: "top bottom",
+              end: "top 60%",
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+            },
+          });
+        }
+
+        // Each item follows the scroll: it starts once its top is a fifth of
+        // the way up the screen and is in place by the middle.
+        for (const item of gsap.utils.toArray<HTMLElement>(
+          "[data-reveal-item]",
+        )) {
+          gsap.from(item, {
+            y: 56,
+            opacity: 0,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: item,
+              start: "clamp(top 80%)",
+              end: "clamp(top 50%)",
+              scrub: 0.6,
+            },
+          });
+        }
 
         const media = gsap.matchMedia();
         media.add(
@@ -83,13 +103,16 @@ export function HomeMotion() {
             )) {
               const fromLeft = panel.dataset.slide === "left";
               gsap.from(panel, {
-                x: wide ? (fromLeft ? -96 : 96) : 0,
-                y: wide ? 0 : 48,
+                x: wide ? (fromLeft ? -120 : 120) : 0,
+                y: wide ? 0 : 64,
                 opacity: 0,
-                duration: 1.1,
-                delay: 0.15,
-                ease: "power3.out",
-                scrollTrigger: { trigger: panel, start: "top 85%", once: true },
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: panel,
+                  start: "clamp(top 80%)",
+                  end: "clamp(top 45%)",
+                  scrub: 0.6,
+                },
               });
             }
           },
@@ -125,14 +148,13 @@ export function HomeMotion() {
             onSplit: (split) =>
               gsap.from(split.lines, {
                 yPercent: 110,
-                duration: 1,
-                delay: 0.1,
-                ease: "power4.out",
-                stagger: 0.14,
+                ease: "power2.out",
+                stagger: 0.2,
                 scrollTrigger: {
                   trigger: closing,
-                  start: "top 85%",
-                  once: true,
+                  start: "clamp(top 80%)",
+                  end: "clamp(top 45%)",
+                  scrub: 0.6,
                 },
               }),
           });

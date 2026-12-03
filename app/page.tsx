@@ -181,7 +181,7 @@ export default function Home() {
                 at once.
               </p>
             </div>
-            <div data-reveal-item>
+            <div data-reveal-item className="min-w-0">
               <CodeBlock code={usage} label="Using bottega-ui" />
             </div>
           </div>
@@ -225,14 +225,14 @@ export default function Home() {
             </p>
           </div>
           <dl className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {receipts.rows.map((row, place) => (
+            {receipts.rows.map((row) => (
               <div data-reveal-item
                 key={row.title}
                 className="grid content-start gap-3 border-t-2 border-sign-ink pt-5"
               >
                 <dt className="grid gap-2">
                   <span className="text-[clamp(4rem,7vw,6rem)] leading-[0.85] font-extrabold tracking-[-0.04em] tabular-nums">
-                    <ReceiptFigure figure={row.figure} delay={place * 0.15} />
+                    <ReceiptFigure figure={row.figure} />
                   </span>
                   <span className="text-lg leading-snug font-extrabold">
                     {row.title}

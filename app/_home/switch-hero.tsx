@@ -175,7 +175,7 @@ export function SwitchHero({ version }: { version: string }) {
         </div>
       </div>
 
-      <div className="px-6 pt-10 md:px-14 lg:hidden">
+      <div data-rise className="px-6 pt-10 md:px-14 lg:hidden">
         <HeroActions tone="stone" />
       </div>
     </>
