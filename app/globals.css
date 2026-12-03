@@ -93,3 +93,12 @@ a:focus-visible {
     transition: none;
   }
 }
+/* While the menu is open, a downward drag never reaches the page, so it can
+   only move the sheet and never pull the page to reload. */
+html:has(.menu-sheet[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.menu-sheet {
+  overscroll-behavior: none;
+}

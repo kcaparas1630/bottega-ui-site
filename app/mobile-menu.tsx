@@ -156,7 +156,7 @@ export function MobileMenu({
 
         <nav
           aria-label="All pages"
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t-2 border-sign-ink px-2 pb-6"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-none border-t-2 border-sign-ink px-2 pb-6"
         >
           {(pages.length > 0 || showGitHub) && (
             <>
