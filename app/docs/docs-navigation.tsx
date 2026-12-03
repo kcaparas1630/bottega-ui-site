@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { docsPages } from "./families";
 
 const [gettingStarted, ...familyPages] = docsPages;
@@ -53,81 +53,41 @@ function PageList({ pathname }: { pathname: string }) {
   );
 }
 
-function ContentsIcon() {
+/** The usual mark for showing and hiding a sidebar: a panel with its side column. */
+function SidebarIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="size-5">
-      <path
-        d="M3 5h14M3 10h14M3 15h9"
+      <rect
+        x="2.5"
+        y="3.5"
+        width="15"
+        height="13"
+        rx="2.5"
         stroke="currentColor"
-        strokeWidth="2.25"
-        strokeLinecap="round"
+        strokeWidth="2"
       />
+      <path d="M7.5 3.5v13" stroke="currentColor" strokeWidth="2" />
     </svg>
   );
 }
 
-function ChevronIcon() {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      aria-hidden="true"
-      className="size-4 shrink-0 text-panel-white/50"
-    >
-      <path
-        d="M8 5l5 5-5 5"
-        stroke="currentColor"
-        strokeWidth="2.25"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ChevronDownIcon() {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      aria-hidden="true"
-      className="ml-auto size-5 shrink-0 text-panel-white/70"
-    >
-      <path
-        d="M5 8l5 5 5-5"
-        stroke="currentColor"
-        strokeWidth="2.25"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="size-5">
-      <path
-        d="M5 5l10 10M15 5 5 15"
-        stroke="currentColor"
-        strokeWidth="2.25"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+const toggle =
+  "inline-flex size-12 items-center justify-center rounded-control border-2 border-sign-ink bg-panel-white text-sign-ink transition-colors duration-(--motion-quick) hover:bg-stone-ground focus-visible:focus-ring motion-reduce:transition-none";
 
 /**
- * The docs sidebar. From lg it sits beside the page and stays in view. On
- * smaller screens a slim ink bar under the header, which stays at the top of
- * the screen, names the current page and opens the same list in a drawer
- * from the left: a modal dialog, so focus stays in it,
- * and Escape, the close button, a tap outside or choosing a page closes it.
+ * The docs sidebar, shown and hidden with one icon button.
+ *
+ * From lg it sits beside the page and stays in view; the button at its top
+ * collapses it so the page takes the full width, and expands it again. On
+ * smaller screens the button floats at the bottom left of every docs page and
+ * opens the same list in a drawer from the left: a modal dialog, so focus
+ * stays in it, and the button in it, Escape, a tap outside or choosing a page
+ * closes it.
  */
 export function DocsNavigation() {
   const pathname = usePathname();
   const drawer = useRef<HTMLDialogElement>(null);
-  const current = docsPages.find((page) => page.href === pathname);
+  const [collapsed, setCollapsed] = useState(false);
 
   useEffect(() => {
     drawer.current?.close();
@@ -137,30 +97,37 @@ export function DocsNavigation() {
     <>
       <nav
         aria-label="Docs"
-        className="hidden lg:sticky lg:top-8 lg:block lg:self-start"
+        data-collapsed={collapsed}
+        className="hidden lg:sticky lg:top-8 lg:grid lg:gap-6 lg:self-start"
       >
-        <PageList pathname={pathname} />
-      </nav>
-
-      {/* On phones a slim ink bar joins the header and stays at the top of
-          the screen while reading: it names the current page and opens the
-          contents. */}
-      <div className="sticky top-0 z-30 -mx-6 -mt-10 bg-sign-ink text-panel-white md:-mx-14 lg:hidden">
         <button
           type="button"
-          aria-haspopup="dialog"
-          className="flex min-h-12 w-full items-center gap-3 border-t border-panel-white/15 px-6 text-left text-base font-bold transition-colors duration-(--motion-quick) hover:bg-panel-white/10 focus-visible:focus-ring motion-reduce:transition-none md:px-14"
+          aria-expanded={!collapsed}
+          aria-controls="docs-pages"
+          aria-label={collapsed ? "Show the contents" : "Hide the contents"}
+          className={toggle}
           onClick={() => {
-            drawer.current?.showModal();
+            setCollapsed(!collapsed);
           }}
         >
-          <ContentsIcon />
-          <span className="sr-only">Open the contents. </span>
-          <span className="text-panel-white/70">Docs</span> <ChevronIcon />{" "}
-          <span className="truncate">{current?.name ?? "Contents"}</span>
-          <ChevronDownIcon />
+          <SidebarIcon />
         </button>
-      </div>
+        <div id="docs-pages" hidden={collapsed}>
+          <PageList pathname={pathname} />
+        </div>
+      </nav>
+
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-label="Show the contents"
+        className={`${toggle} fixed bottom-4 left-4 z-30 lg:hidden`}
+        onClick={() => {
+          drawer.current?.showModal();
+        }}
+      >
+        <SidebarIcon />
+      </button>
 
       <dialog
         ref={drawer}
@@ -175,13 +142,13 @@ export function DocsNavigation() {
             <p className="text-lg font-extrabold">Contents</p>
             <button
               type="button"
-              aria-label="Close the contents"
-              className="inline-flex size-11 items-center justify-center rounded-control transition-colors duration-(--motion-quick) hover:bg-stone-ground focus-visible:focus-ring motion-reduce:transition-none"
+              aria-label="Hide the contents"
+              className={toggle}
               onClick={() => {
                 drawer.current?.close();
               }}
             >
-              <CloseIcon />
+              <SidebarIcon />
             </button>
           </div>
           <nav aria-label="Docs">
