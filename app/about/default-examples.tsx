@@ -1,0 +1,213 @@
+import type { ReactNode } from "react";
+
+/**
+ * The pictures beside the default side of the story, drawn in the same
+ * generated look as the page around them: glass cards, soft shadows and one
+ * accent colour.
+ */
+
+function Glass({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`rounded-2xl border border-white bg-white/70 shadow-[0_8px_30px_rgba(24,24,27,0.08)] backdrop-blur ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+function Example({ children }: { children: ReactNode }) {
+  return (
+    <div data-enter className="mx-auto w-full max-w-md text-left">
+      {children}
+    </div>
+  );
+}
+
+/** How long a site took before and after: one long bar and one very short one. */
+export function TimeExample() {
+  const rows = [
+    { label: "By hand", time: "Weeks", fill: "w-full bg-[#a1a1aa]" },
+    {
+      label: "With AI",
+      time: "Under an hour",
+      fill: "w-[4%] bg-linear-to-r from-[#2563eb] to-[#7c3aed]",
+    },
+  ];
+
+  return (
+    <Example>
+      <Glass className="grid gap-4 p-4 md:p-5">
+        {rows.map((row) => (
+          <div key={row.label} className="grid gap-1.5">
+            <p className="flex justify-between text-sm">
+              <span className="font-semibold">{row.label}</span>
+              <span className="text-[#52525b]">{row.time}</span>
+            </p>
+            <div className="h-2.5 rounded-full bg-[#f4f4f5]">
+              <div className={`h-full rounded-full ${row.fill}`} />
+            </div>
+          </div>
+        ))}
+      </Glass>
+    </Example>
+  );
+}
+
+/** One generated site in miniature: pill, headline, two buttons, three cards. */
+function MiniSite({ accent }: { accent: string }) {
+  return (
+    <Glass className="grid justify-items-center gap-1.5 p-2 md:gap-2 md:p-3">
+      <span
+        className="h-1.5 w-8 rounded-full opacity-40"
+        style={{ background: accent }}
+      />
+      <span className="h-2 w-full rounded-full bg-[#18181b]" />
+      <span className="h-2 w-2/3 rounded-full bg-[#18181b]" />
+      <span className="mt-0.5 flex gap-1">
+        <span
+          className="h-2.5 w-6 rounded-[4px]"
+          style={{ background: accent }}
+        />
+        <span className="h-2.5 w-6 rounded-[4px] border border-[#d4d4d8]" />
+      </span>
+      <span className="mt-1 grid w-full grid-cols-3 gap-1">
+        {[0, 1, 2].map((card) => (
+          <span
+            key={card}
+            className="grid gap-1 rounded-md border border-[#e4e4e7] bg-white p-1"
+          >
+            <span
+              className="size-2.5 rounded-[3px] opacity-70"
+              style={{ background: accent }}
+            />
+            <span className="h-1 rounded-full bg-[#e4e4e7]" />
+          </span>
+        ))}
+      </span>
+    </Glass>
+  );
+}
+
+/** Three sites that differ only in their accent colour. */
+export function SameSitesExample() {
+  return (
+    <Example>
+      <div aria-hidden="true" className="grid grid-cols-3 gap-2.5 md:gap-4">
+        <MiniSite accent="#2563eb" />
+        <MiniSite accent="#7c3aed" />
+        <MiniSite accent="#0d9488" />
+      </div>
+    </Example>
+  );
+}
+
+/** The three parts the story names, each labelled as what it is. */
+export function PartsExample() {
+  return (
+    <Example>
+      <div aria-hidden="true" className="grid justify-items-center gap-3">
+        <span className="rounded-full border border-[#e4e4e7] bg-white/70 px-3 py-1 text-[13px] font-medium text-[#3f3f46] shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+          The pill
+        </span>
+        <span className="flex gap-2">
+          <span className="rounded-xl bg-[#2563eb] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_8px_24px_rgba(37,99,235,0.35)]">
+            Button
+          </span>
+          <span className="rounded-xl border border-[#e4e4e7] bg-white/80 px-4 py-2 text-[13px] font-semibold">
+            Button
+          </span>
+        </span>
+        <span className="grid w-full max-w-xs grid-cols-3 gap-2">
+          {[0, 1, 2].map((card) => (
+            <Glass key={card} className="grid gap-1.5 p-2.5">
+              <span className="size-6 rounded-lg bg-linear-to-br from-[#eef2ff] to-[#ede9fe]" />
+              <span className="text-[13px] font-semibold">Card</span>
+            </Glass>
+          ))}
+        </span>
+      </div>
+    </Example>
+  );
+}
+
+function Tick({ done }: { done: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`grid size-5 shrink-0 place-items-center rounded-md border ${done ? "border-[#2563eb] bg-[#2563eb] text-white" : "border-[#d4d4d8] bg-white"}`}
+    >
+      {done && (
+        <svg
+          viewBox="0 0 12 12"
+          className="size-3"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          <path d="m2.500 6.500 2.500 2.500 4.500-5.500" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+/** The hard parts as a list nobody has ticked. */
+export function HardPartsExample() {
+  const parts = [
+    "Works with a keyboard",
+    "Works on a phone",
+    "Loads quickly",
+    "Makes sense to a first-time visitor",
+  ];
+
+  return (
+    <Example>
+      <Glass className="p-4 md:p-5">
+        <ul className="grid gap-2.5">
+          {parts.map((part) => (
+            <li key={part} className="flex items-center gap-3 text-[15px]">
+              <Tick done={false} />
+              {part}
+              <span className="sr-only"> (not done)</span>
+            </li>
+          ))}
+        </ul>
+      </Glass>
+    </Example>
+  );
+}
+
+/** The same list ticked off by hand, on one project and again on the next. */
+export function ByHandExample() {
+  const parts = ["Keyboard", "Phone", "Speed", "New visitors"];
+
+  return (
+    <Example>
+      <div className="grid grid-cols-2 gap-2.5 md:gap-4">
+        {["One project", "The next"].map((project) => (
+          <Glass key={project} className="grid gap-2.5 p-3 md:p-4">
+            <p className="text-[13px] font-semibold text-[#52525b]">
+              {project}
+            </p>
+            <ul className="grid gap-2">
+              {parts.map((part) => (
+                <li key={part} className="flex items-center gap-2 text-sm">
+                  <Tick done />
+                  {part}
+                  <span className="sr-only"> (done by hand)</span>
+                </li>
+              ))}
+            </ul>
+          </Glass>
+        ))}
+      </div>
+    </Example>
+  );
+}

@@ -4,6 +4,13 @@ import type { ReactNode } from "react";
 import { readReceipts } from "../_home/receipts";
 import { CopyCommand } from "../copy-command";
 import { AboutMotion } from "./about-motion";
+import {
+  ByHandExample,
+  HardPartsExample,
+  PartsExample,
+  SameSitesExample,
+  TimeExample,
+} from "./default-examples";
 import { MotionProof, StatesProof } from "./proofs";
 
 export const metadata: Metadata = {
@@ -34,7 +41,7 @@ function Panel({
   return (
     <section data-panel>
       <div
-        className={`sticky top-0 grid min-h-lvh content-center gap-10 px-6 py-16 md:px-14 ${className}`}
+        className={`sticky top-0 grid min-h-lvh content-center gap-8 px-6 py-12 md:gap-10 md:px-14 md:py-16 ${className}`}
       >
         {children}
       </div>
@@ -219,6 +226,7 @@ export default function About() {
               Then I built one with AI, and it took less than an hour. It felt
               like magic.
             </DefaultLine>
+            <TimeExample />
           </DefaultPanel>
 
           <DefaultPanel>
@@ -226,6 +234,7 @@ export default function About() {
               It kept feeling like magic until I noticed that my site looked
               like everyone else&apos;s magic site.
             </DefaultLine>
+            <SameSitesExample />
           </DefaultPanel>
 
           <DefaultPanel>
@@ -234,6 +243,7 @@ export default function About() {
               side by side, and the three cards with an icon in a rounded
               square, because AI designs from what it has already seen.
             </DefaultLine>
+            <PartsExample />
           </DefaultPanel>
 
           <DefaultPanel>
@@ -248,6 +258,7 @@ export default function About() {
               with a keyboard, on a phone, quickly, for someone who has never
               seen it.
             </DefaultLine>
+            <HardPartsExample />
           </DefaultPanel>
 
           <DefaultPanel>
@@ -255,6 +266,7 @@ export default function About() {
               At work I did those by hand on top of the same kit as everyone
               else, on one project and then again on the next.
             </DefaultLine>
+            <ByHandExample />
           </DefaultPanel>
         </div>
       </div>
