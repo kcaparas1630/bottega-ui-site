@@ -162,7 +162,7 @@ export function SwitchHero({ version }: { version: string }) {
               classNames={{
                 labelText: "sr-only",
                 label: "min-h-0 py-0",
-                line: "h-[calc(var(--sw)*0.52)] w-(--sw) border-0 bg-ahead-grey p-[calc(var(--sw)*0.04)] not-data-disabled:data-checked:bg-line-yellow duration-1000 ease-linear focus-visible:shadow-[0_0_0_4px_var(--color-sign-ink),0_0_0_8px_var(--color-panel-white)]",
+                line: "h-[calc(var(--sw)*0.52)] w-(--sw) border-0 bg-ahead-grey p-[calc(var(--sw)*0.04)] not-data-disabled:data-checked:bg-line-yellow focus-visible:shadow-[0_0_0_4px_var(--color-sign-ink),0_0_0_8px_var(--color-panel-white)]",
                 thumb:
                   "size-[calc(var(--sw)*0.44)] duration-1000 ease-linear data-checked:translate-x-[calc(var(--sw)*0.48)] data-checked:duration-1000 data-checked:ease-linear",
               }}
