@@ -147,6 +147,7 @@ export function MobileMenu({
   const matches = (...words: string[]) =>
     words.some((word) => word.toLowerCase().includes(wanted));
   const pages = [
+    { href: "/", label: "Home" },
     ...destinations.filter((destination) => destination.href !== "/docs"),
   ].filter((page) => matches(page.label));
   const showStart = matches("Getting started", "Docs", "Install");
@@ -262,7 +263,13 @@ export function MobileMenu({
                     <Link
                       href={page.href}
                       aria-current={
-                        pathname.startsWith(page.href) ? "page" : undefined
+                        (
+                          page.href === "/"
+                            ? pathname === "/"
+                            : pathname.startsWith(page.href)
+                        )
+                          ? "page"
+                          : undefined
                       }
                       className={row}
                       onClick={close}
