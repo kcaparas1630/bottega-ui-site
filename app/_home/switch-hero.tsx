@@ -64,7 +64,9 @@ export function SwitchHero({ version }: { version: string }) {
         aria-labelledby="claim"
         className="bg-sign-ink px-6 text-panel-white md:px-14"
       >
-        <div className="grid gap-x-12 gap-y-8 pt-9 pb-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-7 lg:pt-10">
+        <div
+          data-hero-copy
+          className="grid gap-x-12 gap-y-8 pt-9 pb-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-7 lg:pt-10">
           <h1
             id="claim"
             className="text-[clamp(3.5rem,7.4vw,6rem)] leading-[0.88] font-extrabold tracking-[-0.04em] text-balance lg:col-span-2"
@@ -139,7 +141,10 @@ export function SwitchHero({ version }: { version: string }) {
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-1/2 bg-sign-ink"
         />
-        <div className="relative overflow-hidden rounded-[10px] border-2 border-sign-ink bg-panel-white text-sign-ink">
+        <div
+          data-hero-window
+          className="relative overflow-hidden rounded-[10px] border-2 border-sign-ink bg-panel-white text-sign-ink"
+        >
           <div className="flex h-10 items-center justify-between border-b-2 border-disabled-fill px-4">
             <span className="flex gap-2" aria-hidden="true">
               <span className="size-3 rounded-full bg-disabled-fill" />

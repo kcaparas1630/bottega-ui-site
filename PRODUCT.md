@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js with the App Router and React Server Components, Tailwind CSS v4, Bun as the package manager, deployed on Vercel. GSAP drives the site's choreographed motion only: the scroll-driven parts, and the hero checkout settling in when its switch is flipped. It is fetched only when that motion first runs, never under reduced motion, and never enters the package. Chosen by the author.
+Next.js with the App Router and React Server Components, Tailwind CSS v4, Bun as the package manager, deployed on Vercel. GSAP drives the site's choreographed motion only: smooth scrolling, the scroll-driven parts, and the hero checkout settling in when its switch is flipped. It is fetched only when that motion first runs, never under reduced motion, and never enters the package. Chosen by the author.
 
 The site installs `bottega-ui` from npm (`npm install bottega-ui`, `bottega-ui/styles.css`) and upgrades it like any host app. It never imports the package's source. The package lives in its own repository, `kcaparas1630/bottega-ui`.
 
@@ -55,7 +55,7 @@ Capabilities:
 Constraints:
 
 - The site is built from the package's own components wherever one exists. It follows the package's house design language (DESIGN.md in `kcaparas1630/bottega-ui`).
-- Scroll-driven motion and smooth scrolling are switched off under reduced motion and on touch devices. Keyboard scrolling, find in page and anchor links keep working everywhere.
+- Scroll-driven motion runs on every device, phones included, and is switched off under reduced motion. Smooth scrolling runs on pages without sticky panels (the home page, later the about page), lightly on touch, and never under reduced motion. Keyboard scrolling, find in page and anchor links keep working everywhere.
 - The site follows the same factory rules as the package repo, shaped for a site: lint rules, real-browser tests, screenshot comparisons, accessibility scans of every page, and an AGENTS.md. Package-only rules (Changesets, the behaviour layer) do not apply.
 
 Open decisions:

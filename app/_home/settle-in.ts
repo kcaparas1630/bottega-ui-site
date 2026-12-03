@@ -15,8 +15,8 @@ function tokenSeconds(name: string, fallback: number) {
 
 /**
  * Settles a checkout's pieces in, one after another, when the hero's switch
- * flips to that look: each fades up 8px with the arrive timing, as the
- * product window's content swap does in DESIGN.md. GSAP is fetched only on
+ * flips to that look: after a short pause each fades up 16px, slower than
+ * the arrive timing so the change can be followed. GSAP is fetched only on
  * the first flip, and never under reduced motion, where the look simply
  * appears.
  */
@@ -36,10 +36,11 @@ export function useSettleIn(
       if (cancelled) return;
       tween = gsap.from(element.querySelectorAll("[data-settle]"), {
         opacity: 0,
-        y: 8,
-        duration: tokenSeconds("--motion-arrive", 0.26),
+        y: 16,
+        delay: 0.18,
+        duration: tokenSeconds("--motion-arrive", 0.26) * 2.6,
         ease: "power3.out",
-        stagger: tokenSeconds("--motion-quick", 0.12) / 2,
+        stagger: tokenSeconds("--motion-quick", 0.12),
         clearProps: "opacity,transform",
       });
     });
