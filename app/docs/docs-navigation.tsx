@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { docsPages } from "./families";
 
 const [gettingStarted, ...familyPages] = docsPages;
@@ -53,41 +53,42 @@ function PageList({ pathname }: { pathname: string }) {
   );
 }
 
-/** The usual mark for showing and hiding a sidebar: a panel with its side column. */
-function SidebarIcon() {
+function ContentsIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="size-5">
-      <rect
-        x="2.5"
-        y="3.5"
-        width="15"
-        height="13"
-        rx="2.5"
+      <path
+        d="M3 5h14M3 10h14M3 15h9"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="2.25"
+        strokeLinecap="round"
       />
-      <path d="M7.5 3.5v13" stroke="currentColor" strokeWidth="2" />
     </svg>
   );
 }
 
-const toggle =
-  "inline-flex size-12 items-center justify-center rounded-control border-2 border-sign-ink bg-panel-white text-sign-ink transition-colors duration-(--motion-quick) hover:bg-stone-ground focus-visible:focus-ring motion-reduce:transition-none";
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="size-5">
+      <path
+        d="M5 5l10 10M15 5 5 15"
+        stroke="currentColor"
+        strokeWidth="2.25"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 /**
- * The docs sidebar, shown and hidden with one icon button.
- *
- * From lg it sits beside the page and stays in view; the button at its top
- * collapses it so the page takes the full width, and expands it again. On
- * smaller screens the button floats at the bottom left of every docs page and
- * opens the same list in a drawer from the left: a modal dialog, so focus
- * stays in it, and the button in it, Escape, a tap outside or choosing a page
- * closes it.
+ * The docs sidebar. From lg it sits beside the page and stays in view. On
+ * smaller screens a Contents button names the current page and opens the
+ * same list in a drawer from the left: a modal dialog, so focus stays in it,
+ * and Escape, the close button, a tap outside or choosing a page closes it.
  */
 export function DocsNavigation() {
   const pathname = usePathname();
   const drawer = useRef<HTMLDialogElement>(null);
-  const [collapsed, setCollapsed] = useState(false);
+  const current = docsPages.find((page) => page.href === pathname);
 
   useEffect(() => {
     drawer.current?.close();
@@ -97,37 +98,29 @@ export function DocsNavigation() {
     <>
       <nav
         aria-label="Docs"
-        data-collapsed={collapsed}
-        className="hidden lg:sticky lg:top-8 lg:grid lg:gap-6 lg:self-start"
+        className="hidden lg:sticky lg:top-8 lg:block lg:self-start"
       >
-        <button
-          type="button"
-          aria-expanded={!collapsed}
-          aria-controls="docs-pages"
-          aria-label={collapsed ? "Show the contents" : "Hide the contents"}
-          className={toggle}
-          onClick={() => {
-            setCollapsed(!collapsed);
-          }}
-        >
-          <SidebarIcon />
-        </button>
-        <div id="docs-pages" hidden={collapsed}>
-          <PageList pathname={pathname} />
-        </div>
+        <PageList pathname={pathname} />
       </nav>
 
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        aria-label="Show the contents"
-        className={`${toggle} fixed bottom-4 left-4 z-30 lg:hidden`}
-        onClick={() => {
-          drawer.current?.showModal();
-        }}
-      >
-        <SidebarIcon />
-      </button>
+      <div className="border-b-2 border-disabled-fill pb-5 lg:hidden">
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          className="inline-flex min-h-12 items-center gap-3 rounded-control border-2 border-sign-ink bg-panel-white px-4 text-base font-bold text-sign-ink transition-colors duration-(--motion-quick) hover:bg-stone-ground focus-visible:focus-ring motion-reduce:transition-none"
+          onClick={() => {
+            drawer.current?.showModal();
+          }}
+        >
+          <ContentsIcon />
+          Contents{" "}
+          {current && (
+            <span className="font-medium text-timetable-grey">
+              {current.name}
+            </span>
+          )}
+        </button>
+      </div>
 
       <dialog
         ref={drawer}
@@ -142,13 +135,13 @@ export function DocsNavigation() {
             <p className="text-lg font-extrabold">Contents</p>
             <button
               type="button"
-              aria-label="Hide the contents"
-              className={toggle}
+              aria-label="Close the contents"
+              className="inline-flex size-11 items-center justify-center rounded-control transition-colors duration-(--motion-quick) hover:bg-stone-ground focus-visible:focus-ring motion-reduce:transition-none"
               onClick={() => {
                 drawer.current?.close();
               }}
             >
-              <SidebarIcon />
+              <CloseIcon />
             </button>
           </div>
           <nav aria-label="Docs">
