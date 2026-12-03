@@ -1,19 +1,11 @@
-import Link from "next/link";
+import { DocsPager } from "../docs-pager";
 import type { ReactNode } from "react";
-import {
-  familyHref,
-  familyOf,
-  neighboursOf,
-  type FamilySlug,
-} from "../families";
+import { familyHref, familyOf, type FamilySlug } from "../families";
 
 /*
  * The parts every family page is made of. Nothing here holds state, so the
  * server pages and the client specimen files can both use them.
  */
-
-const link =
-  "font-bold text-sign-ink underline decoration-2 underline-offset-4";
 
 const sectionHeading =
   "text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-extrabold tracking-[-0.03em] text-balance";
@@ -29,7 +21,6 @@ export function FamilyPage({
   children: ReactNode;
 }) {
   const family = familyOf(slug);
-  const { previous, next } = neighboursOf(slug);
 
   return (
     <div className="grid max-w-[52rem] gap-16">
@@ -44,34 +35,7 @@ export function FamilyPage({
 
       {children}
 
-      <nav
-        aria-label="Next and previous families"
-        className="grid gap-4 border-t-2 border-sign-ink pt-8 text-lg font-medium text-timetable-grey sm:grid-cols-2"
-      >
-        {previous ? (
-          <p>
-            Previous:{" "}
-            <Link href={familyHref(previous.slug)} className={link}>
-              {previous.name}
-            </Link>
-          </p>
-        ) : (
-          <p>
-            Previous:{" "}
-            <Link href="/docs" className={link}>
-              Getting started
-            </Link>
-          </p>
-        )}
-        {next && (
-          <p className="sm:text-right">
-            Next:{" "}
-            <Link href={familyHref(next.slug)} className={link}>
-              {next.name}
-            </Link>
-          </p>
-        )}
-      </nav>
+      <DocsPager href={familyHref(slug)} />
     </div>
   );
 }
@@ -109,7 +73,9 @@ export function Prose({ children }: { children: ReactNode }) {
 
 /** A name from the code, set in the code face inside running text. */
 export function Code({ children }: { children: ReactNode }) {
-  return <code className="font-mono text-[0.9em] text-sign-ink">{children}</code>;
+  return (
+    <code className="font-mono text-[0.9em] text-sign-ink">{children}</code>
+  );
 }
 
 /** The live states of a family, one under the other. */
@@ -252,10 +218,7 @@ export function KeyboardTable({ rows }: { rows: readonly KeyRow[] }) {
       </thead>
       <tbody>
         {rows.map((row, index) => (
-          <tr
-            key={index}
-            className="border-b-2 border-disabled-fill align-top"
-          >
+          <tr key={index} className="border-b-2 border-disabled-fill align-top">
             <th scope="row" className="py-4 pr-6 font-normal">
               <span className="flex flex-wrap gap-2">
                 {row.keys.map((key) => (

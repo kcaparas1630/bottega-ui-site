@@ -47,10 +47,10 @@ export default function ListPage() {
       intro={
         <>
           <p>
-            A list shows rows of information of the same kind, such as the
-            lines of an order or a person&apos;s saved addresses. Each ListRow
-            has a title, and may have a detail under it, a value at its end and
-            one action.
+            A list shows rows of information of the same kind, such as the lines
+            of an order or a person&apos;s saved addresses. Each ListRow has a
+            title, and may have a detail under it, a value at its end and one
+            action.
           </p>
           <p>
             Rows are separated by rules, never boxed into cards. A list with no
@@ -76,8 +76,8 @@ export default function ListPage() {
           </p>
           <p>
             Rows are not pressable themselves. Put the action in{" "}
-            <Code>action</Code>, usually a quiet Button, and mark the chosen
-            row with <Code>selected</Code>.
+            <Code>action</Code>, usually a quiet Button, and mark the chosen row
+            with <Code>selected</Code>.
           </p>
         </Prose>
         <CodeBlock code={usage} label="Using List and ListRow" />
@@ -95,7 +95,8 @@ export default function ListPage() {
             {
               name: "empty",
               type: "ReactNode",
-              description: "Required. Shown instead of the list when it has no rows.",
+              description:
+                "Required. Shown instead of the list when it has no rows.",
             },
             {
               name: "selectedName",
@@ -136,12 +137,14 @@ export default function ListPage() {
             {
               name: "action",
               type: "ReactNode",
-              description: "One control at the end of the row, usually a quiet Button.",
+              description:
+                "One control at the end of the row, usually a quiet Button.",
             },
             {
               name: "selected",
               type: "boolean",
-              description: "Marks the row selected, with the stone fill and the ink check.",
+              description:
+                "Marks the row selected, with the stone fill and the ink check.",
             },
             {
               name: "className",

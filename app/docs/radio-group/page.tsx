@@ -42,8 +42,8 @@ export default function RadioGroupPage() {
       intro={
         <>
           <p>
-            A radio group asks for exactly one choice from a short list, such
-            as a delivery speed. RadioGroup holds the legend, the help and the
+            A radio group asks for exactly one choice from a short list, such as
+            a delivery speed. RadioGroup holds the legend, the help and the
             error; each Radio inside it is one option, with its own label and
             optional help.
           </p>
@@ -91,7 +91,8 @@ export default function RadioGroupPage() {
             {
               name: "error",
               type: "ReactNode",
-              description: "Makes the group invalid and describes it with the message.",
+              description:
+                "Makes the group invalid and describes it with the message.",
             },
             {
               name: "value",
@@ -101,7 +102,8 @@ export default function RadioGroupPage() {
             {
               name: "defaultValue",
               type: "string",
-              description: "The value chosen at first, when the group holds it.",
+              description:
+                "The value chosen at first, when the group holds it.",
             },
             {
               name: "onValueChange",
@@ -111,7 +113,8 @@ export default function RadioGroupPage() {
             {
               name: "name",
               type: "string",
-              description: "Sends the chosen value with its form under this name.",
+              description:
+                "Sends the chosen value with its form under this name.",
             },
             {
               name: "required",
@@ -121,7 +124,8 @@ export default function RadioGroupPage() {
             {
               name: "disabled",
               type: "boolean",
-              description: "Disables every option, and takes the group out of the Tab order.",
+              description:
+                "Disables every option, and takes the group out of the Tab order.",
             },
             {
               name: "children",
@@ -151,7 +155,8 @@ export default function RadioGroupPage() {
             {
               name: "label",
               type: "ReactNode",
-              description: "Required. Names the option; pressing it chooses the option.",
+              description:
+                "Required. Names the option; pressing it chooses the option.",
             },
             {
               name: "help",
@@ -161,7 +166,8 @@ export default function RadioGroupPage() {
             {
               name: "disabled",
               type: "boolean",
-              description: "Disables this option alone. The arrow keys skip it.",
+              description:
+                "Disables this option alone. The arrow keys skip it.",
             },
             {
               name: "className",

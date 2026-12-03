@@ -8,11 +8,7 @@ function PlaceOrder() {
   const [placing, place] = useBusy(2400);
 
   return (
-    <Button
-      variant="primary"
-      loading={placing}
-      onClick={place}
-    >
+    <Button variant="primary" loading={placing} onClick={place}>
       Place order
     </Button>
   );

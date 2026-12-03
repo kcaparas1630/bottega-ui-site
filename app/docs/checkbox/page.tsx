@@ -37,8 +37,7 @@ export function Extras() {
   );
 }`;
 
-const classNamesType =
-  "{ root, label, box, mark, labelText, help, error }";
+const classNamesType = "{ root, label, box, mark, labelText, help, error }";
 
 export default function CheckboxPage() {
   return (
@@ -47,9 +46,9 @@ export default function CheckboxPage() {
       intro={
         <>
           <p>
-            A checkbox turns one thing on or off, such as gift wrap on an
-            order. CheckboxGroup gathers several under one legend, with shared
-            help, a shared error and the values chosen as one list.
+            A checkbox turns one thing on or off, such as gift wrap on an order.
+            CheckboxGroup gathers several under one legend, with shared help, a
+            shared error and the values chosen as one list.
           </p>
           <p>
             Use a checkbox when the choice is applied with the rest of a form.
@@ -61,14 +60,12 @@ export default function CheckboxPage() {
     >
       <DocSection id="states" heading="Every state">
         <TryIt>
-          Point at, Tab to and check any checkbox below. Hover and focus are
-          the component&apos;s own, and pressing the label checks the box too.
+          Point at, Tab to and check any checkbox below. Hover and focus are the
+          component&apos;s own, and pressing the label checks the box too.
         </TryIt>
         <h3 className="text-2xl leading-tight font-extrabold">Checkbox</h3>
         <CheckboxStates />
-        <h3 className="text-2xl leading-tight font-extrabold">
-          CheckboxGroup
-        </h3>
+        <h3 className="text-2xl leading-tight font-extrabold">CheckboxGroup</h3>
         <CheckboxGroupStates />
       </DocSection>
 
@@ -96,12 +93,14 @@ export default function CheckboxPage() {
             {
               name: "label",
               type: "ReactNode",
-              description: "Required. Names the checkbox; pressing it checks the box.",
+              description:
+                "Required. Names the checkbox; pressing it checks the box.",
             },
             {
               name: "help",
               type: "ReactNode",
-              description: "Help under the label, which describes the checkbox.",
+              description:
+                "Help under the label, which describes the checkbox.",
             },
             {
               name: "error",
@@ -116,7 +115,8 @@ export default function CheckboxPage() {
             {
               name: "defaultChecked",
               type: "boolean",
-              description: "Whether it starts checked, when the checkbox holds it.",
+              description:
+                "Whether it starts checked, when the checkbox holds it.",
             },
             {
               name: "onCheckedChange",
@@ -138,7 +138,8 @@ export default function CheckboxPage() {
             {
               name: "disabled",
               type: "boolean",
-              description: "Greys it, takes it out of the Tab order and stops it changing.",
+              description:
+                "Greys it, takes it out of the Tab order and stops it changing.",
             },
             {
               name: "required",
@@ -195,7 +196,8 @@ export default function CheckboxPage() {
             {
               name: "defaultValue",
               type: "string[]",
-              description: "The values checked at first, when the group holds them.",
+              description:
+                "The values checked at first, when the group holds them.",
             },
             {
               name: "onValueChange",

@@ -43,13 +43,13 @@ export default function CarouselPage() {
       intro={
         <>
           <p>
-            A carousel shows a row of slides, such as photos of one product,
-            one slide wide at a time. Slides scroll sideways and snap into
-            place, and a person moves through them with Previous and Next.
+            A carousel shows a row of slides, such as photos of one product, one
+            slide wide at a time. Slides scroll sideways and snap into place,
+            and a person moves through them with Previous and Next.
           </p>
           <p>
-            Its position is a sequence, so it carries the line: a stop for
-            each slide, yellow up to the current one. Slides change only when a
+            Its position is a sequence, so it carries the line: a stop for each
+            slide, yellow up to the current one. Slides change only when a
             person asks; nothing advances on a timer.
           </p>
         </>
@@ -99,7 +99,8 @@ export default function CarouselPage() {
             {
               name: "previousName",
               type: "string",
-              description: "Names the Previous button. “Previous slide” when left out.",
+              description:
+                "Names the Previous button. “Previous slide” when left out.",
             },
             {
               name: "nextName",
@@ -109,7 +110,8 @@ export default function CarouselPage() {
             {
               name: "slidesName",
               type: "string",
-              description: "Names the scrolling row of slides. “Slides” when left out.",
+              description:
+                "Names the scrolling row of slides. “Slides” when left out.",
             },
             {
               name: "positionName",
@@ -131,9 +133,9 @@ export default function CarouselPage() {
               type: "{ root, slides, slide, controls, previous, next, position, line, travelledLine, stop, positionText }",
               description: (
                 <>
-                  Classes for each part, each a string, except{" "}
-                  <Code>stop</Code>: a function given the stop&apos;s state and
-                  whether it is arriving, which returns its classes.
+                  Classes for each part, each a string, except <Code>stop</Code>
+                  : a function given the stop&apos;s state and whether it is
+                  arriving, which returns its classes.
                 </>
               ),
             },

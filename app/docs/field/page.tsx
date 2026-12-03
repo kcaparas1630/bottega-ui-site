@@ -171,9 +171,8 @@ export default function FieldPage() {
           component="Textarea"
           note={
             <>
-              Textarea also takes every prop of a{" "}
-              <Code>&lt;textarea&gt;</Code> element, including{" "}
-              <Code>ref</Code>.
+              Textarea also takes every prop of a <Code>&lt;textarea&gt;</Code>{" "}
+              element, including <Code>ref</Code>.
             </>
           }
           props={[
@@ -235,7 +234,8 @@ export default function FieldPage() {
             {
               name: "defaultValue",
               type: "string | null",
-              description: "The value chosen at first, when the select holds it.",
+              description:
+                "The value chosen at first, when the select holds it.",
             },
             {
               name: "onValueChange",

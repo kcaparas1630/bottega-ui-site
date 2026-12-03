@@ -73,13 +73,25 @@ export function familyOf(slug: FamilySlug): Family {
   return family;
 }
 
-/** The families either side of this one, for moving on without the menu. */
-export function neighboursOf(slug: FamilySlug) {
-  const index = families.findIndex((each) => each.slug === slug);
+/** Every docs page in reading order: Getting started, then each family. */
+export const docsPages: readonly { href: string; name: string }[] = [
+  { href: "/docs", name: "Getting started" },
+  ...families.map((family) => ({
+    href: familyHref(family.slug),
+    name: family.name,
+  })),
+];
+
+/** The docs pages either side of this one, for moving on without the sidebar. */
+export function pageNeighbours(href: string) {
+  const index = docsPages.findIndex((page) => page.href === href);
 
   return {
-    previous: index > 0 ? families[index - 1] : undefined,
-    next: index < families.length - 1 ? families[index + 1] : undefined,
+    previous: index > 0 ? docsPages[index - 1] : undefined,
+    next:
+      index >= 0 && index < docsPages.length - 1
+        ? docsPages[index + 1]
+        : undefined,
   };
 }
 
@@ -88,7 +100,7 @@ export function familyMetadata(slug: FamilySlug): Metadata {
 
   return {
     title: `${family.name} · bottega-ui`,
-    description: `${family.components}: every state, live. ${family.detail}`,
+    description: `${componentsOf(family)}: every state, live. ${family.detail}`,
   };
 }
 

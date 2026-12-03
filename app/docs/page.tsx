@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyCommand } from "../copy-command";
 import { CodeBlock } from "../code-block";
+import { DocsPager } from "./docs-pager";
 import { installedVersion } from "../_shared/installed-package";
 import { componentsOf, familyHref, families } from "./families";
 
@@ -66,8 +67,8 @@ export default function GettingStarted() {
           Getting started
         </h1>
         <p className="text-xl leading-relaxed font-medium text-timetable-grey">
-          bottega-ui needs React 19 or later and Tailwind CSS v4. It takes
-          three steps to install, and one command to upgrade.
+          bottega-ui needs React 19 or later and Tailwind CSS v4. It takes three
+          steps to install, and one command to upgrade.
         </p>
       </header>
 
@@ -91,19 +92,23 @@ export default function GettingStarted() {
 
       <Step id="use" heading="Use a component.">
         <p>
-          In the Next.js App Router, use the components from a file that
-          starts with <code className="font-mono text-sign-ink">&quot;use client&quot;</code>,
-          since they respond to the keyboard and the pointer.
+          In the Next.js App Router, use the components from a file that starts
+          with{" "}
+          <code className="font-mono text-sign-ink">
+            &quot;use client&quot;
+          </code>
+          , since they respond to the keyboard and the pointer.
         </p>
         <CodeBlock code={usage} label="Using a component" />
       </Step>
 
       <Step id="change" heading="Change how one looks.">
         <p>
-          Classes you pass in <code className="font-mono text-sign-ink">className</code>{" "}
-          win over the package&apos;s own. Components made of several parts
-          take <code className="font-mono text-sign-ink">classNames</code>,
-          with one entry for each part.
+          Classes you pass in{" "}
+          <code className="font-mono text-sign-ink">className</code> win over
+          the package&apos;s own. Components made of several parts take{" "}
+          <code className="font-mono text-sign-ink">classNames</code>, with one
+          entry for each part.
         </p>
         <CodeBlock code={overrides} label="Changing how a component looks" />
       </Step>
@@ -142,16 +147,13 @@ export default function GettingStarted() {
             What is in version {installedVersion()}
           </h2>
           <p className="max-w-[40rem] text-lg leading-relaxed font-medium text-timetable-grey">
-            Each family has a page with every state live, how to use it,
-            its props and what the keyboard does.
+            Each family has a page with every state live, how to use it, its
+            props and what the keyboard does.
           </p>
         </div>
         <ul className="grid gap-x-12 md:grid-cols-2">
           {families.map((family) => (
-            <li
-              key={family.slug}
-              className="border-b-2 border-disabled-fill"
-            >
+            <li key={family.slug} className="border-b-2 border-disabled-fill">
               <Link
                 href={familyHref(family.slug)}
                 className="grid gap-1 rounded-control py-5"
@@ -166,17 +168,9 @@ export default function GettingStarted() {
             </li>
           ))}
         </ul>
-        <p className="text-lg font-medium text-timetable-grey">
-          Back to{" "}
-          <Link
-            href="/"
-            className="font-bold text-sign-ink underline decoration-2 underline-offset-4"
-          >
-            the home page
-          </Link>
-          .
-        </p>
       </section>
+
+      <DocsPager href="/docs" />
     </div>
   );
 }
