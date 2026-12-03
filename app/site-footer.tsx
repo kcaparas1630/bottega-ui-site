@@ -1,0 +1,39 @@
+import Link from "next/link";
+
+const links = [
+  { href: "https://github.com/kcaparas1630/bottega-ui", label: "GitHub" },
+  { href: "https://www.npmjs.com/package/bottega-ui", label: "npm" },
+  { href: "/changelog", label: "Changelog" },
+];
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-sign-ink px-9 pb-12 text-panel-white md:px-[88px]">
+      <div className="border-t-2 border-panel-white/15 pt-12">
+        <div className="flex flex-wrap items-end justify-between gap-10">
+          <div className="grid gap-3">
+            <p className="text-[clamp(2rem,4vw,3.25rem)] leading-none font-extrabold tracking-[-0.035em]">
+              bottega-ui
+            </p>
+            <p className="text-base font-medium text-panel-white/70">
+              Made in the bottega. We draw the line between default and
+              designed.
+            </p>
+          </div>
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-base font-bold">
+            {links.map((link) => (
+              <li key={link.label}>
+                <Link
+                  href={link.href}
+                  className="text-panel-white/75 underline-offset-4 transition-colors duration-(--motion-quick) hover:text-panel-white hover:underline"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import { SiteFooter } from "./site-footer";
+import { SiteNavigation } from "./site-navigation";
+
+export const metadata: Metadata = {
+  title: "bottega-ui · We draw the line",
+  description:
+    "We draw the line between default and designed: accessible React components for Tailwind CSS v4, with motion built in.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className="antialiased">
+      <body className="min-h-dvh bg-stone-ground font-house text-sign-ink">
+        <SiteNavigation />
+        {children}
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}
