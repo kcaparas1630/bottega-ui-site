@@ -19,7 +19,8 @@ import { loadMotion, prefersStillness } from "../_shared/motion";
  * fit one screen is not held; it is read as it climbs instead.
  *
  * A `data-count` number counts up from 0 once, on a timer, when its panel
- * arrives. It does not follow the scroll.
+ * arrives, and a `data-example` picture plays once in the same way. Neither
+ * follows the scroll.
  *
  * Nothing runs backwards: scrolling back up leaves content in place, words
  * lit and the line drawn. It renders nothing. Without JavaScript, or under reduced motion,
@@ -41,6 +42,7 @@ export function AboutMotion() {
       const smallestScreen = probe.offsetHeight;
       probe.remove();
       const counted: { figure: HTMLElement; value: number }[] = [];
+      const armed: HTMLElement[] = [];
       /** Plays a paused animation as far as the scroll has ever reached. */
       const follow = (
         animation: gsap.core.Animation,
@@ -96,6 +98,24 @@ export function AboutMotion() {
               "top 75%",
               "top top",
             );
+          }
+
+          // Pictures wait in their starting state and play once, on their
+          // own clock, as the panel is about to land.
+          const examples = [
+            ...screen.querySelectorAll<HTMLElement>("[data-example]"),
+          ];
+          if (examples.length > 0) {
+            for (const example of examples) example.dataset.armed = "";
+            armed.push(...examples);
+            ScrollTrigger.create({
+              trigger: panel,
+              start: "top 15%",
+              once: true,
+              onEnter: () => {
+                for (const example of examples) example.dataset.play = "";
+              },
+            });
           }
 
           for (const figure of screen.querySelectorAll<HTMLElement>(
@@ -168,6 +188,10 @@ export function AboutMotion() {
         for (const panel of held) panel.style.height = "";
         for (const { figure, value } of counted) {
           figure.textContent = String(value);
+        }
+        for (const example of armed) {
+          delete example.dataset.armed;
+          delete example.dataset.play;
         }
       };
     });
