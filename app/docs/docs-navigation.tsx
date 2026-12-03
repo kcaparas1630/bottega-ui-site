@@ -66,6 +66,44 @@ function ContentsIcon() {
   );
 }
 
+function ChevronIcon() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+      className="size-4 shrink-0 text-panel-white/50"
+    >
+      <path
+        d="M8 5l5 5-5 5"
+        stroke="currentColor"
+        strokeWidth="2.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ChevronDownIcon() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+      className="ml-auto size-5 shrink-0 text-panel-white/70"
+    >
+      <path
+        d="M5 8l5 5 5-5"
+        stroke="currentColor"
+        strokeWidth="2.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function CloseIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="size-5">
@@ -81,8 +119,9 @@ function CloseIcon() {
 
 /**
  * The docs sidebar. From lg it sits beside the page and stays in view. On
- * smaller screens a Contents button names the current page and opens the
- * same list in a drawer from the left: a modal dialog, so focus stays in it,
+ * smaller screens a slim ink bar under the header, which stays at the top of
+ * the screen, names the current page and opens the same list in a drawer
+ * from the left: a modal dialog, so focus stays in it,
  * and Escape, the close button, a tap outside or choosing a page closes it.
  */
 export function DocsNavigation() {
@@ -103,22 +142,23 @@ export function DocsNavigation() {
         <PageList pathname={pathname} />
       </nav>
 
-      <div className="border-b-2 border-disabled-fill pb-5 lg:hidden">
+      {/* On phones a slim ink bar joins the header and stays at the top of
+          the screen while reading: it names the current page and opens the
+          contents. */}
+      <div className="sticky top-0 z-30 -mx-6 -mt-10 bg-sign-ink text-panel-white md:-mx-14 lg:hidden">
         <button
           type="button"
           aria-haspopup="dialog"
-          className="inline-flex min-h-12 items-center gap-3 rounded-control border-2 border-sign-ink bg-panel-white px-4 text-base font-bold text-sign-ink transition-colors duration-(--motion-quick) hover:bg-stone-ground focus-visible:focus-ring motion-reduce:transition-none"
+          className="flex min-h-12 w-full items-center gap-3 border-t border-panel-white/15 px-6 text-left text-base font-bold transition-colors duration-(--motion-quick) hover:bg-panel-white/10 focus-visible:focus-ring motion-reduce:transition-none md:px-14"
           onClick={() => {
             drawer.current?.showModal();
           }}
         >
           <ContentsIcon />
-          Contents{" "}
-          {current && (
-            <span className="font-medium text-timetable-grey">
-              {current.name}
-            </span>
-          )}
+          <span className="sr-only">Open the contents. </span>
+          <span className="text-panel-white/70">Docs</span> <ChevronIcon />{" "}
+          <span className="truncate">{current?.name ?? "Contents"}</span>
+          <ChevronDownIcon />
         </button>
       </div>
 
