@@ -1,9 +1,9 @@
-import Link from "next/link";
 
 const links = [
   { href: "https://github.com/kcaparas1630/bottega-ui", label: "GitHub" },
   { href: "https://www.npmjs.com/package/bottega-ui", label: "npm" },
   { href: "/changelog", label: "Changelog" },
+  { href: "/llms.txt", label: "llms.txt" },
 ];
 
 export function SiteFooter() {
@@ -23,12 +23,12 @@ export function SiteFooter() {
           <ul className="flex flex-wrap gap-x-6 gap-y-1 text-base font-bold">
             {links.map((link) => (
               <li key={link.label}>
-                <Link
+                <a
                   href={link.href}
-                  className="inline-flex min-h-11 items-center text-panel-white/75 underline-offset-4 transition-colors duration-(--motion-quick) hover:text-panel-white hover:underline"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center text-panel-white/75 underline-offset-4 transition-colors duration-(--motion-quick) hover:text-panel-white hover:underline"
                 >
                   {link.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

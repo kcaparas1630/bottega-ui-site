@@ -8,7 +8,7 @@ export function ComingSoon({
   summary: string;
 }) {
   return (
-    <main className="px-3 pt-24 pb-6 md:px-6">
+    <main id="content" className="px-3 pt-24 pb-6 md:px-6">
       <div className="grid min-h-[70dvh] content-center justify-items-start gap-6 rounded-panel bg-panel-white px-6 py-20 md:px-16">
         <h1 className="text-[clamp(3rem,7vw,6rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
           {title}

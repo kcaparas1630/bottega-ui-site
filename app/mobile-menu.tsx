@@ -2,7 +2,7 @@
 
 import { Button } from "bottega-ui";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function MobileMenu({
   destinations,
@@ -10,10 +10,37 @@ export function MobileMenu({
   destinations: readonly { href: string; label: string }[];
 }) {
   const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    };
+    const closeOutside = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !menu.current?.contains(event.target)
+      ) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
+  }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div ref={menu} className="md:hidden">
       <Button
+        ref={toggle}
         aria-expanded={open}
         aria-controls="mobile-destinations"
         className="min-h-11 px-4 py-1 text-sm"

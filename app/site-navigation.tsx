@@ -1,17 +1,16 @@
 import Link from "next/link";
 import { MobileMenu } from "./mobile-menu";
-
-const destinations = [
-  { href: "/about", label: "About" },
-  { href: "/docs", label: "Components" },
-  { href: "/compositions", label: "Compositions" },
-  { href: "/make-it-yours", label: "Make it yours" },
-  { href: "/changelog", label: "Changelog" },
-];
+import { destinations, NavLinks } from "./nav-links";
 
 export function SiteNavigation() {
   return (
     <header className="relative z-40 bg-sign-ink text-panel-white">
+      <a
+        href="#content"
+        className="absolute top-3 left-3 z-50 -translate-y-24 rounded-control bg-line-yellow px-4 py-3 text-base font-bold text-sign-ink focus-visible:translate-y-0"
+      >
+        Skip to content
+      </a>
       <nav
         aria-label="Site"
         className="relative flex h-[72px] items-center px-6 text-[15px] font-bold md:px-14"
@@ -22,18 +21,7 @@ export function SiteNavigation() {
         >
           bottega-ui
         </Link>
-        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex">
-          {destinations.map((destination) => (
-            <li key={destination.href}>
-              <Link
-                href={destination.href}
-                className="inline-flex min-h-11 items-center rounded-control px-3 text-panel-white/75 transition-colors duration-(--motion-quick) hover:text-panel-white"
-              >
-                {destination.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <NavLinks />
         <MobileMenu destinations={destinations} />
         <a
           href="https://github.com/kcaparas1630/bottega-ui"

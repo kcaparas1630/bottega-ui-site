@@ -1,8 +1,9 @@
-import { CopyCommand } from "./_home/copy-command";
+import { CopyCommand } from "./copy-command";
 import { SwitchHero } from "./_home/switch-hero";
 import { PromiseDemo } from "./_home/promise-demo";
 import { ReceiptFigure } from "./_home/receipt-figure";
 import { readReceipts } from "./_home/receipts";
+import { CodeBlock } from "./code-block";
 import { StartBuilding } from "./_home/start-building";
 
 const limits = [
@@ -14,16 +15,11 @@ const limits = [
   {
     title: "No dialog, popover or tooltip yet",
     detail:
-      "Overlays and navigation come in the next tranche: dialog, popover, tooltip, tabs, menu and more.",
+      "Overlays and navigation come in the next release: dialog, popover, tooltip, tabs, menu and more.",
   },
   {
     title: "React and Tailwind CSS v4 only",
     detail: "It assumes both and nothing more about your app.",
-  },
-  {
-    title: "A package, not copy-paste",
-    detail:
-      "You install it and upgrade it. Taking a component's source is the last resort, not the start.",
   },
 ] as const;
 
@@ -78,7 +74,7 @@ const upgradeSteps = [
   },
   {
     heading: "Eject one, when you must.",
-    body: "Props, class slots and tokens cover most changes. For the rest, you will be able to take one component's source and keep upgrading all the others. The registry that makes this one command is coming next.",
+    body: "Props and your own classes cover most changes. For the rest, you will be able to take one component's source and keep upgrading all the others. The registry that makes this one command is coming next.",
     command: null,
     label: null,
   },
@@ -88,7 +84,7 @@ export default function Home() {
   const receipts = readReceipts();
 
   return (
-    <main>
+    <main id="content">
       <SwitchHero />
 
       <section
@@ -99,7 +95,7 @@ export default function Home() {
           <div className="grid gap-8">
             <h2
               id="problem"
-              className="max-w-4xl text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
+              className="max-w-4xl text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
             >
               Every app is starting to look the same.
             </h2>
@@ -149,7 +145,7 @@ export default function Home() {
               <div
                 className={`grid max-w-[34rem] gap-5 ${index % 2 === 1 ? "lg:order-2" : ""}`}
               >
-                <h2 className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance">
+                <h2 className="text-[clamp(2.25rem,3.8vw,3.5rem)] leading-[0.95] font-extrabold tracking-[-0.035em] text-balance">
                   {heading}
                 </h2>
                 <p className="text-lg leading-relaxed font-medium text-panel-white/70">
@@ -173,7 +169,7 @@ export default function Home() {
             <div className="grid gap-5">
               <h2
                 id="upgrade"
-                className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]"
+                className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
               >
                 Upgrade, don&apos;t fork.
               </h2>
@@ -183,13 +179,7 @@ export default function Home() {
                 at once.
               </p>
             </div>
-            <pre
-              tabIndex={0}
-              aria-label="Using bottega-ui"
-              className="overflow-x-auto rounded-panel bg-sign-ink p-6 font-mono focus-visible:focus-ring text-[15px] leading-7 text-panel-white md:p-8"
-            >
-              <code>{usage}</code>
-            </pre>
+            <CodeBlock code={usage} label="Using bottega-ui" />
           </div>
           <ol className="grid gap-10 lg:grid-cols-3 lg:gap-8">
             {upgradeSteps.map((step) => (
@@ -220,7 +210,7 @@ export default function Home() {
           <div className="grid max-w-[44rem] gap-5">
             <h2
               id="receipts"
-              className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]"
+              className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
             >
               Receipts, not reviews.
             </h2>
@@ -251,7 +241,7 @@ export default function Home() {
             ))}
           </dl>
           <a
-            href="https://github.com/kcaparas1630/bottega-ui"
+            href="https://github.com/kcaparas1630/bottega-ui/tree/main/packages/ui/src/primitives"
             className="inline-flex min-h-11 w-fit items-center text-lg font-bold underline decoration-2 underline-offset-4"
           >
             Read the tests on GitHub
@@ -264,7 +254,7 @@ export default function Home() {
           <div className="grid max-w-[44rem] gap-5">
             <h2
               id="scope"
-              className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]"
+              className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
             >
               What it isn&apos;t.
             </h2>
@@ -276,7 +266,7 @@ export default function Home() {
           <dl className="grid max-w-5xl gap-y-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-x-16">
             {limits.map((limit) => (
               <div key={limit.title} className="contents">
-                <dt className="text-[clamp(1.5rem,2.4vw,2rem)] leading-tight font-extrabold tracking-[-0.02em]">
+                <dt className="text-[clamp(1.5rem,2.4vw,2rem)] leading-tight font-extrabold tracking-[-0.02em] text-balance">
                   {limit.title}
                 </dt>
                 <dd className="-mt-5 text-lg leading-relaxed font-medium text-timetable-grey md:mt-0">
@@ -295,7 +285,7 @@ export default function Home() {
         <div className="grid justify-items-start gap-10 px-9 pt-28 pb-24 md:px-[88px] md:pt-36">
           <h2
             id="close"
-            className="max-w-5xl text-[clamp(3rem,7vw,6rem)] leading-[0.9] font-extrabold tracking-[-0.04em] text-balance"
+            className="max-w-5xl text-[clamp(3rem,6.5vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em] text-balance"
           >
             Are you ready to make it yours?
           </h2>

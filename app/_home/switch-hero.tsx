@@ -4,36 +4,22 @@ import { Switch } from "bottega-ui";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { firstOrder, type Order } from "./checkout-order";
-import { CopyCommand } from "./copy-command";
+import { CopyCommand } from "../copy-command";
 import { DefaultCheckout } from "./default-checkout";
 import { StartBuilding } from "./start-building";
 
 const loadDesignedCheckout = () => import("./designed-checkout");
 const DesignedCheckout = dynamic(loadDesignedCheckout, { ssr: false });
 
-function HeroDetails({
-  tone,
-  className,
-}: {
-  tone: "stone" | "ink";
-  className: string;
-}) {
+function HeroActions({ tone }: { tone: "stone" | "ink" }) {
   return (
-    <div className={`content-start gap-6 ${className}`}>
-      <p
-        className={`max-w-[33rem] text-lg leading-relaxed font-medium ${tone === "ink" ? "text-panel-white/70" : "text-timetable-grey"}`}
-      >
-        React components for Tailwind CSS v4, designed to the last state, with
-        motion built in and accessibility proven by tests.
-      </p>
-      <div className="flex flex-wrap items-center gap-3.5">
-        <StartBuilding />
-        <CopyCommand
-          command="npm install bottega-ui"
-          label="the install command"
-          tone={tone}
-        />
-      </div>
+    <div className="flex flex-wrap items-center gap-3.5">
+      <StartBuilding />
+      <CopyCommand
+        command="npm install bottega-ui"
+        label="the install command"
+        tone={tone}
+      />
     </div>
   );
 }
@@ -68,7 +54,7 @@ export function SwitchHero() {
   };
 
   const word = (on: boolean) =>
-    `cursor-pointer transition-colors duration-(--motion-quick) ${on ? "text-panel-white" : "text-panel-white/35 hover:text-panel-white/60"}`;
+    `cursor-pointer transition-colors duration-(--motion-quick) motion-reduce:transition-none ${on ? "text-panel-white" : "text-panel-white/35 hover:text-panel-white/60"}`;
 
   return (
     <>
@@ -87,10 +73,16 @@ export function SwitchHero() {
             <p className="text-[clamp(1.375rem,2.2vw,1.875rem)] leading-tight font-bold tracking-[-0.015em] text-panel-white/70">
               Between default and designed.
             </p>
-            <HeroDetails tone="ink" className="hidden lg:grid" />
+            <p className="max-w-[33rem] text-lg leading-relaxed font-medium text-panel-white/70">
+              React components for Tailwind CSS v4, designed to the last state,
+              with motion built in and accessibility proven by tests.
+            </p>
+            <div className="hidden lg:block">
+              <HeroActions tone="ink" />
+            </div>
           </div>
           <div
-            className="relative grid justify-items-start gap-5 [--sw:min(calc(100vw-3rem),15rem)] lg:w-(--sw) lg:self-center lg:[--sw:clamp(14rem,24vw,22rem)]"
+            className="relative grid justify-items-start gap-5 [--sw:13rem] lg:w-(--sw) lg:self-center lg:[--sw:clamp(14rem,26vw,24rem)]"
             onPointerEnter={preload}
             onFocus={preload}
           >
@@ -106,9 +98,9 @@ export function SwitchHero() {
                   "size-[calc(var(--sw)*0.44)] data-checked:translate-x-[calc(var(--sw)*0.48)]",
               }}
             />
-            <p className="pointer-events-none absolute -top-4 left-[calc(var(--sw)-4.5rem)] rotate-[9deg] rounded-panel border-[3px] border-sign-ink bg-panel-white px-3.5 py-2 text-lg leading-none font-extrabold tracking-[-0.01em] text-sign-ink shadow-[0_0_0_3px_var(--color-panel-white)] lg:-top-10 lg:right-0 lg:left-auto lg:px-4 lg:py-2.5 lg:text-[22px]">
+            <p className="pointer-events-none absolute top-2 left-[calc(var(--sw)+1rem)] rotate-[9deg] rounded-panel border-[3px] border-sign-ink bg-panel-white px-3 py-2 text-lg leading-none font-extrabold tracking-[-0.01em] text-sign-ink shadow-[0_0_0_3px_var(--color-panel-white)] lg:-top-20 lg:right-0 lg:left-auto lg:px-4 lg:py-2.5 lg:text-xl">
               v0.1.0
-              <span className="mt-1 block text-[13px] font-bold text-timetable-grey lg:text-[15px]">
+              <span className="mt-1 block text-sm font-bold text-timetable-grey lg:text-[15px]">
                 now on npm
               </span>
             </p>
@@ -176,7 +168,9 @@ export function SwitchHero() {
         </div>
       </div>
 
-      <HeroDetails tone="stone" className="grid px-6 pt-10 md:px-14 lg:hidden" />
+      <div className="px-6 pt-10 md:px-14 lg:hidden">
+        <HeroActions tone="stone" />
+      </div>
     </>
   );
 }

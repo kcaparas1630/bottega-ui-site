@@ -6,7 +6,7 @@ export function StartBuilding() {
       href="/docs"
       className="group/start inline-flex min-h-12 items-center gap-2.5 rounded-control border-2 border-sign-ink bg-line-yellow px-[22px] text-base font-bold text-sign-ink transition-[background-color,translate] duration-(--motion-quick) ease-(--ease-settle) hover:bg-yellow-deep active:translate-y-px active:bg-sign-ink active:text-panel-white motion-reduce:transition-none"
     >
-      Start building
+      Get started
       <svg
         className="size-[18px] transition-[translate] duration-(--motion-quick) ease-(--ease-settle) motion-safe:group-hover/start:translate-x-(--motion-arrow-depart)"
         viewBox="0 0 18 18"
