@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "bottega-ui";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -10,11 +9,31 @@ const heading = "px-3 pt-5 pb-1 text-sm font-bold text-timetable-grey";
 const row =
   "flex min-h-11 items-center rounded-control px-3 text-lg font-bold hover:bg-stone-ground focus-visible:focus-ring aria-[current=page]:bg-stone-ground";
 
+/** The panel icon: a frame with its left column marked off. */
+function PanelIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6">
+      <rect
+        x="3"
+        y="4"
+        width="18"
+        height="16"
+        rx="2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <path d="M9 4v16" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  );
+}
+
 /**
  * The one menu on small screens: an icon before the name opens a panel from
  * the left edge with every page of the site in it, under small headings. A
  * search field narrows the list, and the page the visitor is on is scrolled
- * into view. Escape, a tap outside or choosing a page closes it.
+ * into view. The same icon, standing out past the panel's edge, closes it, as
+ * do Escape, a tap outside and choosing a page.
  */
 export function MobileMenu({
   destinations,
@@ -68,31 +87,19 @@ export function MobileMenu({
           setOpen(true);
         }}
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6">
-          <rect
-            x="3"
-            y="4"
-            width="18"
-            height="16"
-            rx="2"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <path d="M9 4v16" stroke="currentColor" strokeWidth="2" />
-        </svg>
+        <PanelIcon />
       </button>
       <dialog
         ref={sheet}
         id="mobile-menu"
         aria-label="Menu"
-        className="menu-sheet fixed inset-y-0 right-auto left-0 m-0 h-dvh max-h-none w-[min(22rem,85vw)] max-w-none flex-col overflow-hidden border-0 border-r-2 border-sign-ink bg-panel-white text-sign-ink open:flex"
+        className="menu-sheet fixed inset-y-0 right-auto left-0 m-0 h-dvh max-h-none w-[min(22rem,85vw)] max-w-none flex-col overflow-visible border-0 border-r-2 border-sign-ink bg-panel-white text-sign-ink open:flex"
         onClose={close}
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
       >
-        <div className="flex shrink-0 items-center gap-2 p-3">
+        <div className="flex shrink-0 items-center py-3 pr-8 pl-3">
           <input
             type="search"
             aria-label="Search the menu"
@@ -103,13 +110,15 @@ export function MobileMenu({
             }}
             className="min-h-11 min-w-0 flex-1 rounded-control border-2 border-sign-ink bg-panel-white px-3 text-base font-bold placeholder:text-timetable-grey focus-visible:focus-ring"
           />
-          <Button
+          <button
+            type="button"
+            aria-label="Close menu"
             autoFocus
-            className="min-h-11 px-4 py-1 text-sm"
+            className="absolute top-3 -right-[30px] grid size-11 place-items-center rounded-control border-2 border-sign-ink bg-panel-white focus-visible:focus-ring"
             onClick={close}
           >
-            Close
-          </Button>
+            <PanelIcon />
+          </button>
         </div>
 
         <nav
