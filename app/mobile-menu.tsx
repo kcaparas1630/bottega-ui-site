@@ -33,8 +33,8 @@ const flickToClose = 0.6;
  * site in it, under small headings. A search field narrows the list, and the
  * page the visitor is on is scrolled into view. On phones the sheet rises
  * from the bottom and dragging its handle down closes it; on wider screens it
- * slides in from the left. The round close button, Escape, a tap outside and
- * choosing a page close it everywhere.
+ * slides in from the left, with a round back arrow on its edge to close it.
+ * Escape, a tap outside and choosing a page close it everywhere.
  */
 export function MobileMenu({
   destinations,
@@ -102,16 +102,17 @@ export function MobileMenu({
         ref={sheet}
         id="mobile-menu"
         aria-label="Menu"
-        className="menu-sheet fixed inset-x-0 top-auto bottom-0 m-0 h-[calc(100dvh-3.5rem)] max-h-none w-full max-w-none flex-col overflow-hidden rounded-t-[1.25rem] border-2 border-b-0 border-sign-ink bg-panel-white text-sign-ink open:flex sm:top-0 sm:right-auto sm:h-dvh sm:w-[22rem] sm:rounded-none sm:border-0 sm:border-r-2"
+        className="menu-sheet fixed inset-x-0 top-auto bottom-0 m-0 h-[calc(100dvh-3.5rem)] max-h-none w-full max-w-none flex-col overflow-hidden rounded-t-[1.25rem] border-2 border-b-0 border-sign-ink bg-panel-white text-sign-ink open:flex sm:top-0 sm:right-auto sm:h-dvh sm:w-[22rem] sm:overflow-visible sm:rounded-none sm:border-0 sm:border-r-2"
         onClose={close}
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
       >
-        <div
-          aria-hidden="true"
+        <button
+          type="button"
+          aria-label="Close menu"
           data-menu-handle
-          className="flex h-8 w-full shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing sm:hidden"
+          className="flex h-8 w-full shrink-0 cursor-grab touch-none items-center justify-center focus-visible:focus-ring active:cursor-grabbing sm:hidden"
           onClick={() => {
             if (!drag.current || drag.current.down < 6) close();
           }}
@@ -141,22 +142,23 @@ export function MobileMenu({
           }}
         >
           <span className="h-1.5 w-12 rounded-full bg-ahead-grey" />
-        </div>
-        <div className="flex shrink-0 items-center gap-2 px-3 pb-3 sm:pt-3">
-          <button
-            type="button"
-            aria-label="Close menu"
-            className="order-2 grid size-11 shrink-0 place-items-center rounded-full border-2 border-sign-ink hover:bg-stone-ground focus-visible:focus-ring"
-            onClick={close}
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
-              <path
-                d="M6 6l12 12M18 6L6 18"
-                stroke="currentColor"
-                strokeWidth="2.5"
-              />
-            </svg>
-          </button>
+        </button>
+        <button
+          type="button"
+          aria-label="Close menu"
+          className="absolute top-3 -right-[23px] z-10 hidden size-11 place-items-center rounded-full border-2 border-sign-ink bg-panel-white hover:bg-stone-ground focus-visible:focus-ring sm:grid"
+          onClick={close}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
+            <path
+              d="M15 5l-7 7 7 7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            />
+          </svg>
+        </button>
+        <div className="flex shrink-0 px-3 pb-3 sm:py-3 sm:pr-9">
           <input
             type="search"
             aria-label="Search the menu"
