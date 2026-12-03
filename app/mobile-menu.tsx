@@ -32,9 +32,8 @@ function PanelIcon() {
  * The one menu on small screens: an icon before the name opens a panel from
  * the left edge with every page of the site in it, under small headings. A
  * search field narrows the list, and the page the visitor is on is scrolled
- * into view. The panel's top row repeats the header, so the icon that opened
- * it sits in the same place to close it. Escape, a tap outside and choosing a
- * page close it too.
+ * into view. A round back arrow on the panel's edge closes it, as do Escape, a
+ * tap outside and choosing a page.
  */
 export function MobileMenu({
   destinations,
@@ -94,31 +93,29 @@ export function MobileMenu({
         ref={sheet}
         id="mobile-menu"
         aria-label="Menu"
-        className="menu-sheet fixed inset-y-0 right-auto left-0 m-0 h-dvh max-h-none w-[min(22rem,85vw)] max-w-none flex-col overflow-hidden border-0 border-r-2 border-sign-ink bg-panel-white text-sign-ink open:flex"
+        className="menu-sheet fixed inset-y-0 right-auto left-0 m-0 h-dvh max-h-none w-[min(22rem,85vw)] max-w-none flex-col overflow-visible border-0 border-r-2 border-sign-ink bg-panel-white text-sign-ink open:flex"
         onClose={close}
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
       >
-        <div className="flex h-[72px] shrink-0 items-center bg-sign-ink px-6 text-panel-white md:px-14">
-          <button
-            type="button"
-            aria-label="Close menu"
-            autoFocus
-            className="-ml-2 mr-2 grid size-11 place-items-center rounded-control hover:bg-panel-white/10 focus-visible:focus-ring"
-            onClick={close}
-          >
-            <PanelIcon />
-          </button>
-          <Link
-            href="/"
-            className="inline-flex min-h-11 items-center text-xl font-extrabold tracking-[-0.02em]"
-            onClick={close}
-          >
-            bottega-ui
-          </Link>
-        </div>
-        <div className="flex shrink-0 p-3">
+        <button
+          type="button"
+          aria-label="Close menu"
+          autoFocus
+          className="absolute top-3 -right-[23px] z-10 grid size-11 place-items-center rounded-full border-2 border-sign-ink bg-panel-white text-sign-ink hover:bg-stone-ground focus-visible:focus-ring"
+          onClick={close}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
+            <path
+              d="M15 5l-7 7 7 7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            />
+          </svg>
+        </button>
+        <div className="flex shrink-0 py-3 pr-8 pl-3">
           <input
             type="search"
             aria-label="Search the menu"
