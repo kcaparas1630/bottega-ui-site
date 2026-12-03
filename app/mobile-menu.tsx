@@ -10,13 +10,54 @@ const row =
   "flex min-h-11 items-center rounded-control px-3 text-lg font-bold hover:bg-stone-ground focus-visible:focus-ring aria-[current=page]:bg-stone-ground";
 
 /**
- * Where else bottega-ui lives, at the foot of the menu. Add a social account
+ * Where else bottega-ui lives, the last section of the menu. Add a social account
  * here once it exists.
  */
 const elsewhere = [
   { href: "https://github.com/kcaparas1630/bottega-ui", label: "GitHub" },
   { href: "https://www.npmjs.com/package/bottega-ui", label: "npm" },
 ];
+
+const openMenuEvent = "bottega:open-menu";
+
+/** The panel icon: a frame with its left column marked off. */
+function PanelIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6">
+      <rect
+        x="3"
+        y="4"
+        width="18"
+        height="16"
+        rx="2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <path d="M9 4v16" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  );
+}
+
+/**
+ * The header's menu button on tablets and narrow windows: the panel icon
+ * before the name, which opens the menu from the left.
+ */
+export function HeaderMenuButton() {
+  return (
+    <button
+      type="button"
+      aria-label="Menu"
+      aria-haspopup="dialog"
+      className="-ml-2 mr-2 hidden size-11 place-items-center rounded-control hover:bg-panel-white/10 focus-visible:focus-ring sm:grid lg:hidden"
+      onClick={() => {
+        window.dispatchEvent(new Event(openMenuEvent));
+      }}
+    >
+      <PanelIcon />
+    </button>
+  );
+}
 
 /** Three lines, the usual mark for a menu. */
 function MenuIcon() {
@@ -37,8 +78,9 @@ const dragToClose = 120;
 const flickToClose = 0.6;
 
 /**
- * The one menu below desktop width. A round button floats at the bottom right,
- * so the header holds only the name, and opens a sheet with every page of the
+ * The one menu below desktop width. On phones a round button floats at the
+ * bottom right, so the header holds only the name; on wider screens the panel
+ * icon before the name opens it. It is a sheet with every page of the
  * site in it, under small headings. A search field narrows the list, and the
  * page the visitor is on is scrolled into view. On phones the sheet rises
  * from the bottom and dragging its handle down closes it; on wider screens it
@@ -55,6 +97,17 @@ export function MobileMenu({
   const [query, setQuery] = useState("");
   const sheet = useRef<HTMLDialogElement>(null);
   const drag = useRef<{ y: number; time: number; down: number } | null>(null);
+
+  useEffect(() => {
+    const openFromHeader = () => {
+      setQuery("");
+      setOpen(true);
+    };
+    window.addEventListener(openMenuEvent, openFromHeader);
+    return () => {
+      window.removeEventListener(openMenuEvent, openFromHeader);
+    };
+  }, []);
 
   useEffect(() => {
     const dialog = sheet.current;
@@ -89,7 +142,12 @@ export function MobileMenu({
   const components = families.filter((family) =>
     matches(family.name, family.detail, ...family.components),
   );
-  const nothing = pages.length === 0 && !showStart && components.length === 0;
+  const places = elsewhere.filter((place) => matches(place.label));
+  const nothing =
+    pages.length === 0 &&
+    places.length === 0 &&
+    !showStart &&
+    components.length === 0;
 
   return (
     <div className="lg:hidden">
@@ -97,7 +155,7 @@ export function MobileMenu({
         type="button"
         aria-label="Menu"
         aria-haspopup="dialog"
-        className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full border-2 border-panel-white bg-sign-ink text-panel-white shadow-[0_6px_18px_rgb(23_23_21/0.3)] focus-visible:focus-ring"
+        className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 grid size-14 sm:hidden place-items-center rounded-full border-2 border-panel-white bg-sign-ink text-panel-white shadow-[0_6px_18px_rgb(23_23_21/0.3)] focus-visible:focus-ring"
         onClick={() => {
           setQuery("");
           setOpen(true);
@@ -246,39 +304,39 @@ export function MobileMenu({
             </>
           )}
 
+          {places.length > 0 && (
+            <>
+              <h2 className={heading}>Elsewhere</h2>
+              <ul>
+                {places.map((place) => (
+                  <li key={place.href}>
+                    <a href={place.href} className={`${row} gap-2`}>
+                      {place.label}
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        className="size-3.5"
+                      >
+                        <path
+                          d="M5 3h8v8M13 3 3 13"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
           {nothing && (
             <p role="status" className="px-3 pt-6 text-base font-bold">
               No page matches “{query.trim()}”.
             </p>
           )}
         </nav>
-        <ul
-          aria-label="Elsewhere"
-          className="flex shrink-0 gap-2 border-t-2 border-sign-ink px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
-        >
-          {elsewhere.map((place) => (
-            <li key={place.href}>
-              <a
-                href={place.href}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-control border-2 border-sign-ink px-3 text-sm font-bold hover:bg-stone-ground focus-visible:focus-ring"
-              >
-                {place.label}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 16 16"
-                  className="size-3.5"
-                >
-                  <path
-                    d="M5 3h8v8M13 3 3 13"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  />
-                </svg>
-              </a>
-            </li>
-          ))}
-        </ul>
       </dialog>
     </div>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeaderMenuButton } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
 
 export function SiteNavigation() {
@@ -14,6 +15,7 @@ export function SiteNavigation() {
         aria-label="Site"
         className="relative flex h-[72px] items-center px-6 text-[15px] font-bold md:px-14"
       >
+        <HeaderMenuButton />
         <Link
           href="/"
           className="mr-auto inline-flex min-h-11 items-center text-xl font-extrabold tracking-[-0.02em]"
@@ -23,7 +25,7 @@ export function SiteNavigation() {
         <NavLinks />
         <a
           href="https://github.com/kcaparas1630/bottega-ui"
-          className="ml-3 hidden h-11 items-center rounded-tag border-2 border-panel-white/40 px-3 transition-colors duration-(--motion-quick) hover:border-panel-white sm:inline-flex"
+          className="ml-3 hidden h-11 items-center rounded-tag border-2 border-panel-white/40 px-3 transition-colors duration-(--motion-quick) hover:border-panel-white lg:inline-flex"
         >
           GitHub
         </a>
