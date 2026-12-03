@@ -69,9 +69,8 @@ export default function ButtonPage() {
           <p>
             A button with no <Code>variant</Code> is quiet. Its{" "}
             <Code>type</Code> is <Code>&quot;button&quot;</Code> unless you set
-            it, so it never submits a form by accident. Set{" "}
-            <Code>loading</Code> while the work it started is running, rather
-            than disabling it.
+            it, so it never submits a form by accident. Set <Code>loading</Code>{" "}
+            while the work it started is running, rather than disabling it.
           </p>
         </Prose>
         <CodeBlock code={usage} label="Using Button" />
@@ -82,9 +81,9 @@ export default function ButtonPage() {
           component="Button"
           note={
             <>
-              Button also takes every prop of a{" "}
-              <Code>&lt;button&gt;</Code> element, such as{" "}
-              <Code>onClick</Code>, <Code>type</Code> and <Code>ref</Code>.
+              Button also takes every prop of a <Code>&lt;button&gt;</Code>{" "}
+              element, such as <Code>onClick</Code>, <Code>type</Code> and{" "}
+              <Code>ref</Code>.
             </>
           }
           props={[

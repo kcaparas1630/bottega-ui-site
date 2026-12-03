@@ -80,7 +80,11 @@ export function TextInputStates() {
         name="Disabled"
         note="Grey fill and border. Tab skips it and it cannot be typed into."
       >
-        <Field label="Postcode" help="Locked while the order is placed" disabled>
+        <Field
+          label="Postcode"
+          help="Locked while the order is placed"
+          disabled
+        >
           <TextInput defaultValue="28004" />
         </Field>
       </Specimen>
@@ -125,7 +129,11 @@ export function TextareaStates() {
           <Textarea defaultValue={note} characterLimit={30} />
         </Field>
       </Specimen>
-      <Specimen level={4} name="Invalid" note="The same edge and message as a text input.">
+      <Specimen
+        level={4}
+        name="Invalid"
+        note="The same edge and message as a text input."
+      >
         <Field
           label="Delivery note"
           help="Where to leave the parcel"

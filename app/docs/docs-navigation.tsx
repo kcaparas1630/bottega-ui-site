@@ -2,19 +2,60 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { familyHref, families } from "./families";
+import { docsPages } from "./families";
 
-const pages = [
-  { href: "/docs", name: "Getting started" },
-  ...families.map((family) => ({
-    href: familyHref(family.slug),
-    name: family.name,
-  })),
-];
+const [gettingStarted, ...familyPages] = docsPages;
+
+function PageLink({
+  href,
+  name,
+  current,
+}: {
+  href: string;
+  name: string;
+  current: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      aria-current={current ? "page" : undefined}
+      className={`flex min-h-11 items-center rounded-control px-3 text-base font-bold transition-colors duration-(--motion-quick) hover:bg-stone-ground hover:text-sign-ink focus-visible:focus-ring motion-reduce:transition-none lg:hover:bg-panel-white ${current ? "bg-stone-ground text-sign-ink lg:bg-panel-white" : "text-timetable-grey"}`}
+    >
+      {name}
+    </Link>
+  );
+}
+
+/** The docs pages in two groups, with the one being read marked. */
+function PageList({ pathname }: { pathname: string }) {
+  return (
+    <div className="grid gap-6">
+      {gettingStarted && (
+        <PageLink
+          {...gettingStarted}
+          current={pathname === gettingStarted.href}
+        />
+      )}
+      <div className="grid gap-2">
+        <h2 className="px-3 text-sm font-extrabold text-sign-ink">
+          Components
+        </h2>
+        <ul className="grid gap-0.5">
+          {familyPages.map((page) => (
+            <li key={page.href}>
+              <PageLink {...page} current={pathname === page.href} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
 
 /**
- * The docs pages, with the one being read marked. A wrapping row of links on
- * phones, a column beside the page from lg, and no script needed to open it.
+ * The docs sidebar: from lg it sits beside the page and stays in view. On
+ * smaller screens the docs pages live in the site menu's Docs tab instead,
+ * so there is one menu button, not two.
  */
 export function DocsNavigation() {
   const pathname = usePathname();
@@ -22,31 +63,9 @@ export function DocsNavigation() {
   return (
     <nav
       aria-label="Docs"
-      className="border-b-2 border-disabled-fill pb-4 lg:sticky lg:top-8 lg:self-start lg:border-b-0 lg:pb-0"
+      className="hidden lg:sticky lg:top-8 lg:block lg:self-start"
     >
-      <ul className="-mx-2 flex flex-wrap gap-x-1 text-[15px] font-bold lg:mx-0 lg:grid">
-        {pages.map((page, index) => {
-          const current = pathname === page.href;
-          return (
-            <li
-              key={page.href}
-              className={
-                index === 1
-                  ? "lg:mt-3 lg:border-t-2 lg:border-disabled-fill lg:pt-3"
-                  : undefined
-              }
-            >
-              <Link
-                href={page.href}
-                aria-current={current ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center rounded-control px-2 underline-offset-[6px] transition-colors duration-(--motion-quick) hover:text-sign-ink motion-reduce:transition-none lg:px-0 ${current ? "text-sign-ink underline decoration-2" : "text-timetable-grey"}`}
-              >
-                {page.name}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <PageList pathname={pathname} />
     </nav>
   );
 }

@@ -109,7 +109,8 @@ export default function SwitchPage() {
             {
               name: "disabled",
               type: "boolean",
-              description: "Greys it, takes it out of the Tab order and stops it changing.",
+              description:
+                "Greys it, takes it out of the Tab order and stops it changing.",
             },
             {
               name: "name",

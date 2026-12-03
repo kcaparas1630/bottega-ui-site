@@ -55,7 +55,11 @@ export function CheckboxStates() {
       >
         <Checkbox label="All three extras" mixed />
       </Specimen>
-      <Specimen level={4} name="With help" note="The help describes the checkbox.">
+      <Specimen
+        level={4}
+        name="With help"
+        note="The help describes the checkbox."
+      >
         <Checkbox label="Gift wrap" help="Brown paper and string, no plastic" />
       </Specimen>
       <Specimen

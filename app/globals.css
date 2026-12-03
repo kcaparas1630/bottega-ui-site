@@ -57,3 +57,68 @@ a:focus-visible {
     transition: none !important;
   }
 }
+
+/* The phone menu: a sheet that rises from the bottom edge. */
+.menu-sheet {
+  translate: 0 100%;
+  transition:
+    translate 480ms var(--ease-settle),
+    overlay 480ms allow-discrete,
+    display 480ms allow-discrete;
+}
+.menu-sheet[open] {
+  translate: 0 0;
+}
+.menu-sheet::backdrop {
+  background: rgb(23 23 21 / 0);
+  transition:
+    background 420ms linear,
+    overlay 420ms allow-discrete,
+    display 420ms allow-discrete;
+}
+.menu-sheet[open]::backdrop {
+  background: rgb(23 23 21 / 0.55);
+}
+@starting-style {
+  .menu-sheet[open] {
+    translate: 0 100%;
+  }
+  .menu-sheet[open]::backdrop {
+    background: rgb(23 23 21 / 0);
+  }
+}
+@media (min-width: 40rem) {
+  .menu-sheet {
+    translate: -20% 0;
+    opacity: 0;
+    transition:
+      translate 420ms var(--ease-settle),
+      opacity 200ms linear,
+      overlay 420ms allow-discrete,
+      display 420ms allow-discrete;
+  }
+  .menu-sheet[open] {
+    opacity: 1;
+  }
+  @starting-style {
+    .menu-sheet[open] {
+      translate: -20% 0;
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-sheet,
+  .menu-sheet::backdrop {
+    transition: none;
+  }
+}
+/* While the menu is open, a downward drag never reaches the page, so it can
+   only move the sheet and never pull the page to reload. */
+html:has(.menu-sheet[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.menu-sheet {
+  overscroll-behavior: none;
+}

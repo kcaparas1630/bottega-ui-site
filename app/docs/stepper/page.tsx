@@ -48,8 +48,8 @@ export default function StepperPage() {
           <p>
             A stepper shows where a person is in a task of several steps, such
             as a checkout. It is the line itself: one continuous band with a
-            stop for each step, yellow where the person has been and grey
-            where they are going.
+            stop for each step, yellow where the person has been and grey where
+            they are going.
           </p>
           <p>
             It reads as an ordered list with exactly one current step, and
