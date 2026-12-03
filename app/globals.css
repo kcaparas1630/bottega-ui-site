@@ -121,3 +121,21 @@ html:has(.menu-sheet[open]) {
 .menu-sheet {
   overscroll-behavior: none;
 }
+
+/* The About page's default side: the polished, generic look a generated
+   landing page arrives with. A soft glow over a faint grid. */
+.default-panel {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(
+      ellipse 85% 45% at 50% 0%,
+      rgb(99 102 241 / 0.16),
+      transparent 70%
+    ),
+    linear-gradient(to right, rgb(24 24 27 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(24 24 27 / 0.045) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    44px 44px,
+    44px 44px;
+}
