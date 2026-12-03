@@ -59,16 +59,9 @@ export function SwitchHero({ version }: { version: string }) {
     };
   }, []);
 
-  const [flipped, setFlipped] = useState(false);
   const flip = (next: boolean) => {
-    setFlipped(true);
     setDesigned(next);
   };
-  // After the first flip the thumb stretches as it leaves, anchored at its
-  // trailing edge, then settles. Before it, nothing plays on load.
-  const stretch = flipped
-    ? "data-checked:origin-left data-checked:animate-[thumb-stretch-on_750ms_ease-out] origin-right animate-[thumb-stretch-off_750ms_ease-out] motion-reduce:animate-none"
-    : "";
 
   // On a flip the outgoing look slides up and away, then the incoming one
   // rises from below, piece by piece. Under reduced motion it simply swaps.
@@ -85,28 +78,21 @@ export function SwitchHero({ version }: { version: string }) {
     const outgoing = look(designed ? "default" : "designed");
 
     let cancelled = false;
-    let timeline:
-      { progress: (value: number) => unknown; kill: () => void } | undefined;
+    let timeline: { progress: (value: number) => unknown; kill: () => void } | undefined;
     void loadMotion().then(({ gsap }) => {
       if (cancelled) return;
       const swap = gsap.timeline();
-      // The checkout starts to change just after the thumb sets off.
-      swap.addLabel("swap", 0.15);
       if (outgoing) {
         const leaving = outgoing.querySelectorAll("[data-settle]");
         swap
-          .set(outgoing, { visibility: "visible" }, "swap")
-          .to(
-            leaving,
-            {
-              y: -32,
-              autoAlpha: 0,
-              duration: 0.4,
-              ease: "power2.in",
-              stagger: 0.05,
-            },
-            "swap",
-          )
+          .set(outgoing, { visibility: "visible" })
+          .to(leaving, {
+            y: -32,
+            autoAlpha: 0,
+            duration: 0.4,
+            ease: "power2.in",
+            stagger: 0.05,
+          })
           .set(outgoing, { clearProps: "visibility" })
           .set(leaving, { clearProps: "transform,opacity,visibility" });
       }
@@ -121,7 +107,7 @@ export function SwitchHero({ version }: { version: string }) {
             stagger: 0.1,
             clearProps: "transform,opacity,visibility",
           },
-          outgoing ? "swap+=0.3" : "swap",
+          outgoing ? "-=0.15" : 0,
         );
       }
       timeline = swap;
@@ -135,13 +121,7 @@ export function SwitchHero({ version }: { version: string }) {
   }, [designed]);
 
   const word = (on: boolean) =>
-    `relative cursor-pointer transition-colors duration-500 motion-reduce:transition-none ${on ? "text-panel-white" : "text-panel-white/35 hover:text-panel-white/60"}`;
-
-  // The line under the chosen word. Default's shrinks towards Designed and
-  // Designed's grows from Default's side, so the line seems to travel across
-  // with the thumb, and back again.
-  const underline = (on: boolean, towards: "left" | "right") =>
-    `pointer-events-none absolute inset-x-0 -bottom-2 h-1 rounded-full bg-line-yellow transition-transform motion-reduce:transition-none ${towards === "right" ? "origin-right" : "origin-left"} ${on ? "scale-x-100 delay-200 duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)]" : "scale-x-0 delay-0 duration-300 ease-[cubic-bezier(0.55,0,1,0.45)]"}`;
+    `cursor-pointer transition-colors duration-[600ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none ${on ? "text-panel-white" : "text-panel-white/35 hover:text-panel-white/60"}`;
 
   return (
     <>
@@ -151,8 +131,7 @@ export function SwitchHero({ version }: { version: string }) {
       >
         <div
           data-hero-copy
-          className="grid gap-x-12 gap-y-6 pt-6 pb-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-7 lg:pt-10 lg:pb-10"
-        >
+          className="grid gap-x-12 gap-y-6 pt-6 pb-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-7 lg:pt-10 lg:pb-10">
           <h1
             id="claim"
             className="text-[clamp(3.5rem,7.4vw,6rem)] leading-[0.88] font-extrabold tracking-[-0.04em] text-balance lg:col-span-2"
@@ -183,11 +162,9 @@ export function SwitchHero({ version }: { version: string }) {
               classNames={{
                 labelText: "sr-only",
                 label: "min-h-0 py-0",
-                // The yellow fills along the track behind the thumb, rather than
-                // the whole line changing colour at once.
-                line: "h-[calc(var(--sw)*0.52)] w-(--sw) border-0 bg-ahead-grey bg-[image:linear-gradient(var(--color-line-yellow),var(--color-line-yellow))] bg-[length:0%_100%] bg-left bg-no-repeat p-[calc(var(--sw)*0.04)] transition-[background-size,translate] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] not-data-disabled:data-checked:bg-ahead-grey data-checked:bg-[length:100%_100%] focus-visible:shadow-[0_0_0_4px_var(--color-sign-ink),0_0_0_8px_var(--color-panel-white)] motion-reduce:transition-none",
-                // A slower, weightier travel that overshoots a little both ways.
-                thumb: `hero-thumb size-[calc(var(--sw)*0.44)] ${stretch} duration-[650ms] ease-[cubic-bezier(0.34,1.4,0.64,1)] data-checked:translate-x-[calc(var(--sw)*0.48)] data-checked:duration-[650ms] data-checked:ease-[cubic-bezier(0.34,1.4,0.64,1)]`,
+                line: "h-[calc(var(--sw)*0.52)] w-(--sw) border-0 bg-ahead-grey p-[calc(var(--sw)*0.04)] not-data-disabled:data-checked:bg-line-yellow duration-[600ms] ease-[cubic-bezier(0.65,0,0.35,1)] focus-visible:shadow-[0_0_0_4px_var(--color-sign-ink),0_0_0_8px_var(--color-panel-white)]",
+                thumb:
+                  "size-[calc(var(--sw)*0.44)] duration-[600ms] ease-[cubic-bezier(0.65,0,0.35,1)] data-checked:translate-x-[calc(var(--sw)*0.48)] data-checked:duration-[600ms] data-checked:ease-[cubic-bezier(0.65,0,0.35,1)]",
               }}
             />
             <p className="pointer-events-none absolute top-2 left-[calc(var(--sw)+1rem)] rotate-[9deg] rounded-panel border-[3px] border-sign-ink bg-panel-white px-3 py-2 text-lg leading-none font-extrabold tracking-[-0.01em] text-sign-ink shadow-[0_0_0_3px_var(--color-panel-white)] lg:-top-20 lg:right-0 lg:left-auto lg:px-4 lg:py-2.5 lg:text-xl">
@@ -197,7 +174,7 @@ export function SwitchHero({ version }: { version: string }) {
               </span>
             </p>
             <p
-              className="flex flex-wrap items-baseline gap-x-5 gap-y-3 text-2xl font-extrabold tracking-[-0.01em]"
+              className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-2xl font-extrabold tracking-[-0.01em]"
               aria-hidden="true"
             >
               <span
@@ -207,7 +184,6 @@ export function SwitchHero({ version }: { version: string }) {
                 }}
               >
                 Default
-                <span className={underline(!designed, "right")} />
               </span>
               <span
                 className={word(designed)}
@@ -216,7 +192,6 @@ export function SwitchHero({ version }: { version: string }) {
                 }}
               >
                 Designed
-                <span className={underline(designed, "left")} />
               </span>
               <span className="basis-full text-[15px] font-bold tracking-normal text-panel-white/70">
                 Flip it. The checkout below changes with you.
