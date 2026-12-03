@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useNear } from "../_shared/use-near";
 
 function Waiting({ text }: { text: string }) {
   return (
@@ -29,26 +29,7 @@ export function CompositionSlot({
 }: {
   name: keyof typeof compositions;
 }) {
-  const slot = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
-
-  useEffect(() => {
-    const element = slot.current;
-    if (!element) return;
-    const watcher = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setNear(true);
-          watcher.disconnect();
-        }
-      },
-      { rootMargin: "100% 0px" },
-    );
-    watcher.observe(element);
-    return () => {
-      watcher.disconnect();
-    };
-  }, []);
+  const [slot, near] = useNear<HTMLDivElement>("100%");
 
   const Composition = compositions[name];
 

@@ -2,6 +2,7 @@
 
 import { Button, Checkbox, CheckboxGroup, Stepper } from "bottega-ui";
 import { useRef, useState } from "react";
+import { useBusy } from "../_shared/use-busy";
 
 const extras = ["wrap", "card", "note"];
 
@@ -64,7 +65,7 @@ export function MotionDemo() {
 }
 
 export function ForwardDemo() {
-  const [placing, setPlacing] = useState(false);
+  const [placing, place] = useBusy(2400);
 
   return (
     <div className="grid justify-items-start gap-4">
@@ -72,12 +73,7 @@ export function ForwardDemo() {
         variant="primary"
         forward={!placing}
         loading={placing}
-        onClick={() => {
-          setPlacing(true);
-          window.setTimeout(() => {
-            setPlacing(false);
-          }, 2400);
-        }}
+        onClick={place}
       >
         {placing ? "Continuing to payment" : "Continue to payment"}
       </Button>

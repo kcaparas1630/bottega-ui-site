@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js with the App Router and React Server Components, Tailwind CSS v4, Bun as the package manager, deployed on Vercel. GSAP drives the scroll-driven parts of the site only; it never enters the package. Chosen by the author.
+Next.js with the App Router and React Server Components, Tailwind CSS v4, Bun as the package manager, deployed on Vercel. GSAP drives the site's choreographed motion only: the scroll-driven parts, and the hero checkout settling in when its switch is flipped. It is fetched only when that motion first runs, never under reduced motion, and never enters the package. Chosen by the author.
 
 The site installs `bottega-ui` from npm (`npm install bottega-ui`, `bottega-ui/styles.css`) and upgrades it like any host app. It never imports the package's source. The package lives in its own repository, `kcaparas1630/bottega-ui`.
 

@@ -1,22 +1,17 @@
 "use client";
 
 import { Button } from "bottega-ui";
-import { useState } from "react";
+import { useBusy } from "../../_shared/use-busy";
 import { Specimen, Specimens } from "../_family/doc-parts";
 
 function PlaceOrder() {
-  const [placing, setPlacing] = useState(false);
+  const [placing, place] = useBusy(2400);
 
   return (
     <Button
       variant="primary"
       loading={placing}
-      onClick={() => {
-        setPlacing(true);
-        window.setTimeout(() => {
-          setPlacing(false);
-        }, 2400);
-      }}
+      onClick={place}
     >
       Place order
     </Button>

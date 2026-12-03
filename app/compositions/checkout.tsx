@@ -13,6 +13,7 @@ import {
   Stepper,
   TextInput,
 } from "bottega-ui";
+import { isEmail } from "../_shared/is-email";
 import { useEffect, useRef, useState } from "react";
 
 const steps = ["Cart", "Delivery", "Payment"] as const;
@@ -97,7 +98,7 @@ function price(pence: number) {
 function problems(delivery: Delivery) {
   return {
     name: delivery.name.trim() ? undefined : "Add the name for the parcel",
-    email: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(delivery.email.trim())
+    email: isEmail(delivery.email)
       ? undefined
       : "Add the full address, like name@example.com",
     address: delivery.address.trim()

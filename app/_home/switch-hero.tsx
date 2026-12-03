@@ -24,9 +24,9 @@ function HeroActions({ tone }: { tone: "stone" | "ink" }) {
   );
 }
 
-export function SwitchHero() {
+export function SwitchHero({ version }: { version: string }) {
   const [designed, setDesigned] = useState(false);
-  const [flipped, setFlipped] = useState(false);
+  const [afterFlip, setAfterFlip] = useState(false);
   const [order, setOrder] = useState<Order>(firstOrder);
   const preloaded = useRef(false);
 
@@ -37,19 +37,24 @@ export function SwitchHero() {
   };
 
   useEffect(() => {
-    const idle = window.requestIdleCallback?.(
-      () => {
-        void loadDesignedCheckout();
-      },
-      { timeout: 4000 },
-    );
+    const load = () => {
+      void loadDesignedCheckout();
+    };
+    // Safari has no requestIdleCallback; a short timer stands in for it.
+    if (typeof window.requestIdleCallback !== "function") {
+      const later = window.setTimeout(load, 1500);
+      return () => {
+        window.clearTimeout(later);
+      };
+    }
+    const idle = window.requestIdleCallback(load, { timeout: 4000 });
     return () => {
-      if (idle !== undefined) window.cancelIdleCallback(idle);
+      window.cancelIdleCallback(idle);
     };
   }, []);
 
   const flip = (next: boolean) => {
-    setFlipped(true);
+    setAfterFlip(true);
     setDesigned(next);
   };
 
@@ -99,7 +104,7 @@ export function SwitchHero() {
               }}
             />
             <p className="pointer-events-none absolute top-2 left-[calc(var(--sw)+1rem)] rotate-[9deg] rounded-panel border-[3px] border-sign-ink bg-panel-white px-3 py-2 text-lg leading-none font-extrabold tracking-[-0.01em] text-sign-ink shadow-[0_0_0_3px_var(--color-panel-white)] lg:-top-20 lg:right-0 lg:left-auto lg:px-4 lg:py-2.5 lg:text-xl">
-              v0.1.0
+              v{version}
               <span className="mt-1 block text-sm font-bold text-timetable-grey lg:text-[15px]">
                 now on npm
               </span>
@@ -155,13 +160,13 @@ export function SwitchHero() {
               <DesignedCheckout
                 order={order}
                 onChange={setOrder}
-                flipped={flipped}
+                afterFlip={afterFlip}
               />
             ) : (
               <DefaultCheckout
                 order={order}
                 onChange={setOrder}
-                flipped={flipped}
+                afterFlip={afterFlip}
               />
             )}
           </div>

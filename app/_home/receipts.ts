@@ -3,7 +3,8 @@ import { join } from "node:path";
 
 const recorded = {
   version: "0.1.0",
-  tests: 181,
+  browserTests: 157,
+  hostTests: 9,
   screenshotStates: 111,
   components: 15,
   families: 8,
@@ -37,10 +38,9 @@ export function readReceipts() {
     version,
     rows: [
       {
-        figure: recorded.tests,
-        title: "component tests, passing",
-        detail:
-          "Keyboard, focus and every state, most of them driven in a real browser.",
+        figure: recorded.browserTests + recorded.hostTests,
+        title: "tests, passing",
+        detail: `Keyboard, focus and every state: ${String(recorded.browserTests)} of them driven in a real browser.`,
       },
       {
         figure: recorded.screenshotStates,

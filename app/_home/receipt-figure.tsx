@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 
 /**
  * A receipt's number. The page is served with the real figure; when it scrolls
- * into view GSAP counts up to it once. Under reduced motion it never moves.
+ * into view GSAP counts up to it once. It never moves under reduced motion
+ * or on touch screens, where PRODUCT.md keeps scroll-driven motion off.
  */
 export function ReceiptFigure({ figure }: { figure: number }) {
   const shown = useRef<HTMLSpanElement>(null);
@@ -14,7 +15,8 @@ export function ReceiptFigure({ figure }: { figure: number }) {
     if (
       !element ||
       figure === 0 ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)")
+        .matches
     ) {
       return;
     }

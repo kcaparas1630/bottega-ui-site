@@ -27,7 +27,7 @@ Upgrade with `npm update bottega-ui`. Components need a client boundary in the N
 
 ## Components (version 0.1.0)
 
-- Button: primary, secondary and forward actions, with a loading state.
+- Button: quiet (the default), primary and destructive variants; `forward` adds the forward arrow; `loading` shows it is busy.
 - Field, TextInput, Textarea, Select: labelled form controls with help and error text.
 - Checkbox, CheckboxGroup: including a select-all checkbox and the mixed state.
 - RadioGroup, Radio
@@ -41,6 +41,20 @@ Upgrade with `npm update bottega-ui`. Components need a client boundary in the N
 - One theme; no dark theme yet.
 - No dialog, popover, tooltip, tabs or menu yet.
 - React and Tailwind CSS v4 only.
+
+## Docs
+
+- [Getting started](/docs)
+- [Button](/docs/button)
+- [Field, TextInput, Textarea and Select](/docs/field)
+- [Checkbox and CheckboxGroup](/docs/checkbox)
+- [RadioGroup and Radio](/docs/radio-group)
+- [Switch](/docs/switch)
+- [Stepper](/docs/stepper)
+- [List and ListRow](/docs/list)
+- [Carousel and CarouselSlide](/docs/carousel)
+- [Changelog](/changelog)
+- [Token playground](/make-it-yours): change the colour, type, corner and motion tokens and copy the CSS.
 
 ## Links
 

@@ -38,7 +38,7 @@ const promises = [
   },
   {
     heading: "Accessible, and proven.",
-    body: "Every component is driven by keyboard in a real browser and scanned for accessibility before it ships. The carousel, built from scratch, has also had a screen-reader pass by a person.",
+    body: "Every component is driven by keyboard in a real browser and scanned for accessibility before it ships.",
     demo: "forward",
     slot: "min-h-[8.5rem]",
   },
@@ -85,7 +85,7 @@ export default function Home() {
 
   return (
     <main id="content" tabIndex={-1}>
-      <SwitchHero />
+      <SwitchHero version={receipts.version} />
 
       <section
         aria-labelledby="problem"
@@ -145,7 +145,7 @@ export default function Home() {
               <div
                 className={`grid max-w-[34rem] gap-5 ${index % 2 === 1 ? "lg:order-2" : ""}`}
               >
-                <h2 className="text-[clamp(2.25rem,3.8vw,3.5rem)] leading-[0.95] font-extrabold tracking-[-0.035em] text-balance">
+                <h2 className="text-[clamp(2.25rem,3.8vw,3.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance">
                   {heading}
                 </h2>
                 <p className="text-lg leading-relaxed font-medium text-panel-white/70">

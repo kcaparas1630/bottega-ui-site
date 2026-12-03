@@ -27,6 +27,7 @@ import {
   previewProperties,
   typefaces,
 } from "./tokens";
+import { useCopy } from "../_shared/use-copy";
 
 const smallTextMinimum = 4.5;
 
@@ -157,35 +158,21 @@ function Composition() {
 }
 
 function CopyCss({ css }: { css: string }) {
-  const [copied, setCopied] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [state, copy] = useCopy();
 
   return (
     <div className="flex flex-wrap items-center gap-4">
       <Button
         onClick={() => {
-          navigator.clipboard.writeText(css).then(
-            () => {
-              setFailed(false);
-              setCopied(true);
-              window.setTimeout(() => {
-                setCopied(false);
-              }, 2000);
-            },
-            () => {
-              setFailed(true);
-            },
-          );
+          copy(css);
         }}
       >
-        {copied ? "Copied" : "Copy the CSS"}
+        {state === "copied" ? "Copied" : "Copy the CSS"}
       </Button>
       <p role="status" className="text-[15px] font-bold text-timetable-grey">
-        {copied
-          ? "Copied the CSS."
-          : failed
-            ? "Copying is blocked here. Select the CSS and copy it."
-            : ""}
+        {state === "copied" && "Copied the CSS."}
+        {state === "blocked" &&
+          "Copying is blocked here. Select the CSS and copy it."}
       </p>
     </div>
   );
@@ -193,6 +180,8 @@ function CopyCss({ css }: { css: string }) {
 
 export function Playground() {
   const [settings, setSettings] = useState<Settings>(houseSettings);
+  // Bumped on reset so every colour field drops a half-typed value too.
+  const [resets, setResets] = useState(0);
   const { colours } = settings;
 
   function setColour(token: ColourToken, value: string) {
@@ -221,6 +210,7 @@ export function Playground() {
 
           <div className="grid gap-6">
             <ColourControl
+              key={`colour-0-${String(resets)}`}
               label="Forward colour"
               help="The one forward action, and progress"
               value={accent}
@@ -236,6 +226,7 @@ export function Playground() {
               }}
             />
             <ColourControl
+              key={`colour-1-${String(resets)}`}
               label="Ink"
               help="Text, borders, checked fills and focus rings"
               value={ink}
@@ -251,6 +242,7 @@ export function Playground() {
               }}
             />
             <ColourControl
+              key={`colour-2-${String(resets)}`}
               label="Surface"
               help="The fill inside every control"
               value={surface}
@@ -259,6 +251,7 @@ export function Playground() {
               }}
             />
             <ColourControl
+              key={`colour-3-${String(resets)}`}
               label="Ground"
               help="The page behind, and hover fills"
               value={ground}
@@ -330,6 +323,7 @@ export function Playground() {
             <Button
               onClick={() => {
                 setSettings(houseSettings);
+                setResets((count) => count + 1);
               }}
             >
               Reset to the house values

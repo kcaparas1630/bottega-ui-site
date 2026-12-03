@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useNear } from "../_shared/use-near";
 
 const demos = {
   states: dynamic(() => import("./promise-demos").then((m) => m.StatesDemo), {
@@ -29,26 +29,7 @@ export function PromiseDemo({
   name: PromiseDemoName;
   className: string;
 }) {
-  const slot = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
-
-  useEffect(() => {
-    const element = slot.current;
-    if (!element) return;
-    const watcher = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setNear(true);
-          watcher.disconnect();
-        }
-      },
-      { rootMargin: "600px 0px" },
-    );
-    watcher.observe(element);
-    return () => {
-      watcher.disconnect();
-    };
-  }, []);
+  const [slot, near] = useNear<HTMLDivElement>("600px");
 
   const Demo = demos[name];
 

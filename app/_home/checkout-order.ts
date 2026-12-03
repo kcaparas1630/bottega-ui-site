@@ -1,9 +1,10 @@
 export type Order = { email: string; city: string; postcode: string };
 
-export type CheckoutSkinProperties = {
+export type CheckoutProperties = {
   order: Order;
   onChange: (order: Order) => void;
-  flipped: boolean;
+  /** True once the visitor has flipped the switch, so the look settles in. */
+  afterFlip: boolean;
 };
 
 export const cities = [
@@ -17,7 +18,3 @@ export const firstOrder: Order = {
   city: "Sevilla",
   postcode: "41001",
 };
-
-export function isEmail(value: string) {
-  return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value.trim());
-}

@@ -9,6 +9,7 @@ import {
   TextInput,
   Textarea,
 } from "bottega-ui";
+import { isEmail } from "../_shared/is-email";
 import { useEffect, useRef, useState } from "react";
 
 const descriptionLimit = 160;
@@ -65,7 +66,7 @@ export default function SettingsForm() {
 
   const errors = {
     shopName: shopName.trim() ? undefined : "Add the name customers see",
-    contact: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact.trim())
+    contact: isEmail(contact)
       ? undefined
       : "Add the full address, like name@example.com",
     description:

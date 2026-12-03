@@ -19,19 +19,19 @@ colors:
 typography:
   display-billboard:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
-    fontSize: "clamp(4rem, 9.5vw, 8.75rem)"
+    fontSize: "clamp(3.5rem, 7.4vw, 6rem)"
     fontWeight: 800
     lineHeight: 0.86
     letterSpacing: "-0.04em"
   display-close:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 7vw, 6.5rem)"
+    fontSize: "clamp(3rem, 6.5vw, 5.5rem)"
     fontWeight: 800
     lineHeight: 0.9
     letterSpacing: "-0.04em"
   headline:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
-    fontSize: "clamp(2.75rem, 6vw, 5.5rem)"
+    fontSize: "clamp(2.25rem, 3.8vw, 3.5rem)"
     fontWeight: 800
     lineHeight: 0.92
     letterSpacing: "-0.04em"
@@ -43,7 +43,7 @@ typography:
     letterSpacing: "-0.04em"
   subline:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
-    fontSize: "clamp(1.5rem, 2.4vw, 2.1rem)"
+    fontSize: "clamp(1.375rem, 2.2vw, 1.875rem)"
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "-0.015em"
@@ -197,11 +197,11 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 
 ### Hierarchy
 
-- **Display Billboard** (800, clamp(4rem, 9.5vw, 8.75rem), 0.86): the hero claim, once per page.
-- **Display Close** (800, clamp(3rem, 7vw, 6.5rem), 0.9): the closing question on ink.
-- **Headline** (800, clamp(2.75rem, 6vw, 5.5rem), 0.92): section headlines on stone.
-- **Headline Promise** (800, clamp(2.5rem, 5vw, 4.5rem), 0.92): the three promise headlines on ink, one step down so the live demo beside them holds its weight.
-- **Subline** (700, clamp(1.5rem, 2.4vw, 2.1rem)): the tagline's second line, white at 70%.
+- **Display Billboard** (800, clamp(3.5rem, 7.4vw, 6rem), 0.88): the hero claim, once per page, on one line from desktop widths. 6rem is the ceiling, so the claim stays a headline rather than a picture of one.
+- **Display Close** (800, clamp(3rem, 6.5vw, 5.5rem), 0.9): the closing question on ink.
+- **Headline** (800, clamp(2.5rem, 5vw, 4.5rem), 0.92): section headlines, a clear step below the claim.
+- **Headline Promise** (800, clamp(2.25rem, 3.8vw, 3.5rem), 0.92): the three promise headlines on ink, one step down so the live demo beside them holds its weight.
+- **Subline** (700, clamp(1.375rem, 2.2vw, 1.875rem)): the tagline's second line, white at 70%.
 - **Title** (800, 1.5rem, -0.02em): step and item titles.
 - **Lead** (500, 1.25rem, 1.625): a section's one explanatory paragraph, max about 38rem.
 - **Body** (500, 1.125rem or 1rem, 1.625): supporting copy.
@@ -262,7 +262,7 @@ The components themselves are `bottega-ui` and follow the package's DESIGN.md. T
 
 ### The giant Switch (signature)
 
-The package's Switch, scaled from one variable: the line is about a third of the viewport wide on desktop (clamp(15rem, 36vw, 35rem)) and nearly full width on mobile, 0.52 of that tall, with the thumb at 0.44 travelling 0.48. Off is Ahead Grey, on is Line Yellow, with no border on ink. Its thumb travels with the package's own timing. Beneath it, "Default" and "Designed" swap between full white and 35% white, with a one-line hint.
+The package's Switch, scaled from one variable: the line is about a quarter of the viewport wide on desktop (clamp(14rem, 26vw, 24rem)), beside the subline, and 13rem on phones, 0.52 of that tall, with the thumb at 0.44 travelling 0.48. Off is Ahead Grey, on is Line Yellow, with no border on ink. Its thumb travels with the package's own timing. Beneath it, "Default" and "Designed" swap between full white and 35% white, with a one-line hint.
 
 ### The sticker
 
@@ -302,4 +302,4 @@ Continues the ink close with no break: a 15% white rule, the wordmark at display
 - **Don't** separate surfaces with shadows, blurs or gradients; use ground, border and seam.
 - **Don't** restyle a `bottega-ui` component to suit the stage beyond scaling it through its class slots, as the hero does with the Switch.
 - **Don't** put a kicker or eyebrow above a headline, or set anything under 14px.
-- **Don't** treat the default checkout's values (Arial, 13px grey labels, a bright blue button, soft drop shadows) as part of this system. They are a deliberate quotation of a generic kit, used only as the foil the Switch flips away from.
+- **Don't** treat the default checkout's values (Arial, 13px grey labels, a bright blue button, soft drop shadows) as part of this system. They are a deliberate quotation of a generic kit, used only as the foil the Switch flips away from, and in the problem section's three look-alike apps, which quote the same kit.

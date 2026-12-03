@@ -2,20 +2,21 @@
 
 import { Button, Field, Select, TextInput } from "bottega-ui";
 import { useEffect, useRef, useState } from "react";
-import { type CheckoutSkinProperties, cities, isEmail } from "./checkout-order";
-import { useSkinEntrance } from "./skin-entrance";
+import { isEmail } from "../_shared/is-email";
+import { type CheckoutProperties, cities } from "./checkout-order";
+import { useSettleIn } from "./settle-in";
 
 /** The same checkout drawn with bottega-ui, including its invalid and busy states. */
 export default function DesignedCheckout({
   order,
   onChange,
-  flipped,
-}: CheckoutSkinProperties) {
-  const skin = useRef<HTMLFormElement>(null);
+  afterFlip,
+}: CheckoutProperties) {
+  const checkout = useRef<HTMLFormElement>(null);
   const [showError, setShowError] = useState(false);
   const [placing, setPlacing] = useState(false);
   const [placed, setPlaced] = useState(false);
-  useSkinEntrance(skin, flipped);
+  useSettleIn(checkout, afterFlip);
 
   useEffect(() => {
     if (!placing) return;
@@ -35,7 +36,7 @@ export default function DesignedCheckout({
 
   return (
     <form
-      ref={skin}
+      ref={checkout}
       noValidate
       className="grid gap-6"
       onSubmit={(event) => {
@@ -44,7 +45,7 @@ export default function DesignedCheckout({
         setPlaced(false);
         if (!isEmail(order.email)) {
           setShowError(true);
-          skin.current?.querySelector("input")?.focus();
+          checkout.current?.querySelector("input")?.focus();
           return;
         }
         setPlacing(true);
