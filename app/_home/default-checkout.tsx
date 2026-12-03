@@ -1,8 +1,6 @@
 "use client";
 
-import { useRef } from "react";
 import { type CheckoutProperties, cities } from "./checkout-order";
-import { useSettleIn } from "./settle-in";
 
 const field =
   "h-9 w-full rounded-lg border border-[#cfcfcf] bg-white px-2.5 font-[Arial,sans-serif] text-sm text-[#333] shadow-[0_1px_2px_rgba(0,0,0,0.06)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563eb]";
@@ -12,14 +10,10 @@ const label = "mb-2 block font-[Arial,sans-serif] text-[13px] text-[#666]";
 export function DefaultCheckout({
   order,
   onChange,
-  afterFlip,
 }: CheckoutProperties) {
-  const checkout = useRef<HTMLFormElement>(null);
-  useSettleIn(checkout, afterFlip);
 
   return (
     <form
-      ref={checkout}
       className="grid gap-6"
       onSubmit={(event) => {
         event.preventDefault();

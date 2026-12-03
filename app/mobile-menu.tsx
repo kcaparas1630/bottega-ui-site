@@ -40,7 +40,7 @@ export function MobileMenu({
   }, [open]);
 
   return (
-    <div ref={menu} className="md:hidden">
+    <div ref={menu} className="lg:hidden">
       <Button
         ref={toggle}
         aria-expanded={open}

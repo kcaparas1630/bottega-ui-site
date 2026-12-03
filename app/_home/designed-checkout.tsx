@@ -4,19 +4,16 @@ import { Button, Field, Select, TextInput } from "bottega-ui";
 import { useEffect, useRef, useState } from "react";
 import { isEmail } from "../_shared/is-email";
 import { type CheckoutProperties, cities } from "./checkout-order";
-import { useSettleIn } from "./settle-in";
 
 /** The same checkout drawn with bottega-ui, including its invalid and busy states. */
 export default function DesignedCheckout({
   order,
   onChange,
-  afterFlip,
 }: CheckoutProperties) {
   const checkout = useRef<HTMLFormElement>(null);
   const [showError, setShowError] = useState(false);
   const [placing, setPlacing] = useState(false);
   const [placed, setPlaced] = useState(false);
-  useSettleIn(checkout, afterFlip);
 
   useEffect(() => {
     if (!placing) return;

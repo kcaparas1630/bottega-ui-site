@@ -6,8 +6,7 @@ import { loadMotion, prefersStillness } from "../_shared/motion";
 /**
  * The home page's scroll choreography, attached to marks in the page's markup:
  *
- * - `data-hero-copy` lifts and fades as the hero scrolls away, while
- *   `data-hero-window` (the checkout) rises to meet it.
+ * - `data-hero-copy` lifts and fades as the hero scrolls away.
  * - `data-rise` (the hero's actions on phones) rises from below the screen
  *   with the scroll.
  * - `data-reveal-item` settles up as it enters; items entering together
@@ -43,20 +42,6 @@ export function HomeMotion() {
             },
           });
         }
-        const checkout = document.querySelector("[data-hero-window]");
-        if (checkout) {
-          gsap.from(checkout, {
-            y: 32,
-            ease: "none",
-            scrollTrigger: {
-              trigger: checkout,
-              start: "top bottom",
-              end: "top 30%",
-              scrub: 0.6,
-            },
-          });
-        }
-
         // On phones the hero's actions sit below the checkout; they rise
         // from below the screen into place as the visitor scrolls to them.
         for (const rising of gsap.utils.toArray<HTMLElement>("[data-rise]")) {
@@ -83,10 +68,10 @@ export function HomeMotion() {
             gsap.to(entering, {
               opacity: 1,
               y: 0,
-              delay: 0.08,
-              duration: 0.9,
-              ease: "power3.out",
-              stagger: 0.12,
+              delay: 0.05,
+              duration: 1.3,
+              ease: "expo.out",
+              stagger: 0.1,
               overwrite: true,
             });
           },
@@ -105,9 +90,9 @@ export function HomeMotion() {
                 x: wide ? (fromLeft ? -96 : 96) : 0,
                 y: wide ? 0 : 48,
                 opacity: 0,
-                duration: 1.1,
-                delay: 0.15,
-                ease: "power3.out",
+                duration: 1.5,
+                delay: 0.1,
+                ease: "expo.out",
                 scrollTrigger: { trigger: panel, start: "top 85%", once: true },
               });
             }
@@ -144,9 +129,9 @@ export function HomeMotion() {
             onSplit: (split) =>
               gsap.from(split.lines, {
                 yPercent: 110,
-                duration: 1,
-                delay: 0.1,
-                ease: "power4.out",
+                duration: 1.4,
+                delay: 0.05,
+                ease: "expo.out",
                 stagger: 0.14,
                 scrollTrigger: {
                   trigger: closing,
