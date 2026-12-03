@@ -18,7 +18,7 @@ export function SiteNavigation() {
       >
         <Link
           href="/"
-          className="mr-auto text-xl font-extrabold tracking-[-0.02em]"
+          className="mr-auto inline-flex min-h-11 items-center text-xl font-extrabold tracking-[-0.02em]"
         >
           bottega-ui
         </Link>
@@ -27,7 +27,7 @@ export function SiteNavigation() {
             <li key={destination.href}>
               <Link
                 href={destination.href}
-                className="rounded-control px-3 py-2 text-panel-white/75 transition-colors duration-(--motion-quick) hover:text-panel-white"
+                className="inline-flex min-h-11 items-center rounded-control px-3 text-panel-white/75 transition-colors duration-(--motion-quick) hover:text-panel-white"
               >
                 {destination.label}
               </Link>
@@ -37,7 +37,7 @@ export function SiteNavigation() {
         <MobileMenu destinations={destinations} />
         <a
           href="https://github.com/kcaparas1630/bottega-ui"
-          className="ml-3 hidden h-9 items-center rounded-tag border-2 border-panel-white/40 px-3 transition-colors duration-(--motion-quick) hover:border-panel-white sm:inline-flex"
+          className="ml-3 hidden h-11 items-center rounded-tag border-2 border-panel-white/40 px-3 transition-colors duration-(--motion-quick) hover:border-panel-white sm:inline-flex"
         >
           GitHub
         </a>

@@ -23,7 +23,7 @@ Open: final copy for the problem, the promises and "what it isn't"; the receipt 
 
 THESIS: You draw the line yourself. One giant, working bottega-ui Switch on an ink stage flips a real checkout between a generic default kit and bottega-ui, so the claim "between default and designed" is something the visitor does, not reads. It refuses the scattered-specimen hero and any static before-and-after picture.
 
-OWN-WORLD: The package's house language, on a bold stage (Kent's "bold stage, strict pieces"): Sign Ink grounds the hero and closing sections; Line Yellow is spent at sculpture scale on the switch and on the forward action; Stone Ground and Panel White carry the selling sections; Schibsted Grotesk at 800 for display. The components themselves stay exactly as DESIGN.md designs them. Playful touches come from one sticker set at an angle, never from extra colours.
+OWN-WORLD: The package's house language, on a bold stage (Kent's "bold stage, strict pieces"): Sign Ink grounds the hero and closing sections; Line Yellow is spent at sculpture scale on the switch, on the forward action, and once as a drench behind the receipts' numerals; Stone Ground and Panel White carry the selling sections; Schibsted Grotesk at 800 for display. The components themselves stay exactly as DESIGN.md designs them. Playful touches come from one sticker set at an angle, never from extra colours.
 
 STORY: The visitor reads the claim, flips the switch, watches the checkout below become designed, reads why it matters (the problem, three promises proven live, upgrade don't fork, receipts, honest scope), then presses Start building or copies the install command.
 

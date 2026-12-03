@@ -1,11 +1,7 @@
 import { CopyCommand } from "./_home/copy-command";
 import { SwitchHero } from "./_home/switch-hero";
-import {
-  ForwardDemo,
-  MotionDemo,
-  Receipts,
-  StatesDemo,
-} from "./_home/promise-demos";
+import { PromiseDemo } from "./_home/promise-demo";
+import { ReceiptFigure } from "./_home/receipt-figure";
 import { readReceipts } from "./_home/receipts";
 import { StartBuilding } from "./_home/start-building";
 
@@ -35,35 +31,56 @@ const promises = [
   {
     heading: "Designed to the last state.",
     body: "Hover, focus, pressed, disabled, invalid, loading, mixed. Every state is drawn on purpose, never left to the browser or to whatever the other states happen to produce.",
-    Demo: StatesDemo,
+    demo: "states",
+    slot: "min-h-[19rem]",
   },
   {
     heading: "Motion that means something.",
     body: "The line travels, the stop arrives, going back returns quicker than it left. Nothing moves to decorate. With reduced motion every change is instant, and still clear.",
-    Demo: MotionDemo,
+    demo: "motion",
+    slot: "min-h-[9.5rem]",
   },
   {
     heading: "Accessible, and proven.",
     body: "Every component is driven by keyboard in a real browser and scanned for accessibility before it ships. The carousel, built from scratch, has also had a screen-reader pass by a person.",
-    Demo: ForwardDemo,
+    demo: "forward",
+    slot: "min-h-[8.5rem]",
   },
 ] as const;
+
+const lookalikes = [
+  { app: "Ledgerly", button: "bg-[#2563eb]", radius: "rounded-lg" },
+  { app: "Notebase", button: "bg-[#1d4ed8]", radius: "rounded-md" },
+  { app: "Shipwise", button: "bg-[#4f46e5]", radius: "rounded-lg" },
+] as const;
+
+const usage = `/* app.css */
+@import "tailwindcss";
+@import "bottega-ui/styles.css";
+
+/* checkout.tsx */
+import { Switch } from "bottega-ui";
+
+<Switch label="Gift wrap" />`;
 
 const upgradeSteps = [
   {
     heading: "Install it.",
     body: "One package, one stylesheet. Your app gets the whole house language at once.",
     command: "npm install bottega-ui",
+    label: "the install command",
   },
   {
     heading: "Upgrade it.",
     body: "Fixes and new states arrive in every app that uses it, with a version bump, not a merge.",
     command: "npm update bottega-ui",
+    label: "the update command",
   },
   {
     heading: "Eject one, when you must.",
     body: "Props, class slots and tokens cover most changes. For the rest, you will be able to take one component's source and keep upgrading all the others. The registry that makes this one command is coming next.",
     command: null,
+    label: null,
   },
 ] as const;
 
@@ -76,30 +93,55 @@ export default function Home() {
 
       <section
         aria-labelledby="problem"
-        className="px-9 pt-32 pb-32 md:px-[88px]"
+        className="px-9 pt-28 pb-32 md:px-[88px]"
       >
-        <div className="grid max-w-6xl gap-8">
-          <h2
-            id="problem"
-            className="max-w-4xl text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
-          >
-            Every app is starting to look the same.
-          </h2>
-          <p className="max-w-[38rem] text-xl leading-relaxed font-medium text-timetable-grey">
-            The same neutral kit, the same default focus ring, the same
-            generated landing page. Defaults are fine until they are
-            everyone&apos;s. bottega-ui draws the line on the other side of
-            them.
-          </p>
+        <div className="grid max-w-6xl gap-14">
+          <div className="grid gap-8">
+            <h2
+              id="problem"
+              className="max-w-4xl text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
+            >
+              Every app is starting to look the same.
+            </h2>
+            <p className="max-w-[38rem] text-xl leading-relaxed font-medium text-timetable-grey">
+              The same neutral kit, the same default focus ring, the same
+              generated landing page. Defaults are fine until they are
+              everyone&apos;s. bottega-ui draws the line on the other side of
+              them.
+            </p>
+          </div>
+          <figure className="grid gap-5">
+            <div aria-hidden="true" className="grid gap-4 md:grid-cols-3">
+              {lookalikes.map((look) => (
+                <div
+                  key={look.app}
+                  className={`grid gap-3 border border-[#dedede] bg-white p-5 font-[Arial,sans-serif] shadow-[0_1px_3px_rgba(0,0,0,0.08)] ${look.radius}`}
+                >
+                  <span className="text-[13px] text-[#666]">{look.app}</span>
+                  <span
+                    className={`h-9 border border-[#cfcfcf] bg-white ${look.radius}`}
+                  />
+                  <span
+                    className={`inline-flex h-9 w-fit items-center px-4 text-sm text-white ${look.button} ${look.radius}`}
+                  >
+                    Continue
+                  </span>
+                </div>
+              ))}
+            </div>
+            <figcaption className="text-base font-bold text-timetable-grey">
+              Three made-up apps, three kits, one look.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       <section
         aria-label="Three promises"
-        className="bg-line-yellow px-9 py-28 md:px-[88px]"
+        className="bg-sign-ink px-9 py-28 text-panel-white md:px-[88px]"
       >
         <div className="grid gap-24">
-          {promises.map(({ heading, body, Demo }, index) => (
+          {promises.map(({ heading, body, demo, slot }, index) => (
             <article
               key={heading}
               className="grid items-center gap-10 lg:grid-cols-2 lg:gap-24"
@@ -110,12 +152,12 @@ export default function Home() {
                 <h2 className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance">
                   {heading}
                 </h2>
-                <p className="text-lg leading-relaxed font-medium text-sign-ink/80">
+                <p className="text-lg leading-relaxed font-medium text-panel-white/70">
                   {body}
                 </p>
               </div>
-              <div className="rounded-panel border-2 border-sign-ink bg-panel-white p-6 md:p-10">
-                <Demo />
+              <div className="rounded-panel bg-panel-white p-6 text-sign-ink md:p-10">
+                <PromiseDemo name={demo} className={slot} />
               </div>
             </article>
           ))}
@@ -124,21 +166,30 @@ export default function Home() {
 
       <section
         aria-labelledby="upgrade"
-        className="px-9 pt-40 pb-24 md:px-[88px]"
+        className="px-9 pt-36 pb-28 md:px-[88px]"
       >
-        <div className="grid max-w-6xl gap-14">
-          <div className="grid gap-5">
-            <h2
-              id="upgrade"
-              className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]"
+        <div className="grid max-w-6xl gap-16">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+            <div className="grid gap-5">
+              <h2
+                id="upgrade"
+                className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]"
+              >
+                Upgrade, don&apos;t fork.
+              </h2>
+              <p className="max-w-[38rem] text-xl leading-relaxed font-medium text-timetable-grey">
+                Copy-paste kits hand you the code and leave you to keep it.
+                bottega-ui is a package: it keeps getting better in every app
+                at once.
+              </p>
+            </div>
+            <pre
+              tabIndex={0}
+              aria-label="Using bottega-ui"
+              className="overflow-x-auto rounded-panel bg-sign-ink p-6 font-mono focus-visible:focus-ring text-[15px] leading-7 text-panel-white md:p-8"
             >
-              Upgrade, don&apos;t fork.
-            </h2>
-            <p className="max-w-[38rem] text-xl leading-relaxed font-medium text-timetable-grey">
-              Copy-paste kits hand you the code and leave you to keep it.
-              bottega-ui is a package: it keeps getting better in every app at
-              once.
-            </p>
+              <code>{usage}</code>
+            </pre>
           </div>
           <ol className="grid gap-10 lg:grid-cols-3 lg:gap-8">
             {upgradeSteps.map((step) => (
@@ -152,39 +203,63 @@ export default function Home() {
                 <p className="text-base leading-relaxed font-medium text-timetable-grey">
                   {step.body}
                 </p>
-                {step.command && <CopyCommand command={step.command} />}
+                {step.command && (
+                  <CopyCommand command={step.command} label={step.label} />
+                )}
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section aria-labelledby="receipts" className="px-9 py-24 md:px-[88px]">
-        <div className="grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <div className="grid content-start gap-5">
+      <section
+        aria-labelledby="receipts"
+        className="bg-line-yellow px-9 py-28 md:px-[88px]"
+      >
+        <div className="grid max-w-6xl gap-16">
+          <div className="grid max-w-[44rem] gap-5">
             <h2
               id="receipts"
-              className="text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[0.95] font-extrabold tracking-[-0.035em]"
+              className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]"
             >
               Receipts, not reviews.
             </h2>
-            <p className="text-lg leading-relaxed font-medium text-timetable-grey">
+            <p className="text-xl leading-relaxed font-medium text-sign-ink/80">
               No testimonials, no logos. These are the numbers for version{" "}
               {receipts.version}, from the package&apos;s own checks, and anyone
               can run them.
             </p>
-            <a
-              href="https://github.com/kcaparas1630/bottega-ui"
-              className="w-fit text-base font-bold underline decoration-2 underline-offset-4"
-            >
-              Read the tests on GitHub
-            </a>
           </div>
-          <Receipts receipts={receipts.rows} />
+          <dl className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {receipts.rows.map((row) => (
+              <div
+                key={row.title}
+                className="grid content-start gap-3 border-t-2 border-sign-ink pt-5"
+              >
+                <dt className="grid gap-2">
+                  <span className="text-[clamp(4rem,7vw,6rem)] leading-[0.85] font-extrabold tracking-[-0.04em] tabular-nums">
+                    <ReceiptFigure figure={row.figure} />
+                  </span>
+                  <span className="text-lg leading-snug font-extrabold">
+                    {row.title}
+                  </span>
+                </dt>
+                <dd className="text-base leading-relaxed font-medium text-sign-ink/80">
+                  {row.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <a
+            href="https://github.com/kcaparas1630/bottega-ui"
+            className="inline-flex min-h-11 w-fit items-center text-lg font-bold underline decoration-2 underline-offset-4"
+          >
+            Read the tests on GitHub
+          </a>
         </div>
       </section>
 
-      <section aria-labelledby="scope" className="px-9 py-24 md:px-[88px]">
+      <section aria-labelledby="scope" className="px-9 pt-32 pb-24 md:px-[88px]">
         <div className="grid max-w-6xl gap-12">
           <div className="grid max-w-[44rem] gap-5">
             <h2
@@ -220,11 +295,18 @@ export default function Home() {
         <div className="grid justify-items-start gap-10 px-9 pt-28 pb-24 md:px-[88px] md:pt-36">
           <h2
             id="close"
-            className="max-w-5xl text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em] text-balance"
+            className="max-w-5xl text-[clamp(3rem,7vw,6rem)] leading-[0.9] font-extrabold tracking-[-0.04em] text-balance"
           >
             Are you ready to make it yours?
           </h2>
-          <StartBuilding />
+          <div className="flex flex-wrap items-center gap-3.5">
+            <StartBuilding />
+            <CopyCommand
+              command="npm install bottega-ui"
+              label="the install command"
+              tone="ink"
+            />
+          </div>
         </div>
       </section>
     </main>

@@ -1,14 +1,7 @@
 "use client";
 
-import {
-  Button,
-  Checkbox,
-  CheckboxGroup,
-  List,
-  ListRow,
-  Stepper,
-} from "bottega-ui";
-import { useState } from "react";
+import { Button, Checkbox, CheckboxGroup, Stepper } from "bottega-ui";
+import { useRef, useState } from "react";
 
 const extras = ["wrap", "card", "note"];
 
@@ -30,30 +23,40 @@ export function StatesDemo() {
 
 const steps = ["Cart", "Delivery", "Payment"];
 
+/**
+ * Neither button is ever disabled, so keyboard focus never falls to the page:
+ * Back on the first step hands focus to Next, and Next on the last step
+ * starts again.
+ */
 export function MotionDemo() {
   const [current, setCurrent] = useState(1);
+  const next = useRef<HTMLButtonElement>(null);
+  const last = current === steps.length - 1;
 
   return (
     <div className="grid gap-6">
       <Stepper steps={steps} current={current} label="Checkout progress" />
       <div className="flex gap-3">
         <Button
-          disabled={current === 0}
           onClick={() => {
+            if (current === 0) {
+              next.current?.focus();
+              return;
+            }
             setCurrent(current - 1);
           }}
         >
           Back
         </Button>
         <Button
+          ref={next}
           variant="primary"
-          forward
-          disabled={current === steps.length - 1}
+          forward={!last}
           onClick={() => {
-            setCurrent(current + 1);
+            setCurrent(last ? 0 : current + 1);
           }}
         >
-          Next step
+          {last ? "Start again" : "Next step"}
         </Button>
       </div>
     </div>
@@ -83,24 +86,5 @@ export function ForwardDemo() {
         and ignores a second press while it works.
       </p>
     </div>
-  );
-}
-
-export function Receipts({
-  receipts,
-}: {
-  receipts: readonly { title: string; detail: string; value: string }[];
-}) {
-  return (
-    <List label="Receipts" empty="No receipts yet">
-      {receipts.map((receipt) => (
-        <ListRow
-          key={receipt.title}
-          title={receipt.title}
-          detail={receipt.detail}
-          value={receipt.value}
-        />
-      ))}
-    </List>
   );
 }

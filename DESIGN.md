@@ -145,14 +145,14 @@ components:
 
 The site is the package's first host app, and it wears the package's house language unchanged: Schibsted Grotesk, the stone and ink palette, one yellow, 2px ink borders, flat surfaces and the depart, travel, arrive motion grammar. Every component on it is a live `bottega-ui` component drawn exactly as [the package's DESIGN.md](https://github.com/kcaparas1630/bottega-ui/blob/main/DESIGN.md) designs it. This file does not repeat those rules. It records only what the site adds around the pieces: the stage they stand on.
 
-The stage is loud where the pieces are strict. Sign Ink grounds the hero and the close, and the close runs straight into an ink footer. Line Yellow, which the package spends on one forward action per screen, is spent here at sculpture scale twice: as the lit line of a giant working Switch, and as a drenched section ground behind the three promises. Display type is set at billboard scale, weight 800, tracked tight. Stone Ground and Panel White carry the reading sections between the two ink bookends. Playfulness comes from one angled sticker, never from an extra colour.
+The stage is loud where the pieces are strict. Sign Ink grounds the hero, the three promises and the close, and the close runs straight into an ink footer. Line Yellow, which the package spends on one forward action per screen, is spent here at sculpture scale twice: as the lit line of a giant working Switch, and as a drenched section ground behind the receipts, where the package's own numbers are set as display numerals. Display type is set at billboard scale, weight 800, tracked tight. Stone Ground and Panel White carry the reading sections between the two ink bookends. Playfulness comes from one angled sticker, never from an extra colour.
 
 The hero's job is to let the visitor draw the line themselves: a framed product window straddles the seam between the ink stage and the stone page, and the checkout inside it re-skins when the Switch is flipped.
 
 **Key Characteristics:**
 
 - Ink bookends: the top bar and hero, then the close and footer, are one continuous Sign Ink field each.
-- One drenched Line Yellow section; everything placed on it is a white panel with a 2px ink edge.
+- One drenched Line Yellow section, the receipts; nothing yellow is placed on it, and it holds no buttons.
 - Billboard display type: weight 800, line-height 0.86 to 0.92, letter-spacing -0.04em.
 - One giant scaled Switch as the hero object, about a third of the viewport wide on desktop.
 - One angled sticker, rotated 9deg, on the hero object's corner.
@@ -165,7 +165,7 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 
 ### Primary
 
-- **Line Yellow**: the giant Switch's lit line, the drenched promises section, and the Start building action. Hover deepens to **Yellow Deep**.
+- **Line Yellow**: the giant Switch's lit line, the drenched receipts section, and the Start building action. Hover deepens to **Yellow Deep**.
 
 ### Neutral
 
@@ -175,13 +175,13 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 - **Timetable Grey**: lead and body copy on stone; the product window's caption; the sticker's second line.
 - **Ahead Grey**: the giant Switch's line when off.
 - **Disabled Fill**: the product window's chrome rule and its three window dots.
-- **On-ink tones**: secondary copy on ink is white at 70%, links at 75%, outlines at 40%, the unselected Default or Designed word at 35%, and the footer rule at 15%. Body copy on the yellow drench is ink at 80%.
+- **On-ink tones**: secondary copy on ink is white at 70%, links at 75%, outlines at 40%, the unselected Default or Designed word at 35%, and the footer rule at 15%. Body copy on the yellow drench is ink at 80%. Body copy beside the promise demos on ink is white at 70%.
 
 ### Named Rules
 
 **The Bookend Rule.** Sign Ink is a stage, not a surface for panels. It opens the page (top bar into hero) and closes it (close section into footer, with no stone gap between them). The selling sections between the bookends sit on Stone Ground.
 
-**The One Drench Rule.** A page carries at most one Line Yellow section ground. Inside it, every object is a Panel White panel with a 2px Sign Ink border; nothing yellow is placed on the yellow.
+**The One Drench Rule.** A page carries at most one Line Yellow section ground. Nothing yellow is placed on the yellow, and no button sits on it: its numerals, rules and one text link are ink.
 
 **The Stage Inversion Rule.** On Sign Ink, yellow needs no ink edge: the ink is its edge. Outlines on ink are white at 40%, and the focus ring inverts to an ink gap with a white ring.
 
@@ -200,7 +200,7 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 - **Display Billboard** (800, clamp(4rem, 9.5vw, 8.75rem), 0.86): the hero claim, once per page.
 - **Display Close** (800, clamp(3rem, 7vw, 6.5rem), 0.9): the closing question on ink.
 - **Headline** (800, clamp(2.75rem, 6vw, 5.5rem), 0.92): section headlines on stone.
-- **Headline Promise** (800, clamp(2.5rem, 5vw, 4.5rem), 0.92): headlines inside the yellow drench, one step down so the live demo beside them holds its weight.
+- **Headline Promise** (800, clamp(2.5rem, 5vw, 4.5rem), 0.92): the three promise headlines on ink, one step down so the live demo beside them holds its weight.
 - **Subline** (700, clamp(1.5rem, 2.4vw, 2.1rem)): the tagline's second line, white at 70%.
 - **Title** (800, 1.5rem, -0.02em): step and item titles.
 - **Lead** (500, 1.25rem, 1.625): a section's one explanatory paragraph, max about 38rem.
@@ -216,7 +216,7 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 
 ## Layout
 
-Full-bleed bands stacked vertically: ink stage, stone reading sections, one yellow drench, more stone, ink close and footer. No cards in a grid; sections are wide single columns or two-column splits.
+Full-bleed bands stacked vertically: ink stage, stone problem, ink promises, stone upgrade, one yellow drench for the receipts, stone limits, ink close and footer. No cards in a grid; sections are wide single columns or two-column splits.
 
 Two gutters. The **stage gutter** (24px, 56px from md) aligns the top bar, the hero and the product window. The **reading gutter** (36px, 88px from md) indents the selling sections, the close and the footer, so copy sits inside the frame the stage draws.
 
@@ -274,7 +274,7 @@ A white frame with a 2px ink border and 10px corners, a 40px chrome row with thr
 
 ### Demo panel
 
-Panel White, 2px ink border, panel radius, 24px to 40px padding. Holds one live `bottega-ui` composition on the yellow drench.
+Panel White, 2px ink border, panel radius, 24px to 40px padding. Holds one live `bottega-ui` composition on the ink promises section; on ink it needs no border.
 
 ### Step rule
 
@@ -291,7 +291,7 @@ Continues the ink close with no break: a 15% white rule, the wordmark at display
 - **Do** take every component from `bottega-ui` and draw it as the package's DESIGN.md says; only the stage around it belongs to this file.
 - **Do** bookend a page with Sign Ink: ink top bar into an ink hero, ink close into an ink footer.
 - **Do** set display headlines at weight 800, line-height 0.92 or tighter, letter-spacing -0.04em.
-- **Do** put every object on the yellow drench on a Panel White panel with a 2px Sign Ink border.
+- **Do** keep the yellow drench for the receipts: ink numerals, ink rules, no buttons.
 - **Do** show live, working components in panels and windows; the window caption says what is in it.
 - **Do** use white at reduced opacity for secondary tones on ink (70% copy, 75% links, 40% outlines).
 

@@ -19,8 +19,19 @@ html {
   color: var(--color-sign-ink);
 }
 
-:focus-visible {
-  outline: none;
+@layer base {
+  /* The house draws its own focus rings; utilities can still bring back an
+     outline, as the default-kit specimens do. */
+  :focus-visible {
+    outline: none;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
 }
 
 a:focus-visible {
@@ -28,21 +39,4 @@ a:focus-visible {
   box-shadow:
     0 0 0 3px var(--color-panel-white),
     0 0 0 6px var(--color-sign-ink);
-}
-
-@keyframes skin-in {
-  from {
-    opacity: 0;
-    translate: 0 8px;
-  }
-}
-
-.skin-in {
-  animation: skin-in var(--motion-arrive) var(--ease-settle);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skin-in {
-    animation: none;
-  }
 }

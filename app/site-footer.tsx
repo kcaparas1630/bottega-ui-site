@@ -20,12 +20,12 @@ export function SiteFooter() {
               designed.
             </p>
           </div>
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-base font-bold">
+          <ul className="flex flex-wrap gap-x-6 gap-y-1 text-base font-bold">
             {links.map((link) => (
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-panel-white/75 underline-offset-4 transition-colors duration-(--motion-quick) hover:text-panel-white hover:underline"
+                  className="inline-flex min-h-11 items-center text-panel-white/75 underline-offset-4 transition-colors duration-(--motion-quick) hover:text-panel-white hover:underline"
                 >
                   {link.label}
                 </Link>

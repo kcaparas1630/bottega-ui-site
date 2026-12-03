@@ -4,9 +4,12 @@ import { useState } from "react";
 
 export function CopyCommand({
   command,
+  label,
   tone = "stone",
 }: {
   command: string;
+  /** What the command is, read after "Copy" by assistive technology. */
+  label: string;
   tone?: "stone" | "ink";
 }) {
   const [copied, setCopied] = useState(false);
@@ -15,8 +18,8 @@ export function CopyCommand({
     <div
       className={
         tone === "ink"
-          ? "inline-flex min-h-12 items-center gap-4 rounded-control border-2 border-panel-white/40 pr-1.5 pl-4"
-          : "inline-flex min-h-12 items-center gap-4 rounded-control border-2 border-sign-ink bg-panel-white pr-1.5 pl-4"
+          ? "inline-flex min-h-12 items-center gap-4 rounded-control border-2 border-panel-white/40 pr-0.5 pl-4"
+          : "inline-flex min-h-12 items-center gap-4 rounded-control border-2 border-sign-ink bg-panel-white pr-0.5 pl-4"
       }
     >
       <code
@@ -32,8 +35,8 @@ export function CopyCommand({
         type="button"
         className={
           tone === "ink"
-            ? "min-h-9 cursor-pointer rounded-tag px-2.5 text-sm font-bold text-panel-white/70 transition-colors duration-(--motion-quick) hover:bg-panel-white/15 hover:text-panel-white focus-visible:focus-ring"
-            : "min-h-9 cursor-pointer rounded-tag px-2.5 text-sm font-bold text-timetable-grey transition-colors duration-(--motion-quick) hover:bg-stone-ground hover:text-sign-ink focus-visible:focus-ring"
+            ? "min-h-11 cursor-pointer rounded-tag px-2.5 text-sm font-bold text-panel-white/70 transition-colors duration-(--motion-quick) hover:bg-panel-white/15 hover:text-panel-white focus-visible:focus-ring"
+            : "min-h-11 cursor-pointer rounded-tag px-2.5 text-sm font-bold text-timetable-grey transition-colors duration-(--motion-quick) hover:bg-stone-ground hover:text-sign-ink focus-visible:focus-ring"
         }
         onClick={() => {
           void navigator.clipboard.writeText(command).then(() => {
@@ -45,10 +48,10 @@ export function CopyCommand({
         }}
       >
         {copied ? "Copied" : "Copy"}
-        <span className="sr-only"> the install command</span>
+        <span className="sr-only"> {label}</span>
       </button>
       <span role="status" className="sr-only">
-        {copied ? "Install command copied" : ""}
+        {copied ? `Copied ${label}` : ""}
       </span>
     </div>
   );

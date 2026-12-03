@@ -37,24 +37,25 @@ export function readReceipts() {
     version,
     rows: [
       {
-        title: `${String(recorded.tests)} component tests`,
-        detail: "From the last full test run: keyboard, focus and every state, most of them in a real browser",
-        value: "Passing",
+        figure: recorded.tests,
+        title: "component tests, passing",
+        detail:
+          "Keyboard, focus and every state, most of them driven in a real browser.",
       },
       {
-        title: `${String(recorded.screenshotStates)} screenshot states`,
-        detail: "Compared pixel for pixel on every change",
-        value: "Matching",
+        figure: recorded.screenshotStates,
+        title: "screenshot states, matching",
+        detail: "Compared pixel for pixel on every change.",
       },
       {
-        title: "Accessibility scans of every state",
-        detail: "axe, on every component, in every test run",
-        value: "0 violations",
+        figure: 0,
+        title: "accessibility violations",
+        detail: "axe scans every state of every component, in every test run.",
       },
       {
-        title: `${String(recorded.components)} components in ${String(recorded.families)} families`,
-        detail: `Version ${version}, published under the MIT licence`,
-        value: "On npm",
+        figure: recorded.components,
+        title: `components in ${String(recorded.families)} families`,
+        detail: `Version ${version}, on npm today.`,
       },
     ],
   };

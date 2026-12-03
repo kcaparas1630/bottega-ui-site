@@ -16,7 +16,7 @@ export function MobileMenu({
       <Button
         aria-expanded={open}
         aria-controls="mobile-destinations"
-        className="min-h-9 px-3 py-1 text-sm"
+        className="min-h-11 px-4 py-1 text-sm"
         onClick={() => {
           setOpen(!open);
         }}
