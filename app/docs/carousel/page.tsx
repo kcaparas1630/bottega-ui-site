@@ -9,7 +9,8 @@ import {
   TryIt,
 } from "../_family/doc-parts";
 import { familyMetadata } from "../families";
-import { CarouselStatesWhenLoaded } from "./specimens";
+import { Specimens } from "../_family/doc-parts";
+import { CarouselStates } from "./carousel-specimens";
 
 export const metadata = familyMetadata("carousel");
 
@@ -59,7 +60,9 @@ export default function CarouselPage() {
           Press Previous and Next, point at them and Tab to them below. On a
           touch screen, swipe the slides.
         </TryIt>
-        <CarouselStatesWhenLoaded />
+        <Specimens>
+          <CarouselStates />
+        </Specimens>
       </DocSection>
 
       <DocSection id="usage" heading="Use it">

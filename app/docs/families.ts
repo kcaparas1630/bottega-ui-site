@@ -9,49 +9,49 @@ export const families = [
   {
     slug: "button",
     name: "Button",
-    components: "Button",
+    components: ["Button"],
     detail: "Quiet, primary and destructive, with a loading state.",
   },
   {
     slug: "field",
     name: "Field",
-    components: "Field, TextInput, Textarea and Select",
+    components: ["Field", "TextInput", "Textarea", "Select"],
     detail: "Labelled controls with help and errors.",
   },
   {
     slug: "checkbox",
     name: "Checkbox",
-    components: "Checkbox and CheckboxGroup",
+    components: ["Checkbox", "CheckboxGroup"],
     detail: "Including select all and the mixed state.",
   },
   {
     slug: "radio-group",
     name: "Radio group",
-    components: "RadioGroup and Radio",
+    components: ["RadioGroup", "Radio"],
     detail: "One choice, with the arrow keys.",
   },
   {
     slug: "switch",
     name: "Switch",
-    components: "Switch",
+    components: ["Switch"],
     detail: "A setting that takes effect at once.",
   },
   {
     slug: "stepper",
     name: "Stepper",
-    components: "Stepper",
+    components: ["Stepper"],
     detail: "Progress through the steps of a task.",
   },
   {
     slug: "list",
     name: "List",
-    components: "List and ListRow",
+    components: ["List", "ListRow"],
     detail: "Rows of information, never cards.",
   },
   {
     slug: "carousel",
     name: "Carousel",
-    components: "Carousel and CarouselSlide",
+    components: ["Carousel", "CarouselSlide"],
     detail: "Slides that scroll and snap, reachable by keyboard.",
   },
 ] as const;
@@ -90,4 +90,18 @@ export function familyMetadata(slug: FamilySlug): Metadata {
     title: `${family.name} · bottega-ui`,
     description: `${family.components}: every state, live. ${family.detail}`,
   };
+}
+
+/** How many components and families the installed version has. */
+export const componentCount = families.reduce(
+  (count, family) => count + family.components.length,
+  0,
+);
+export const familyCount = families.length;
+
+const list = new Intl.ListFormat("en-GB", { type: "conjunction" });
+
+/** A family's components as a phrase, such as "Checkbox and CheckboxGroup". */
+export function componentsOf(family: (typeof families)[number]) {
+  return list.format(family.components);
 }

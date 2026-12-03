@@ -3,6 +3,7 @@ import { SwitchHero } from "./_home/switch-hero";
 import { PromiseDemo } from "./_home/promise-demo";
 import { ReceiptFigure } from "./_home/receipt-figure";
 import { readReceipts } from "./_home/receipts";
+import { componentCount } from "./docs/families";
 import { CodeBlock } from "./code-block";
 import { StartBuilding } from "./_home/start-building";
 
@@ -259,7 +260,7 @@ export default function Home() {
               What it isn&apos;t.
             </h2>
             <p className="text-xl leading-relaxed font-medium text-timetable-grey">
-              Not a big neutral kit. Fifteen components, each designed to the
+              Not a big neutral kit. {componentCount} components, each designed to the
               last state, rather than fifty you restyle.
             </p>
           </div>

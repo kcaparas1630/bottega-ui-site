@@ -6,7 +6,6 @@ import {
   Field,
   Radio,
   RadioGroup,
-  Select,
   Stepper,
   Switch,
   TextInput,
@@ -18,22 +17,15 @@ import {
   type Corner,
   type Motion,
   type Settings,
-  type Typeface,
-  contrast,
+  contrastVerdict,
   corners,
   houseSettings,
-  isHex,
   overrideCss,
+  parseHex,
   previewProperties,
   typefaces,
 } from "./tokens";
 import { useCopy } from "../_shared/use-copy";
-
-const smallTextMinimum = 4.5;
-
-function ratio(value: number) {
-  return `${(Math.floor(value * 10) / 10).toFixed(1)}:1`;
-}
 
 function ColourControl({
   label,
@@ -51,7 +43,7 @@ function ColourControl({
   const [draft, setDraft] = useState<string | null>(null);
   const noteId = useId();
   const shown = draft ?? value;
-  const typedWrong = draft !== null && !isHex(normalise(draft));
+  const typedWrong = draft !== null && parseHex(draft) === null;
 
   return (
     <div className="grid gap-1">
@@ -71,11 +63,11 @@ function ColourControl({
             onChange={(event) => {
               const typed = event.target.value;
               setDraft(typed);
-              const hex = normalise(typed);
-              if (isHex(hex)) onChange(hex.toLowerCase());
+              const hex = parseHex(typed);
+              if (hex) onChange(hex);
             }}
             onBlur={() => {
-              if (draft !== null && isHex(normalise(draft))) setDraft(null);
+              if (draft !== null && parseHex(draft)) setDraft(null);
             }}
           />
         </Field>
@@ -105,11 +97,6 @@ function ColourControl({
       ) : null}
     </div>
   );
-}
-
-function normalise(typed: string) {
-  const trimmed = typed.trim();
-  return trimmed.startsWith("#") ? trimmed : `#${trimmed}`;
 }
 
 const steps = ["Basket", "Delivery", "Payment"];
@@ -195,9 +182,9 @@ export function Playground() {
   const ink = colours["--color-sign-ink"];
   const surface = colours["--color-panel-white"];
   const ground = colours["--color-stone-ground"];
-  const labelContrast = contrast(accent, ink);
-  const inkContrast = contrast(ink, surface);
-  const groundContrast = contrast(ink, ground);
+  const label = contrastVerdict(ink, accent);
+  const onSurface = contrastVerdict(ink, surface);
+  const onGround = contrastVerdict(ink, ground);
   const css = overrideCss(settings);
 
   return (
@@ -218,11 +205,11 @@ export function Playground() {
                 setColour("--color-line-yellow", value);
               }}
               contrastNote={{
-                under: labelContrast < smallTextMinimum,
+                under: !label.passes,
                 text:
-                  labelContrast < smallTextMinimum
-                    ? `The ink label on this colour is ${ratio(labelContrast)}, under the 4.5:1 that text this size needs. Choose a lighter or darker colour, or change the ink.`
-                    : `The ink label on this colour is ${ratio(labelContrast)}.`,
+                  !label.passes
+                    ? `The ink label on this colour is ${label.ratio}, under the 4.5:1 that text this size needs. Choose a lighter or darker colour, or change the ink.`
+                    : `The ink label on this colour is ${label.ratio}.`,
               }}
             />
             <ColourControl
@@ -234,11 +221,11 @@ export function Playground() {
                 setColour("--color-sign-ink", value);
               }}
               contrastNote={{
-                under: inkContrast < smallTextMinimum,
+                under: !onSurface.passes,
                 text:
-                  inkContrast < smallTextMinimum
-                    ? `Ink on the surface is ${ratio(inkContrast)}, under the 4.5:1 that text needs.`
-                    : `Ink on the surface is ${ratio(inkContrast)}.`,
+                  !onSurface.passes
+                    ? `Ink on the surface is ${onSurface.ratio}, under the 4.5:1 that text needs.`
+                    : `Ink on the surface is ${onSurface.ratio}.`,
               }}
             />
             <ColourControl
@@ -259,31 +246,31 @@ export function Playground() {
                 setColour("--color-stone-ground", value);
               }}
               contrastNote={
-                groundContrast < smallTextMinimum
+                !onGround.passes
                   ? {
                       under: true,
-                      text: `Ink on the ground is ${ratio(groundContrast)}, under the 4.5:1 that text needs.`,
+                      text: `Ink on the ground is ${onGround.ratio}, under the 4.5:1 that text needs.`,
                     }
                   : undefined
               }
             />
           </div>
 
-          <Field label="Typeface" help="Every component reads one family">
-            <Select
-              options={typefaces.map(({ value, label }) => ({ value, label }))}
-              value={settings.typeface}
-              onValueChange={(value) => {
-                const face = typefaces.find((each) => each.value === value);
-                if (face) {
-                  setSettings((now) => ({
-                    ...now,
-                    typeface: face.value as Typeface,
-                  }));
-                }
-              }}
-            />
-          </Field>
+          <RadioGroup
+            legend="Typeface"
+            help="Every component reads one family"
+            value={settings.typeface}
+            onValueChange={(value) => {
+              const face = typefaces.find((each) => each.value === value);
+              if (face) {
+                setSettings((now) => ({ ...now, typeface: face.value }));
+              }
+            }}
+          >
+            {typefaces.map((face) => (
+              <Radio key={face.value} value={face.value} label={face.label} />
+            ))}
+          </RadioGroup>
 
           <RadioGroup
             legend="Corners"

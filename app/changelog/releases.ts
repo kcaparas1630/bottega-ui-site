@@ -1,4 +1,4 @@
-import { installedVersion } from "../_home/receipts";
+import { checkRecorded, installedVersion } from "../_shared/installed-package";
 
 /**
  * The package's release notes, copied word for word from
@@ -194,11 +194,12 @@ const releases: readonly Release[] = [
 /** Every recorded release, newest first. Throws when the installed package is a release not copied here yet. */
 export function readReleases() {
   const version = installedVersion();
-  if (!releases.some((release) => release.version === version)) {
-    throw new Error(
-      `bottega-ui ${version} is installed, but app/changelog/releases.ts has no notes for it. Copy the new release notes from packages/ui/CHANGELOG.md in kcaparas1630/bottega-ui into app/changelog/releases.ts.`,
-    );
-  }
+  checkRecorded(
+    version,
+    releases.map((release) => release.version),
+    "The release notes",
+    "Copy the new release notes from packages/ui/CHANGELOG.md in kcaparas1630/bottega-ui into app/changelog/releases.ts.",
+  );
 
   return { installed: version, releases };
 }

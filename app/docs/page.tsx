@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyCommand } from "../copy-command";
 import { CodeBlock } from "../code-block";
-import { familyHref, families } from "./families";
+import { installedVersion } from "../_shared/installed-package";
+import { componentsOf, familyHref, families } from "./families";
 
 export const metadata: Metadata = {
   title: "Getting started · bottega-ui",
@@ -138,7 +139,7 @@ export default function GettingStarted() {
             id="components"
             className="text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-extrabold tracking-[-0.03em]"
           >
-            What is in version 0.1.0
+            What is in version {installedVersion()}
           </h2>
           <p className="max-w-[40rem] text-lg leading-relaxed font-medium text-timetable-grey">
             Each family has a page with every state live, how to use it,
@@ -156,7 +157,7 @@ export default function GettingStarted() {
                 className="grid gap-1 rounded-control py-5"
               >
                 <span className="text-lg font-extrabold underline decoration-2 underline-offset-4">
-                  {family.components}
+                  {componentsOf(family)}
                 </span>
                 <span className="text-base font-medium text-timetable-grey">
                   {family.detail}

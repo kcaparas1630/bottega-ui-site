@@ -2,7 +2,7 @@
 
 import { Switch } from "bottega-ui";
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { firstOrder, type Order } from "./checkout-order";
 import { CopyCommand } from "../copy-command";
 import { DefaultCheckout } from "./default-checkout";
@@ -28,11 +28,8 @@ export function SwitchHero({ version }: { version: string }) {
   const [designed, setDesigned] = useState(false);
   const [afterFlip, setAfterFlip] = useState(false);
   const [order, setOrder] = useState<Order>(firstOrder);
-  const preloaded = useRef(false);
-
+  // A repeated import() is answered from the module cache, so this is cheap.
   const preload = () => {
-    if (preloaded.current) return;
-    preloaded.current = true;
     void loadDesignedCheckout();
   };
 

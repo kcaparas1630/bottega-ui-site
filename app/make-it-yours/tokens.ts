@@ -134,6 +134,32 @@ function luminance(hex: string) {
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
+/** A typed colour as a lowercase #rrggbb, or null if it is not one. A missing # is added. */
+export function parseHex(typed: string): string | null {
+  const trimmed = typed.trim();
+  const hex = trimmed.startsWith("#") ? trimmed : `#${trimmed}`;
+  return isHex(hex) ? hex.toLowerCase() : null;
+}
+
+/** The smallest contrast WCAG AA asks of body-size text. */
+export const textContrastMinimum = 4.5;
+
+/**
+ * How one colour reads on another: the ratio written as "4.4:1", rounded
+ * down so it never looks better than it is, and whether text passes.
+ */
+export function contrastVerdict(
+  foreground: string,
+  background: string,
+  minimum = textContrastMinimum,
+) {
+  const value = contrast(foreground, background);
+  return {
+    ratio: `${(Math.floor(value * 10) / 10).toFixed(1)}:1`,
+    passes: value >= minimum,
+  };
+}
+
 /** The WCAG contrast ratio of two colours, from 1 to 21. */
 export function contrast(one: string, two: string) {
   const [lighter, darker] = [luminance(one), luminance(two)].sort(
