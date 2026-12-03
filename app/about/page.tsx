@@ -248,7 +248,7 @@ export default function About() {
 
           <DefaultPanel>
             <DefaultLine>
-              This is that page. I have built it before, and so have you.
+              This is that page. I have built it before, and maybe so have you.
             </DefaultLine>
           </DefaultPanel>
 
