@@ -30,6 +30,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
         content: "#smooth-content",
         smooth: 1.4,
         smoothTouch: 0.2,
+        // Bring focused elements into view only when they are on the page,
+        // not in the menu, which sits above it.
+        onFocusIn: (_, event) =>
+          event.target instanceof Element &&
+          event.target.closest("#smooth-content") !== null,
       });
 
       const followInPageLink = (event: MouseEvent) => {

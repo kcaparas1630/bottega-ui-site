@@ -114,9 +114,13 @@ export function MobileMenu({
     if (!dialog) return;
     if (open && !dialog.open) {
       dialog.showModal();
-      dialog
-        .querySelector("[aria-current=page]")
-        ?.scrollIntoView({ block: "center" });
+      // Scroll only the list, never the page behind it.
+      const list = dialog.querySelector("nav");
+      const current = list?.querySelector<HTMLElement>("[aria-current=page]");
+      if (list && current) {
+        list.scrollTop =
+          current.offsetTop - list.offsetTop - list.clientHeight / 2;
+      }
     }
     if (!open && dialog.open) dialog.close();
   }, [open]);
