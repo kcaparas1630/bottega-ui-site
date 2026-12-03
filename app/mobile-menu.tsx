@@ -28,12 +28,13 @@ const dragToClose = 120;
 const flickToClose = 0.6;
 
 /**
- * The one menu on small screens. A round button floats at the bottom right,
- * so the header holds only the name, and opens a sheet that rises from the
- * bottom with every page of the site in it, under small headings. A search
- * field narrows the list, and the page the visitor is on is scrolled into
- * view. Dragging the sheet down by its handle closes it, as do tapping the
- * handle, Escape, a tap outside and choosing a page.
+ * The one menu below desktop width. A round button floats at the bottom right,
+ * so the header holds only the name, and opens a sheet with every page of the
+ * site in it, under small headings. A search field narrows the list, and the
+ * page the visitor is on is scrolled into view. On phones the sheet rises
+ * from the bottom and dragging its handle down closes it; on wider screens it
+ * slides in from the left. The round close button, Escape, a tap outside and
+ * choosing a page close it everywhere.
  */
 export function MobileMenu({
   destinations,
@@ -101,16 +102,16 @@ export function MobileMenu({
         ref={sheet}
         id="mobile-menu"
         aria-label="Menu"
-        className="menu-sheet fixed inset-x-0 top-auto bottom-0 m-0 h-[calc(100dvh-3.5rem)] max-h-none w-full max-w-none flex-col overflow-hidden rounded-t-[1.25rem] border-2 border-b-0 border-sign-ink bg-panel-white text-sign-ink open:flex"
+        className="menu-sheet fixed inset-x-0 top-auto bottom-0 m-0 h-[calc(100dvh-3.5rem)] max-h-none w-full max-w-none flex-col overflow-hidden rounded-t-[1.25rem] border-2 border-b-0 border-sign-ink bg-panel-white text-sign-ink open:flex sm:top-0 sm:right-auto sm:h-dvh sm:w-[22rem] sm:rounded-none sm:border-0 sm:border-r-2"
         onClose={close}
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
       >
-        <button
-          type="button"
-          aria-label="Close menu"
-          className="flex h-8 w-full shrink-0 touch-none cursor-grab items-center justify-center focus-visible:focus-ring active:cursor-grabbing"
+        <div
+          aria-hidden="true"
+          data-menu-handle
+          className="flex h-8 w-full shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing sm:hidden"
           onClick={() => {
             if (!drag.current || drag.current.down < 6) close();
           }}
@@ -140,8 +141,22 @@ export function MobileMenu({
           }}
         >
           <span className="h-1.5 w-12 rounded-full bg-ahead-grey" />
-        </button>
-        <div className="flex shrink-0 px-3 pb-3">
+        </div>
+        <div className="flex shrink-0 items-center gap-2 px-3 pb-3 sm:pt-3">
+          <button
+            type="button"
+            aria-label="Close menu"
+            className="order-2 grid size-11 shrink-0 place-items-center rounded-full border-2 border-sign-ink hover:bg-stone-ground focus-visible:focus-ring"
+            onClick={close}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
+              <path
+                d="M6 6l12 12M18 6L6 18"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              />
+            </svg>
+          </button>
           <input
             type="search"
             aria-label="Search the menu"

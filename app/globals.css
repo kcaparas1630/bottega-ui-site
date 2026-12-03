@@ -87,6 +87,26 @@ a:focus-visible {
     background: rgb(23 23 21 / 0);
   }
 }
+@media (min-width: 40rem) {
+  .menu-sheet {
+    translate: -20% 0;
+    opacity: 0;
+    transition:
+      translate 420ms var(--ease-settle),
+      opacity 200ms linear,
+      overlay 420ms allow-discrete,
+      display 420ms allow-discrete;
+  }
+  .menu-sheet[open] {
+    opacity: 1;
+  }
+  @starting-style {
+    .menu-sheet[open] {
+      translate: -20% 0;
+      opacity: 0;
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .menu-sheet,
   .menu-sheet::backdrop {
