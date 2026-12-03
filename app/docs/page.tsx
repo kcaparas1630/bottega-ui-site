@@ -69,7 +69,7 @@ function Step({
 
 export default function GettingStarted() {
   return (
-    <main id="content" className="px-6 pt-20 pb-32 md:px-[88px]">
+    <main id="content" tabIndex={-1} className="outline-none px-6 pt-20 pb-32 md:px-[88px]">
       <div className="grid max-w-6xl gap-16">
         <header className="grid max-w-[46rem] gap-6">
           <h1 className="text-[clamp(3rem,7vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">

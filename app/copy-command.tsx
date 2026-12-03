@@ -13,6 +13,7 @@ export function CopyCommand({
   tone?: "stone" | "ink";
 }) {
   const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   return (
     <div
@@ -39,19 +40,28 @@ export function CopyCommand({
             : "min-h-11 cursor-pointer rounded-tag px-2.5 text-sm font-bold text-timetable-grey transition-colors duration-(--motion-quick) hover:bg-stone-ground hover:text-sign-ink focus-visible:focus-ring"
         }
         onClick={() => {
-          void navigator.clipboard.writeText(command).then(() => {
-            setCopied(true);
-            window.setTimeout(() => {
-              setCopied(false);
-            }, 2000);
-          });
+          navigator.clipboard.writeText(command).then(
+            () => {
+              setCopied(true);
+              window.setTimeout(() => {
+                setCopied(false);
+              }, 2000);
+            },
+            () => {
+              setFailed(true);
+            },
+          );
         }}
       >
         {copied ? "Copied" : "Copy"}
         <span className="sr-only"> {label}</span>
       </button>
       <span role="status" className="sr-only">
-        {copied ? `Copied ${label}` : ""}
+        {copied
+          ? `Copied ${label}`
+          : failed
+            ? "Copying is blocked here. Select the command and copy it."
+            : ""}
       </span>
     </div>
   );

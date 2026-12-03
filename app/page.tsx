@@ -84,7 +84,7 @@ export default function Home() {
   const receipts = readReceipts();
 
   return (
-    <main id="content">
+    <main id="content" tabIndex={-1}>
       <SwitchHero />
 
       <section

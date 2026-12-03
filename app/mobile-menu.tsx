@@ -2,6 +2,7 @@
 
 import { Button } from "bottega-ui";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 export function MobileMenu({
@@ -10,6 +11,7 @@ export function MobileMenu({
   destinations: readonly { href: string; label: string }[];
 }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const menu = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -59,7 +61,10 @@ export function MobileMenu({
             <li key={destination.href}>
               <Link
                 href={destination.href}
-                className="flex min-h-12 items-center rounded-control px-4 hover:bg-stone-ground"
+                aria-current={
+                  pathname.startsWith(destination.href) ? "page" : undefined
+                }
+                className="flex min-h-12 aria-[current=page]:underline aria-[current=page]:decoration-line-yellow aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[6px] items-center rounded-control px-4 hover:bg-stone-ground"
                 onClick={() => {
                   setOpen(false);
                 }}
