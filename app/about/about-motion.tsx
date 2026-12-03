@@ -58,8 +58,8 @@ export function AboutMotion() {
             furthest = self.progress;
             gsap.to(animation, {
               progress: furthest,
-              duration: 0.35,
-              ease: "power1.out",
+              duration: 0.5,
+              ease: "power2.out",
               overwrite: true,
             });
           },
@@ -139,9 +139,11 @@ export function AboutMotion() {
               aria: "none",
             });
             gsap.set(split.words, { color: part.dataset.read });
+            // Each word takes three words' worth of scroll to turn, so a few
+            // are always part-way and the light moves as a soft wave.
             reading.to(split.words, {
               color: lit,
-              duration: 0.2,
+              duration: 0.6,
               stagger: 0.2,
               ease: "none",
             });
@@ -152,7 +154,7 @@ export function AboutMotion() {
           reading.to({}, { duration: reading.duration() * 0.18 });
 
           if (fits) {
-            const hold = Math.min(220, Math.max(70, words * 5));
+            const hold = Math.min(290, Math.max(90, words * 6.5));
             panel.style.height = `calc(100lvh + ${String(hold)}lvh)`;
             held.push(panel);
           }

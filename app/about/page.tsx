@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Outfit } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { readReceipts } from "../_home/receipts";
@@ -24,8 +25,12 @@ const defaultUnlit = "#80808a";
 /** The same, on the stone ground below the line. */
 const designedUnlit = "#85857d";
 
-const defaultFace =
-  "font-[Inter,ui-sans-serif,system-ui,-apple-system,'Segoe_UI',Roboto,sans-serif]";
+/**
+ * The default side's typeface: a friendly geometric face of the kind a
+ * generated page arrives in. Only this page loads it.
+ */
+const outfit = Outfit({ subsets: ["latin"], display: "swap" });
+const defaultFace = outfit.className;
 
 /**
  * One screen of the story. The motion holds its child still while it is
@@ -153,7 +158,7 @@ export default function About() {
           </p>
           <h1 className="max-w-[13ch] text-[clamp(2.75rem,8vw,5.5rem)] leading-[1.02] font-bold tracking-[-0.04em]">
             Why we drew{" "}
-            <span className="bg-linear-to-r from-[#2563eb] to-[#7c3aed] bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-[#2563eb] to-[#7c3aed] bg-clip-text whitespace-nowrap text-transparent">
               the line
             </span>
           </h1>
