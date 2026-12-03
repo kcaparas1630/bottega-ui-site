@@ -9,7 +9,7 @@ const recorded = {
   families: 8,
 } as const;
 
-function installedVersion() {
+export function installedVersion() {
   const manifest: unknown = JSON.parse(
     readFileSync(join(process.cwd(), "node_modules", "bottega-ui", "package.json"), "utf8"),
   );
