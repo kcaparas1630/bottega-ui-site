@@ -46,6 +46,7 @@ function Panel({
 function DefaultLine({ children }: { children: ReactNode }) {
   return (
     <p
+      data-enter
       data-read={defaultUnlit}
       className="mx-auto max-w-[24ch] text-center text-[clamp(1.75rem,4.4vw,3.25rem)] leading-[1.2] font-semibold tracking-[-0.025em] text-[#18181b] md:max-w-[26ch]"
     >
@@ -98,7 +99,7 @@ function Rule({
 }) {
   return (
     <Panel className="border-t-2 border-sign-ink bg-stone-ground lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-center lg:gap-20">
-      <div className="grid gap-5 md:gap-6">
+      <div data-enter className="grid gap-5 md:gap-6">
         <h2 className="text-[clamp(2.25rem,6vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em]">
           {title}
         </h2>
@@ -109,7 +110,7 @@ function Rule({
           {children}
         </p>
       </div>
-      {proof}
+      {proof && <div data-enter>{proof}</div>}
     </Panel>
   );
 }
@@ -277,6 +278,7 @@ export default function About() {
           </div>
           <div className="grid content-start bg-stone-ground px-6 pt-10 pb-16 md:px-14 md:pt-14">
             <p
+              data-enter
               data-read={designedUnlit}
               className="max-w-[14ch] text-[clamp(2.75rem,8vw,6.5rem)] leading-[1] font-extrabold tracking-[-0.045em]"
             >
@@ -321,7 +323,10 @@ export default function About() {
                     key={row.title}
                     className="grid gap-2 border-t-[6px] border-sign-ink pt-4"
                   >
-                    <dd className="text-[clamp(3.5rem,8vw,6rem)] leading-none font-extrabold tracking-[-0.05em] tabular-nums">
+                    <dd
+                      data-count
+                      className="text-[clamp(3.5rem,8vw,6rem)] leading-none font-extrabold tracking-[-0.05em] tabular-nums"
+                    >
                       {row.figure}
                     </dd>
                     <dt className="text-base font-bold text-timetable-grey">

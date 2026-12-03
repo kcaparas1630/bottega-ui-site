@@ -4,8 +4,10 @@ import { useEffect } from "react";
 import { loadMotion, prefersStillness } from "../_shared/motion";
 
 /**
- * The About page's motion. Each `data-panel` is one screen of the story. It
- * rises into place with the scroll, holds still, and is then read: the words
+ * The About page's motion. Each `data-panel` is one screen of the story. As
+ * it arrives, its `data-enter` content rises from a fifth of a screen below
+ * and fades in, landing as the panel fills the screen. The panel then holds
+ * still and is read: the words
  * of each `data-read="<colour>"` sentence start in that colour and turn to
  * the sentence's own colour one by one, and a `data-line` inside it is drawn
  * from left to right, all in the order they appear.
@@ -14,8 +16,11 @@ import { loadMotion, prefersStillness } from "../_shared/motion";
  * so the longer the text, the longer it holds. A panel whose content does not
  * fit one screen is not held; it is read as it climbs instead.
  *
- * Reading only moves forward: scrolling back up leaves words lit and the line
- * drawn. It renders nothing. Without JavaScript, or under reduced motion,
+ * A `data-count` number counts up from 0 once, on a timer, when its panel
+ * arrives. It does not follow the scroll.
+ *
+ * Nothing runs backwards: scrolling back up leaves content in place, words
+ * lit and the line drawn. It renders nothing. Without JavaScript, or under reduced motion,
  * every panel is one plain screen with its sentences lit and its line drawn.
  */
 export function AboutMotion() {
@@ -27,10 +32,85 @@ export function AboutMotion() {
     void loadMotion().then(({ gsap, ScrollTrigger, SplitText }) => {
       if (cancelled) return;
       const held: HTMLElement[] = [];
+      const counted: { figure: HTMLElement; value: number }[] = [];
+      /** Plays a paused animation as far as the scroll has ever reached. */
+      const follow = (
+        animation: gsap.core.Animation,
+        trigger: HTMLElement,
+        start: string,
+        end: string,
+      ) => {
+        let furthest = 0;
+        ScrollTrigger.create({
+          trigger,
+          start,
+          end,
+          onUpdate: (self) => {
+            if (self.progress <= furthest) return;
+            furthest = self.progress;
+            gsap.to(animation, {
+              progress: furthest,
+              duration: 0.35,
+              ease: "power1.out",
+              overwrite: true,
+            });
+          },
+        });
+      };
       const context = gsap.context(() => {
         for (const panel of gsap.utils.toArray<HTMLElement>("[data-panel]")) {
           const screen = panel.firstElementChild;
           if (!(screen instanceof HTMLElement)) continue;
+
+          // Measured before anything is moved, so the offset cannot count.
+          const fits = screen.scrollHeight <= window.innerHeight + 1;
+
+          const entering = screen.querySelectorAll<HTMLElement>("[data-enter]");
+          if (entering.length > 0) {
+            follow(
+              gsap
+                .timeline({ paused: true })
+                .fromTo(
+                  entering,
+                  { y: () => window.innerHeight * 0.2 },
+                  { y: 0, duration: 1, ease: "none" },
+                )
+                .fromTo(
+                  entering,
+                  { autoAlpha: 0 },
+                  { autoAlpha: 1, duration: 0.6, ease: "none" },
+                  0,
+                ),
+              panel,
+              "top 75%",
+              "top top",
+            );
+          }
+
+          for (const figure of screen.querySelectorAll<HTMLElement>(
+            "[data-count]",
+          )) {
+            const value = Number(figure.textContent);
+            if (!(value > 0)) continue;
+            counted.push({ figure, value });
+            figure.textContent = "0";
+            const count = { value: 0 };
+            ScrollTrigger.create({
+              trigger: panel,
+              start: "top 25%",
+              once: true,
+              onEnter: () => {
+                gsap.to(count, {
+                  value,
+                  duration: 1.8,
+                  ease: "power2.out",
+                  onUpdate: () => {
+                    figure.textContent = String(Math.round(count.value));
+                  },
+                });
+              },
+            });
+          }
 
           const reading = gsap.timeline({ paused: true });
           let words = 0;
@@ -60,35 +140,22 @@ export function AboutMotion() {
           // A short rest on the finished sentence before the panel lets go.
           reading.to({}, { duration: reading.duration() * 0.18 });
 
-          const fits = screen.scrollHeight <= window.innerHeight + 1;
           if (fits) {
             const hold = Math.min(220, Math.max(70, words * 5));
             panel.style.height = `calc(100svh + ${String(hold)}svh)`;
             held.push(panel);
           }
 
-          let furthest = 0;
-          ScrollTrigger.create({
-            trigger: panel,
-            start: fits ? "top top" : "top 35%",
-            end: "bottom bottom",
-            onUpdate: (self) => {
-              if (self.progress <= furthest) return;
-              furthest = self.progress;
-              gsap.to(reading, {
-                progress: furthest,
-                duration: 0.35,
-                ease: "power1.out",
-                overwrite: true,
-              });
-            },
-          });
+          follow(reading, panel, fits ? "top top" : "top 35%", "bottom bottom");
         }
         ScrollTrigger.refresh();
       });
       revert = () => {
         context.revert();
         for (const panel of held) panel.style.height = "";
+        for (const { figure, value } of counted) {
+          figure.textContent = String(value);
+        }
       };
     });
 
