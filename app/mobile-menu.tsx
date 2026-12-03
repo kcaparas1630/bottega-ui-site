@@ -9,6 +9,15 @@ const heading = "px-3 pt-5 pb-1 text-sm font-bold text-timetable-grey";
 const row =
   "flex min-h-11 items-center rounded-control px-3 text-lg font-bold hover:bg-stone-ground focus-visible:focus-ring aria-[current=page]:bg-stone-ground";
 
+/**
+ * Where else bottega-ui lives, at the foot of the menu. Add a social account
+ * here once it exists.
+ */
+const elsewhere = [
+  { href: "https://github.com/kcaparas1630/bottega-ui", label: "GitHub" },
+  { href: "https://www.npmjs.com/package/bottega-ui", label: "npm" },
+];
+
 /** Three lines, the usual mark for a menu. */
 function MenuIcon() {
   return (
@@ -76,13 +85,11 @@ export function MobileMenu({
   const pages = [
     ...destinations.filter((destination) => destination.href !== "/docs"),
   ].filter((page) => matches(page.label));
-  const showGitHub = matches("GitHub");
   const showStart = matches("Getting started", "Docs", "Install");
   const components = families.filter((family) =>
     matches(family.name, family.detail, ...family.components),
   );
-  const nothing =
-    pages.length === 0 && !showGitHub && !showStart && components.length === 0;
+  const nothing = pages.length === 0 && !showStart && components.length === 0;
 
   return (
     <div className="lg:hidden">
@@ -175,7 +182,7 @@ export function MobileMenu({
           aria-label="All pages"
           className="min-h-0 flex-1 overflow-y-auto overscroll-none border-t-2 border-sign-ink px-2 pb-6"
         >
-          {(pages.length > 0 || showGitHub) && (
+          {pages.length > 0 && (
             <>
               <h2 className={heading}>Site</h2>
               <ul>
@@ -193,16 +200,6 @@ export function MobileMenu({
                     </Link>
                   </li>
                 ))}
-                {showGitHub && (
-                  <li>
-                    <a
-                      href="https://github.com/kcaparas1630/bottega-ui"
-                      className={row}
-                    >
-                      GitHub
-                    </a>
-                  </li>
-                )}
               </ul>
             </>
           )}
@@ -255,6 +252,33 @@ export function MobileMenu({
             </p>
           )}
         </nav>
+        <ul
+          aria-label="Elsewhere"
+          className="flex shrink-0 gap-2 border-t-2 border-sign-ink px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+        >
+          {elsewhere.map((place) => (
+            <li key={place.href}>
+              <a
+                href={place.href}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-control border-2 border-sign-ink px-3 text-sm font-bold hover:bg-stone-ground focus-visible:focus-ring"
+              >
+                {place.label}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  className="size-3.5"
+                >
+                  <path
+                    d="M5 3h8v8M13 3 3 13"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
       </dialog>
     </div>
   );
