@@ -40,3 +40,20 @@ a:focus-visible {
     0 0 0 3px var(--color-panel-white),
     0 0 0 6px var(--color-sign-ink);
 }
+
+/* The hero switch's thumb slides across at one steady speed and keeps its
+   colour. Set here, and firmly, because the package's switch speeds
+   every transition up while it is pressed, and on a phone a tap counts as a
+   press: a class on the thumb lost to that rule for the movement and slowed
+   its colour changes instead. */
+.hero-thumb {
+  /* It stays white: no hover or pressed tint, so the slide is the only change. */
+  background-color: var(--color-panel-white) !important;
+  transition: translate 1000ms linear !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-thumb {
+    transition: none !important;
+  }
+}
