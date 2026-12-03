@@ -58,16 +58,19 @@ a:focus-visible {
   }
 }
 
-/* The phone menu: a sheet that rises from the bottom edge. */
+/* The phone menu: a panel that slides in from the left edge. */
 .menu-sheet {
-  translate: 0 100%;
+  translate: -20% 0;
+  opacity: 0;
   transition:
     translate 420ms var(--ease-settle),
+    opacity 200ms linear,
     overlay 420ms allow-discrete,
     display 420ms allow-discrete;
 }
 .menu-sheet[open] {
   translate: 0 0;
+  opacity: 1;
 }
 .menu-sheet::backdrop {
   background: rgb(23 23 21 / 0);
@@ -81,7 +84,8 @@ a:focus-visible {
 }
 @starting-style {
   .menu-sheet[open] {
-    translate: 0 100%;
+    translate: -20% 0;
+    opacity: 0;
   }
   .menu-sheet[open]::backdrop {
     background: rgb(23 23 21 / 0);

@@ -15,6 +15,7 @@ export function SiteNavigation() {
         aria-label="Site"
         className="relative flex h-[72px] items-center px-6 text-[15px] font-bold md:px-14"
       >
+        <MobileMenu destinations={destinations} />
         <Link
           href="/"
           className="mr-auto inline-flex min-h-11 items-center text-xl font-extrabold tracking-[-0.02em]"
@@ -22,7 +23,6 @@ export function SiteNavigation() {
           bottega-ui
         </Link>
         <NavLinks />
-        <MobileMenu destinations={destinations} />
         <a
           href="https://github.com/kcaparas1630/bottega-ui"
           className="ml-3 hidden h-11 items-center rounded-tag border-2 border-panel-white/40 px-3 transition-colors duration-(--motion-quick) hover:border-panel-white sm:inline-flex"

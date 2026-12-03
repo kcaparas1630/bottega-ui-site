@@ -4,22 +4,17 @@ import { Button } from "bottega-ui";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { componentsOf, families, familyHref } from "./docs/families";
-import { FamilyGlyph } from "./family-glyph";
+import { families, familyHref } from "./docs/families";
 
 const heading = "px-3 pt-5 pb-1 text-sm font-bold text-timetable-grey";
 const row =
   "flex min-h-11 items-center rounded-control px-3 text-lg font-bold hover:bg-stone-ground focus-visible:focus-ring aria-[current=page]:bg-stone-ground";
 
-/** How far the sheet must be dragged down before letting go closes it. */
-const dragToClose = 110;
-
 /**
- * The one menu on small screens: a sheet that rises from the bottom edge with
- * every page of the site in it. Site pages come first as plain rows, then the
- * components, each with a small drawing and a line about it. A search field
- * narrows the list, and the page the visitor is on is scrolled into view.
- * Escape, a tap outside, dragging the handle down or choosing a page closes it.
+ * The one menu on small screens: an icon before the name opens a panel from
+ * the left edge with every page of the site in it, under small headings. A
+ * search field narrows the list, and the page the visitor is on is scrolled
+ * into view. Escape, a tap outside or choosing a page closes it.
  */
 export function MobileMenu({
   destinations,
@@ -30,7 +25,6 @@ export function MobileMenu({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const sheet = useRef<HTMLDialogElement>(null);
-  const dragStart = useRef<number | null>(null);
 
   useEffect(() => {
     const dialog = sheet.current;
@@ -60,64 +54,45 @@ export function MobileMenu({
     matches(family.name, family.detail, ...family.components),
   );
   const nothing =
-    pages.length === 0 &&
-    !showGitHub &&
-    !showStart &&
-    components.length === 0;
+    pages.length === 0 && !showGitHub && !showStart && components.length === 0;
 
   return (
-    <div className="lg:hidden">
-      <Button
+    <div className="-ml-2 mr-2 lg:hidden">
+      <button
+        type="button"
+        aria-label="Menu"
         aria-haspopup="dialog"
-        className="min-h-11 px-4 py-1 text-sm"
+        className="grid size-11 place-items-center rounded-control hover:bg-panel-white/10 focus-visible:focus-ring"
         onClick={() => {
           setQuery("");
           setOpen(true);
         }}
       >
-        Menu
-      </Button>
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6">
+          <rect
+            x="3"
+            y="4"
+            width="18"
+            height="16"
+            rx="2"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          />
+          <path d="M9 4v16" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      </button>
       <dialog
         ref={sheet}
         id="mobile-menu"
         aria-label="Menu"
-        className="menu-sheet fixed inset-x-0 top-auto bottom-0 m-0 h-[calc(100dvh-3.5rem)] max-h-none w-full max-w-none flex-col overflow-hidden rounded-t-[1.25rem] border-2 border-b-0 border-sign-ink bg-panel-white text-sign-ink open:flex"
+        className="menu-sheet fixed inset-y-0 right-auto left-0 m-0 h-dvh max-h-none w-[min(22rem,85vw)] max-w-none flex-col overflow-hidden border-0 border-r-2 border-sign-ink bg-panel-white text-sign-ink open:flex"
         onClose={close}
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
       >
-        <div
-          className="flex shrink-0 touch-none justify-center pt-2.5 pb-2"
-          onPointerDown={(event) => {
-            dragStart.current = event.clientY;
-            event.currentTarget.setPointerCapture(event.pointerId);
-          }}
-          onPointerMove={(event) => {
-            if (dragStart.current === null || !sheet.current) return;
-            const down = Math.max(0, event.clientY - dragStart.current);
-            sheet.current.style.transition = "none";
-            sheet.current.style.translate = `0 ${down}px`;
-          }}
-          onPointerUp={(event) => {
-            if (dragStart.current === null || !sheet.current) return;
-            const down = event.clientY - dragStart.current;
-            dragStart.current = null;
-            sheet.current.style.transition = "";
-            sheet.current.style.translate = "";
-            if (down > dragToClose) close();
-          }}
-          onPointerCancel={() => {
-            dragStart.current = null;
-            if (!sheet.current) return;
-            sheet.current.style.transition = "";
-            sheet.current.style.translate = "";
-          }}
-        >
-          <span className="h-1.5 w-14 rounded-full bg-ahead-grey" />
-        </div>
-
-        <div className="flex shrink-0 items-center gap-2 px-3 pb-3">
+        <div className="flex shrink-0 items-center gap-2 p-3">
           <input
             type="search"
             aria-label="Search the menu"
@@ -204,20 +179,10 @@ export function MobileMenu({
                           ? "page"
                           : undefined
                       }
-                      className="flex items-center gap-3 rounded-control p-3 hover:bg-stone-ground focus-visible:focus-ring aria-[current=page]:bg-stone-ground aria-[current=page]:[&_svg]:bg-panel-white"
+                      className={row}
                       onClick={close}
                     >
-                      <FamilyGlyph slug={family.slug} />
-                      <span className="grid min-w-0">
-                        <span className="text-lg leading-tight font-bold">
-                          {family.name}
-                        </span>
-                        <span className="text-sm font-normal text-timetable-grey">
-                          {family.components.length > 1
-                            ? componentsOf(family)
-                            : family.detail}
-                        </span>
-                      </span>
+                      {family.name}
                     </Link>
                   </li>
                 ))}
