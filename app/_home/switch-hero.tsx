@@ -78,7 +78,8 @@ export function SwitchHero({ version }: { version: string }) {
     const outgoing = look(designed ? "default" : "designed");
 
     let cancelled = false;
-    let timeline: { progress: (value: number) => unknown; kill: () => void } | undefined;
+    let timeline:
+      { progress: (value: number) => unknown; kill: () => void } | undefined;
     void loadMotion().then(({ gsap }) => {
       if (cancelled) return;
       const swap = gsap.timeline();
@@ -124,14 +125,18 @@ export function SwitchHero({ version }: { version: string }) {
     `cursor-pointer transition-colors duration-[600ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none ${on ? "text-panel-white" : "text-panel-white/35 hover:text-panel-white/60"}`;
 
   return (
-    <>
+    // On desktop the stage and the example fill the first screen below the
+    // nav (on tall, narrow screens that would leave bands of empty ink): the claim and switch sit centred on the ink, the example rests at
+    // the bottom, and the next section starts just below the fold.
+    <div className="lg:flex lg:min-h-[calc(100svh-72px)] lg:flex-col">
       <section
         aria-labelledby="claim"
-        className="bg-sign-ink px-6 text-panel-white md:px-14"
+        className="bg-sign-ink px-6 text-panel-white md:px-14 lg:flex lg:flex-1 lg:flex-col lg:justify-center"
       >
         <div
           data-hero-copy
-          className="grid gap-x-12 gap-y-6 pt-6 pb-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-7 lg:pt-10 lg:pb-10">
+          className="grid w-full gap-x-12 gap-y-6 pt-6 pb-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-7 lg:pt-10 lg:pb-10"
+        >
           <h1
             id="claim"
             className="text-[clamp(3.5rem,7.4vw,6rem)] leading-[0.88] font-extrabold tracking-[-0.04em] text-balance lg:col-span-2"
@@ -201,7 +206,7 @@ export function SwitchHero({ version }: { version: string }) {
         </div>
       </section>
 
-      <div className="relative px-6 md:px-14">
+      <div className="relative px-6 md:px-14 lg:pb-10">
         <div
           aria-hidden="true"
           className="absolute inset-x-0 -top-px h-24 bg-sign-ink md:h-28"
@@ -246,6 +251,6 @@ export function SwitchHero({ version }: { version: string }) {
       <div data-rise className="px-6 pt-10 md:px-14 lg:hidden">
         <HeroActions tone="stone" />
       </div>
-    </>
+    </div>
   );
 }
