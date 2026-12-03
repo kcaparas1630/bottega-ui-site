@@ -34,7 +34,7 @@ function Panel({
   return (
     <section data-panel>
       <div
-        className={`sticky top-0 grid min-h-svh content-center gap-10 px-6 py-16 md:px-14 ${className}`}
+        className={`sticky top-0 grid min-h-lvh content-center gap-10 px-6 py-16 md:px-14 ${className}`}
       >
         {children}
       </div>
@@ -261,7 +261,7 @@ export default function About() {
 
       {/* The line: default above it, designed below it, on one screen. */}
       <section data-panel>
-        <div className="sticky top-0 grid min-h-svh grid-rows-[1fr_auto_1fr]">
+        <div className="sticky top-0 grid min-h-lvh grid-rows-[1fr_auto_1fr]">
           <div
             className={`default-panel grid content-end px-6 pt-16 pb-10 md:px-14 md:pb-14 ${defaultFace}`}
           >
@@ -359,7 +359,7 @@ export default function About() {
         You don&apos;t copy it into your app and maintain it yourself.
       </Rule>
 
-      <section className="grid min-h-svh content-center gap-10 border-t-2 border-sign-ink bg-line-yellow px-6 py-24 md:px-14">
+      <section className="grid min-h-lvh content-center gap-10 border-t-2 border-sign-ink bg-line-yellow px-6 py-24 md:px-14">
         <p className="max-w-[20ch] text-[clamp(2.5rem,7vw,5.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em]">
           If the top of this page looked like your last project, the rest is for
           you.

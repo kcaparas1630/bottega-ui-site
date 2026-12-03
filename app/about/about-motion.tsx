@@ -13,7 +13,9 @@ import { loadMotion, prefersStillness } from "../_shared/motion";
  * from left to right, all in the order they appear.
  *
  * A panel holds still by being taller than the screen around a sticky child,
- * so the longer the text, the longer it holds. A panel whose content does not
+ * so the longer the text, the longer it holds. Screens are sized to the
+ * largest the browser's window gets, so one still fills the screen when a
+ * phone's address bar slides away. A panel whose content does not
  * fit one screen is not held; it is read as it climbs instead.
  *
  * A `data-count` number counts up from 0 once, on a timer, when its panel
@@ -32,6 +34,12 @@ export function AboutMotion() {
     void loadMotion().then(({ gsap, ScrollTrigger, SplitText }) => {
       if (cancelled) return;
       const held: HTMLElement[] = [];
+      const probe = document.createElement("div");
+      probe.style.cssText =
+        "position:fixed;top:0;width:0;height:100svh;visibility:hidden";
+      document.body.append(probe);
+      const smallestScreen = probe.offsetHeight;
+      probe.remove();
       const counted: { figure: HTMLElement; value: number }[] = [];
       /** Plays a paused animation as far as the scroll has ever reached. */
       const follow = (
@@ -62,8 +70,11 @@ export function AboutMotion() {
           const screen = panel.firstElementChild;
           if (!(screen instanceof HTMLElement)) continue;
 
-          // Measured before anything is moved, so the offset cannot count.
-          const fits = screen.scrollHeight <= window.innerHeight + 1;
+          // Whether the content fits the screen at its smallest, with the
+          // browser's bars showing. Measured before anything is moved.
+          screen.style.minHeight = "0";
+          const fits = screen.offsetHeight <= smallestScreen + 1;
+          screen.style.minHeight = "";
 
           const entering = screen.querySelectorAll<HTMLElement>("[data-enter]");
           if (entering.length > 0) {
@@ -142,7 +153,7 @@ export function AboutMotion() {
 
           if (fits) {
             const hold = Math.min(220, Math.max(70, words * 5));
-            panel.style.height = `calc(100svh + ${String(hold)}svh)`;
+            panel.style.height = `calc(100lvh + ${String(hold)}lvh)`;
             held.push(panel);
           }
 
