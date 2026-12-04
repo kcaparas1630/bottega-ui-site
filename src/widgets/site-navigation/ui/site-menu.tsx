@@ -8,6 +8,7 @@ import { useSheetDrag } from "../model/use-sheet-drag";
 import { useStepsAsideOnScrollDown } from "../model/use-steps-aside-on-scroll-down";
 import { BackIcon, MenuIcon, PanelIcon } from "./icons";
 import { MenuSection } from "./menu-section";
+import "./menu-sheet.css";
 
 const sections: readonly { group: PageGroup; heading: string }[] = [
   { group: "site", heading: "Site" },

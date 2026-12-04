@@ -1,6 +1,7 @@
 "use client";
 
 import { Switch } from "bottega-ui";
+import "./hero-thumb.css";
 
 function wordClass(chosen: boolean) {
   return `cursor-pointer transition-colors duration-[600ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none ${chosen ? "text-panel-white" : "text-panel-white/60 hover:text-panel-white/80"}`;

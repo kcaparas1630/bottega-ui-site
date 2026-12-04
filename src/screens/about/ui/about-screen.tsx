@@ -6,6 +6,7 @@ import { DefaultStory } from "./default-story";
 import { DesignedRules } from "./designed-rules";
 import { defaultFace } from "./panel";
 import { TheLine } from "./the-line";
+import "./default-look.css";
 
 export const aboutMetadata: Metadata = {
   title: "Why we drew the line · bottega-ui",

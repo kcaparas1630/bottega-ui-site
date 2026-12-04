@@ -41,3 +41,5 @@ export async function loadSmoothMotion() {
 
   return { ...motion, ScrollSmoother };
 }
+
+export type SmoothMotion = Awaited<ReturnType<typeof loadSmoothMotion>>;

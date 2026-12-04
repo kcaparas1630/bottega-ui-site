@@ -4,6 +4,7 @@ export {
   loadSmoothMotion,
   loadSplitMotion,
   type ScrollMotion,
+  type SmoothMotion,
   type SplitMotion,
 } from "./load-motion";
 export { prefersStillness } from "./prefers-stillness";

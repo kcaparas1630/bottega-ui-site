@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import "./swap-text.css";
 
 function textSwapDuration() {
   const declared = getComputedStyle(document.documentElement).getPropertyValue(

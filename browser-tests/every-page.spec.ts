@@ -1,10 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-const axeSource = readFileSync(
-  require.resolve("axe-core/axe.min.js"),
-  "utf8",
-);
+const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 const pages = [
   "/",
