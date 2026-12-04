@@ -36,7 +36,7 @@ const importRules: IConfiguration = {
       severity: "error",
       from: { path: "^src/(screens|widgets|features)/([^/]+)/" },
       to: {
-        path: "^src/(screens|widgets|features)/([^/]+)/",
+        path: "^src/$1/[^/]+/",
         pathNot: "^src/$1/$2/",
       },
     },
