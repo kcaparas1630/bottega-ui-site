@@ -138,7 +138,7 @@ export default function Changelog() {
                       <NoteBody paragraphs={note.paragraphs} />
                       <a
                         href={`${repository}/commit/${note.commit}`}
-                        className="inline-flex min-h-11 w-fit items-center font-mono text-[15px] text-sign-ink underline decoration-2 underline-offset-4"
+                        className="inline-flex min-h-11 w-fit items-center font-mono text-[15px] text-timetable-grey hover:text-sign-ink hover:underline focus-visible:focus-ring"
                       >
                         <span className="sr-only">Commit </span>
                         {note.commit}

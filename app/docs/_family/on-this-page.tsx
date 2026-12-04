@@ -18,15 +18,37 @@ export function OnThisPage({
   const [entries, setEntries] = useState<Entry[]>([]);
 
   useEffect(() => {
-    const found = [
+    const headings = [
       ...document.querySelectorAll<HTMLElement>(
-        "#content h2[id], #content [data-state-heading][id]",
+        "#content h2[id], #content h3, #content [data-state-heading][id]",
       ),
-    ].map((heading) => ({
-      id: heading.id,
-      label: heading.textContent ?? "",
-      level: heading.tagName === "H2" ? (2 as const) : (3 as const),
-    }));
+    ];
+    // A state is named after the component heading above it when the same
+    // state name appears more than once, as Invalid does for each control.
+    let component = "";
+    const raw: (Entry & { component: string })[] = [];
+    for (const heading of headings) {
+      if (heading.tagName === "H3" && !heading.dataset.stateHeading) {
+        component = heading.textContent ?? "";
+        continue;
+      }
+      if (heading.tagName === "H2") component = "";
+      raw.push({
+        id: heading.id,
+        label: heading.textContent ?? "",
+        level: heading.tagName === "H2" ? 2 : 3,
+        component,
+      });
+    }
+    const counts = new Map<string, number>();
+    for (const entry of raw) {
+      counts.set(entry.label, (counts.get(entry.label) ?? 0) + 1);
+    }
+    const found: Entry[] = raw.map(({ component: owner, ...entry }) =>
+      entry.level === 3 && owner && (counts.get(entry.label) ?? 0) > 1
+        ? { ...entry, label: `${owner}: ${entry.label.toLowerCase()}` }
+        : entry,
+    );
     // Shown on the next frame, once the page's headings have been read.
     const frame = requestAnimationFrame(() => {
       setEntries(found);
