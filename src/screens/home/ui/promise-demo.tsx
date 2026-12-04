@@ -1,0 +1,37 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useRef } from "react";
+import { useNear } from "@/shared/lib";
+
+const loadDemos = () => import("./promise-demos");
+
+const demos = {
+  states: dynamic(() => loadDemos().then((demo) => demo.StatesDemo), {
+    ssr: false,
+  }),
+  motion: dynamic(() => loadDemos().then((demo) => demo.MotionDemo), {
+    ssr: false,
+  }),
+  forward: dynamic(() => loadDemos().then((demo) => demo.ForwardDemo), {
+    ssr: false,
+  }),
+};
+
+export function PromiseDemo({
+  name,
+  className,
+}: {
+  name: keyof typeof demos;
+  className: string;
+}) {
+  const slot = useRef<HTMLDivElement>(null);
+  const near = useNear(slot, "600px");
+  const Demo = demos[name];
+
+  return (
+    <div ref={slot} className={className}>
+      {near && <Demo />}
+    </div>
+  );
+}

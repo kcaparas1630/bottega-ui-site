@@ -1,24 +1,20 @@
 "use client";
 
-import { type CheckoutProperties, cities } from "./checkout-order";
+import type { SubmitEvent } from "react";
+import { type CheckoutProperties, cities } from "../model/checkout-order";
 
 const field =
   "h-9 w-full rounded-lg border border-[#cfcfcf] bg-white px-2.5 font-[Arial,sans-serif] text-sm text-[#333] shadow-[0_1px_2px_rgba(0,0,0,0.06)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563eb]";
+
 const label = "mb-2 block font-[Arial,sans-serif] text-[13px] text-[#666]";
 
-/** The same checkout as a typical default kit would draw it. */
-export function DefaultCheckout({
-  order,
-  onChange,
-}: CheckoutProperties) {
+function stayOnThePage(event: SubmitEvent) {
+  event.preventDefault();
+}
 
+export function DefaultCheckout({ order, onChange }: CheckoutProperties) {
   return (
-    <form
-      className="grid gap-6"
-      onSubmit={(event) => {
-        event.preventDefault();
-      }}
-    >
+    <form className="grid gap-6" onSubmit={stayOnThePage}>
       <div className="grid gap-5 md:grid-cols-3">
         <label data-settle>
           <span className={label}>Email</span>
@@ -57,6 +53,7 @@ export function DefaultCheckout({
           />
         </label>
       </div>
+
       <button
         data-settle
         type="submit"

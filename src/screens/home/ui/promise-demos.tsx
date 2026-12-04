@@ -6,6 +6,8 @@ import { usePretendWork } from "@/shared/lib";
 
 const extras = ["wrap", "card", "note"];
 
+const steps = ["Cart", "Delivery", "Payment"];
+
 export function StatesDemo() {
   return (
     <CheckboxGroup
@@ -22,42 +24,38 @@ export function StatesDemo() {
   );
 }
 
-const steps = ["Cart", "Delivery", "Payment"];
-
-/**
- * Neither button is ever disabled, so keyboard focus never falls to the page:
- * Back on the first step hands focus to Next, and Next on the last step
- * starts again.
- */
 export function MotionDemo() {
   const [current, setCurrent] = useState(1);
   const next = useRef<HTMLButtonElement>(null);
-  const last = current === steps.length - 1;
+  const onFirstStep = current === 0;
+  const onLastStep = current === steps.length - 1;
+
+  const goBack = () => {
+    if (onFirstStep) {
+      next.current?.focus();
+
+      return;
+    }
+
+    setCurrent(current - 1);
+  };
+
+  const goForward = () => {
+    setCurrent(onLastStep ? 0 : current + 1);
+  };
 
   return (
     <div className="grid gap-6">
       <Stepper steps={steps} current={current} label="Checkout progress" />
       <div className="flex gap-3">
-        <Button
-          onClick={() => {
-            if (current === 0) {
-              next.current?.focus();
-              return;
-            }
-            setCurrent(current - 1);
-          }}
-        >
-          Back
-        </Button>
+        <Button onClick={goBack}>Back</Button>
         <Button
           ref={next}
           variant="primary"
-          forward={!last}
-          onClick={() => {
-            setCurrent(last ? 0 : current + 1);
-          }}
+          forward={!onLastStep}
+          onClick={goForward}
         >
-          {last ? "Start again" : "Next step"}
+          {onLastStep ? "Start again" : "Next step"}
         </Button>
       </div>
     </div>
