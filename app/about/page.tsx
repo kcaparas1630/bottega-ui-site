@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { readReceipts } from "../_home/receipts";
+import { readPackageFigures } from "@/shared/package-facts";
 import { CopyCommand } from "../copy-command";
 import { AboutMotion } from "./about-motion";
 import {
@@ -134,7 +134,14 @@ function ProofPanel({ children }: { children: ReactNode }) {
 }
 
 export default function About() {
-  const [tests, , violations] = readReceipts().rows;
+  const figures = readPackageFigures();
+  const testFigures = [
+    { title: "tests, passing", figure: figures.tests },
+    {
+      title: "accessibility violations",
+      figure: figures.accessibilityViolations,
+    },
+  ];
 
   return (
     <main id="content" tabIndex={-1} className="outline-none">
@@ -311,30 +318,27 @@ export default function About() {
         title="Accessibility is checked by tests."
         proof={
           <dl className="grid grid-cols-2 gap-6">
-            {[tests, violations].map(
-              (row) =>
-                row && (
-                  <div
-                    key={row.title}
-                    className="grid gap-2 border-t-[6px] border-sign-ink pt-4"
-                  >
-                    <dd
-                      data-count
-                      className="text-[clamp(3.5rem,8vw,6rem)] leading-none font-extrabold tracking-[-0.05em] tabular-nums"
-                    >
-                      {row.figure}
-                    </dd>
-                    <dt className="text-base font-bold text-timetable-grey">
-                      {row.title}
-                    </dt>
-                  </div>
-                ),
-            )}
+            {testFigures.map((row) => (
+              <div
+                key={row.title}
+                className="grid gap-2 border-t-[6px] border-sign-ink pt-4"
+              >
+                <dd
+                  data-count
+                  className="text-[clamp(3.5rem,8vw,6rem)] leading-none font-extrabold tracking-[-0.05em] tabular-nums"
+                >
+                  {row.figure}
+                </dd>
+                <dt className="text-base font-bold text-timetable-grey">
+                  {row.title}
+                </dt>
+              </div>
+            ))}
           </dl>
         }
       >
-        {tests?.figure} tests run on every change, and the accessibility
-        checker reports {violations?.figure} violations.
+        {figures.tests} tests run on every change, and the accessibility checker
+        reports {figures.accessibilityViolations} violations.
       </Rule>
 
       <Rule title="Nothing is there by default.">

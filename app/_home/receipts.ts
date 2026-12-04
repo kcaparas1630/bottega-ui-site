@@ -1,44 +1,30 @@
-import { componentCount, familyCount } from "@/shared/site-map";
-import { checkRecorded, installedVersion } from "../_shared/installed-package";
-
-const recorded = {
-  version: "0.1.0",
-  browserTests: 157,
-  hostTests: 9,
-  screenshotStates: 111,
-} as const;
+import { readPackageFigures } from "@/shared/package-facts";
 
 export function readReceipts() {
-  const version = installedVersion();
-  checkRecorded(
-    version,
-    [recorded.version],
-    "The receipts",
-    "Re-run the package's checks and update app/_home/receipts.ts.",
-  );
+  const figures = readPackageFigures();
 
   return {
-    version,
+    version: figures.version,
     rows: [
       {
-        figure: recorded.browserTests + recorded.hostTests,
+        figure: figures.tests,
         title: "tests, passing",
-        detail: `Keyboard, focus and every state: ${String(recorded.browserTests)} of them driven in a real browser.`,
+        detail: `Keyboard, focus and every state: ${String(figures.browserTests)} of them driven in a real browser.`,
       },
       {
-        figure: recorded.screenshotStates,
+        figure: figures.screenshotStates,
         title: "screenshot states, matching",
         detail: "Compared pixel for pixel on every change.",
       },
       {
-        figure: 0,
+        figure: figures.accessibilityViolations,
         title: "accessibility violations",
         detail: "axe scans every state of every component, in every test run.",
       },
       {
-        figure: componentCount,
-        title: `components in ${String(familyCount)} families`,
-        detail: `Version ${version}, on npm today.`,
+        figure: figures.components,
+        title: `components in ${String(figures.families)} families`,
+        detail: `Version ${figures.version}, on npm today.`,
       },
     ],
   };
