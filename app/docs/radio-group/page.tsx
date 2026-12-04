@@ -8,7 +8,7 @@ import {
   PropsTable,
   TryIt,
 } from "../_family/doc-parts";
-import { familyMetadata } from "../families";
+import { familyMetadata } from "@/shared/site-map";
 import { RadioGroupStates } from "./specimens";
 
 export const metadata = familyMetadata("radio-group");

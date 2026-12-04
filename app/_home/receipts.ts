@@ -1,4 +1,4 @@
-import { componentCount, familyCount } from "../docs/families";
+import { componentCount, familyCount } from "@/shared/site-map";
 import { checkRecorded, installedVersion } from "../_shared/installed-package";
 
 const recorded = {

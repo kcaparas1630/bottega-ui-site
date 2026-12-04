@@ -4,7 +4,7 @@ import { CopyCommand } from "../copy-command";
 import { CodeBlock } from "../code-block";
 import { DocsPager } from "./docs-pager";
 import { installedVersion } from "../_shared/installed-package";
-import { componentsOf, familyHref, families } from "./families";
+import { componentsOf, familyHref, families } from "@/shared/site-map";
 
 export const metadata: Metadata = {
   title: "Getting started · bottega-ui",

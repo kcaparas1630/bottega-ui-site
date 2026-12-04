@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { families } from "../docs/families";
+import { families } from "@/shared/site-map";
 import { readReleases, type Note } from "./releases";
 
 export const metadata: Metadata = {

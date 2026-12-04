@@ -8,7 +8,7 @@ import {
   Prose,
   TryIt,
 } from "../_family/doc-parts";
-import { familyMetadata } from "../families";
+import { familyMetadata } from "@/shared/site-map";
 import { SelectStatesWhenLoaded } from "../field/specimens";
 
 export const metadata = familyMetadata("select");

@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { docsPages } from "./families";
+import { sitePages } from "@/shared/site-map";
 
-const [gettingStarted, ...familyPages] = docsPages;
+const gettingStarted = sitePages.find((page) => page.group === "docs");
+const familyPages = sitePages.filter((page) => page.group === "components");
 
 function PageLink({
   href,
-  name,
+  label,
   current,
 }: {
   href: string;
-  name: string;
+  label: string;
   current: boolean;
 }) {
   return (
@@ -21,7 +22,7 @@ function PageLink({
       aria-current={current ? "page" : undefined}
       className={`flex min-h-11 items-center rounded-control px-3 text-base font-bold transition-colors duration-(--motion-quick) hover:bg-stone-ground hover:text-sign-ink focus-visible:focus-ring motion-reduce:transition-none lg:hover:bg-panel-white ${current ? "bg-stone-ground text-sign-ink lg:bg-panel-white" : "text-timetable-grey"}`}
     >
-      {name}
+      {label}
     </Link>
   );
 }

@@ -4,7 +4,7 @@ import { PromiseDemo } from "./_home/promise-demo";
 import { HomeMotion } from "./_home/home-motion";
 import { ReceiptFigure } from "./_home/receipt-figure";
 import { readReceipts } from "./_home/receipts";
-import { componentCount } from "./docs/families";
+import { componentCount } from "@/shared/site-map";
 import { CodeBlock } from "./code-block";
 import { StartBuilding } from "./_home/start-building";
 

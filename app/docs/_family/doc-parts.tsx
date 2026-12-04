@@ -1,7 +1,7 @@
 import { DocsPager } from "../docs-pager";
 import { OnThisPage } from "./on-this-page";
 import type { ReactNode } from "react";
-import { familyHref, familyOf, type FamilySlug } from "../families";
+import { familyHref, familyOf, type FamilySlug } from "@/shared/site-map";
 
 /*
  * The parts every family page is made of. Nothing here holds state, so the

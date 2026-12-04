@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { families, familyHref } from "./docs/families";
+import { families, familyHref } from "@/shared/site-map";
 
 const heading = "px-3 pt-5 pb-1 text-sm font-bold text-timetable-grey";
 const row =

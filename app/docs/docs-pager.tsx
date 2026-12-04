@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { pageNeighbours } from "./families";
+import { pageNeighbours } from "@/shared/site-map";
 
 function Arrow({ pointing }: { pointing: "left" | "right" }) {
   return (
@@ -39,7 +39,7 @@ export function DocsPager({ href }: { href: string }) {
             Previous
           </span>
           <span className="text-2xl font-extrabold tracking-[-0.02em]">
-            {previous.name}
+            {previous.label}
           </span>
         </Link>
       ) : (
@@ -56,7 +56,7 @@ export function DocsPager({ href }: { href: string }) {
             <Arrow pointing="right" />
           </span>
           <span className="text-2xl font-extrabold tracking-[-0.02em]">
-            {next.name}
+            {next.label}
           </span>
         </Link>
       )}

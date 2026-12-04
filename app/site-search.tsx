@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { componentsOf, families, familyHref } from "./docs/families";
+import { componentsOf, families, familyHref } from "@/shared/site-map";
 import { destinations } from "./nav-links";
 
 type Result = { href: string; label: string; detail?: string };
