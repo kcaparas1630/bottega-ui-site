@@ -1,3 +1,4 @@
+export { carouselFamilyMarkdown } from "./ui/carousel-family-markdown";
 export {
   CarouselFamilyScreen,
   carouselFamilyMetadata,

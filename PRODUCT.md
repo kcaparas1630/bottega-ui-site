@@ -50,7 +50,7 @@ Capabilities:
 - A live token playground, where a visitor changes colour, type, radius and motion and watches a composition restyle without ejecting, then copies the CSS.
 - A changelog of every release.
 - A component registry in the format the shadcn command-line tool reads, so ejecting a component is one command.
-- An `llms.txt` and a plain-text version of each component page for coding agents.
+- An `llms.txt` and a plain-text version of every documentation page and the changelog, at the page's address with `.md` added, for coding agents.
 
 Constraints:
 

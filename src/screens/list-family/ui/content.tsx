@@ -1,4 +1,5 @@
-import { type FamilyContent, Code } from "@/widgets/documentation-page";
+import { Code } from "@/shared/rich-text";
+import { type FamilyContent } from "@/widgets/documentation-page";
 import { ListStates } from "./list-specimens";
 
 const usage = `"use client";

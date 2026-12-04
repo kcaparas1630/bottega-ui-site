@@ -1,4 +1,5 @@
-import { Code, type FamilyContent } from "@/widgets/documentation-page";
+import { Code } from "@/shared/rich-text";
+import { type FamilyContent } from "@/widgets/documentation-page";
 import { ButtonStates } from "./button-specimens";
 
 const usage = `"use client";

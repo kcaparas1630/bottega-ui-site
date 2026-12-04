@@ -1,5 +1,6 @@
 import { ComponentStates } from "@/shared/specimen";
-import { Code, type FamilyContent } from "@/widgets/documentation-page";
+import { Code } from "@/shared/rich-text";
+import { type FamilyContent } from "@/widgets/documentation-page";
 import { CheckboxGroupStates, CheckboxStates } from "./checkbox-specimens";
 
 const usage = `"use client";

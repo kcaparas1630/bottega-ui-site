@@ -1,7 +1,7 @@
+import { Code } from "@/shared/rich-text";
 import {
   type FamilyContent,
-  Code,
-  GoesInsideAField,
+  goesInsideAField,
 } from "@/widgets/documentation-page";
 import { TextareaStates } from "./textarea-specimens";
 
@@ -26,7 +26,7 @@ export const textarea: FamilyContent = {
         person types, up to a limit, and can show a count of the characters
         against a limit you set.
       </p>
-      <GoesInsideAField />
+      {goesInsideAField}
     </>
   ),
   tryIt: (

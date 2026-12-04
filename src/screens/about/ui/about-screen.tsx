@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { descriptionOf } from "@/shared/site-map";
 import { AboutMotion } from "./about-motion";
 import { Closing } from "./closing";
 import { DefaultHero } from "./default-hero";
@@ -10,8 +11,7 @@ import "./default-look.css";
 
 export const aboutMetadata: Metadata = {
   title: "Why we drew the line · bottega-ui",
-  description:
-    "Why bottega-ui exists: a site built with AI in under an hour looked like every other one, and the hard parts were still done by hand.",
+  description: descriptionOf("/about"),
 };
 
 export function AboutScreen() {

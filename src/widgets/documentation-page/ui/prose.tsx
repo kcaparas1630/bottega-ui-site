@@ -9,12 +9,6 @@ export function Prose({ children }: { children: ReactNode }) {
   );
 }
 
-export function Code({ children }: { children: ReactNode }) {
-  return (
-    <code className="font-mono text-[0.9em] text-sign-ink">{children}</code>
-  );
-}
-
 export function TryIt({ children }: { children: ReactNode }) {
   return (
     <p className="max-w-[62ch] text-lg leading-relaxed font-bold text-sign-ink">
@@ -23,17 +17,15 @@ export function TryIt({ children }: { children: ReactNode }) {
   );
 }
 
-export function GoesInsideAField() {
-  return (
-    <p>
-      It goes inside a{" "}
-      <Link
-        href="/docs/field"
-        className="font-bold text-sign-ink underline decoration-2 underline-offset-4"
-      >
-        Field
-      </Link>
-      , which gives it its label, help and error.
-    </p>
-  );
-}
+export const goesInsideAField = (
+  <p>
+    It goes inside a{" "}
+    <Link
+      href="/docs/field"
+      className="font-bold text-sign-ink underline decoration-2 underline-offset-4"
+    >
+      Field
+    </Link>
+    , which gives it its label, help and error.
+  </p>
+);

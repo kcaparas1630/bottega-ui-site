@@ -1,4 +1,5 @@
-import { type FamilyContent, Code } from "@/widgets/documentation-page";
+import { Code } from "@/shared/rich-text";
+import { type FamilyContent } from "@/widgets/documentation-page";
 import { RadioGroupStates } from "./radio-group-specimens";
 
 const usage = `"use client";

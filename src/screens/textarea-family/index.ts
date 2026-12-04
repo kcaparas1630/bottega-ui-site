@@ -1,3 +1,4 @@
+export { textareaFamilyMarkdown } from "./ui/textarea-family-markdown";
 export {
   TextareaFamilyScreen,
   textareaFamilyMetadata,

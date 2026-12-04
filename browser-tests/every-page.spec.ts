@@ -64,3 +64,23 @@ test("a missing page answers 404 in the house look", async ({ page }) => {
     "This page is off the line.",
   );
 });
+
+const documentationPages = pages.filter((path) => path.startsWith("/docs"));
+
+for (const path of [...documentationPages, "/changelog"]) {
+  test(`${path} has a plain-text twin at ${path}.md`, async ({ request }) => {
+    const response = await request.get(`${path}.md`);
+
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("text/markdown");
+    expect(await response.text()).toMatch(/^# \S/);
+  });
+}
+
+test("llms.txt links every plain-text page", async ({ request }) => {
+  const text = await (await request.get("/llms.txt")).text();
+
+  for (const path of [...documentationPages, "/changelog"]) {
+    expect(text).toContain(`${path}.md)`);
+  }
+});

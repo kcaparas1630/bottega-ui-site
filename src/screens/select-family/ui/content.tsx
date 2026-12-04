@@ -1,7 +1,7 @@
+import { Code } from "@/shared/rich-text";
 import {
   type FamilyContent,
-  Code,
-  GoesInsideAField,
+  goesInsideAField,
 } from "@/widgets/documentation-page";
 import { SelectStates } from "./select-specimens";
 
@@ -31,7 +31,7 @@ export const select: FamilyContent = {
         A select chooses one option from a fixed list. Its list opens under the
         trigger, and an option can be disabled while still being reachable.
       </p>
-      <GoesInsideAField />
+      {goesInsideAField}
     </>
   ),
   tryIt: (

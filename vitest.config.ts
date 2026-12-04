@@ -7,6 +7,9 @@ export default defineConfig({
   },
   test: {
     globals: true,
-    include: ["src/**/tests/*.test.ts", "eslint-rules/tests/*.test.ts"],
+    include: [
+      "src/**/tests/*.test.{ts,tsx}",
+      "eslint-rules/tests/*.test.ts",
+    ],
   },
 });

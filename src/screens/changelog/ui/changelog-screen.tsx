@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import { packageOnNpm, packageRepository } from "@/shared/site-map";
+import {
+  descriptionOf,
+  packageOnNpm,
+  packageRepository,
+} from "@/shared/site-map";
 import { readReleases } from "../model/read-releases";
 import { ReleasePart } from "./release-part";
 
 export const changelogMetadata: Metadata = {
   title: "Changelog · bottega-ui",
-  description:
-    "Every release of bottega-ui and what changed in it, newest first.",
+  description: descriptionOf("/changelog"),
 };
 
 const outsideLink =

@@ -1,0 +1,28 @@
+import { gettingStartedMarkdown } from "../getting-started-markdown";
+
+const markdown = gettingStartedMarkdown("https://example.com", "0.1.0");
+
+test("opens with the title and what the package needs", () => {
+  expect(
+    markdown.startsWith("# Getting started\n\nbottega-ui needs React 19"),
+  ).toBe(true);
+});
+
+test("writes each step with its command or code", () => {
+  expect(markdown).toContain(
+    "## Install the package.\n\nIt brings its own fonts, colours and motion with it.\n\n```sh\nnpm install bottega-ui\n```",
+  );
+  expect(markdown).toContain(
+    'with `"use client"`, since they respond to the keyboard and the pointer.\n\n```tsx\n// app/checkout/gift-options.tsx',
+  );
+});
+
+test("lists every family with its plain-text page", () => {
+  expect(markdown).toContain("## What is in version 0.1.0");
+  expect(markdown).toContain(
+    "- [Button](https://example.com/docs/button.md): Quiet, primary and destructive, with a loading state.",
+  );
+  expect(markdown).toContain(
+    "- [Field and TextInput](https://example.com/docs/field.md):",
+  );
+});

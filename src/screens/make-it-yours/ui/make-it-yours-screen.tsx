@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { descriptionOf } from "@/shared/site-map";
 import { TokenEditor } from "./token-editor";
 
 export const makeItYoursMetadata: Metadata = {
   title: "Make it yours · bottega-ui",
-  description:
-    "Change the colours, type, corners and motion of bottega-ui, watch every component restyle, and copy the CSS.",
+  description: descriptionOf("/make-it-yours"),
 };
 
 export function MakeItYoursScreen() {

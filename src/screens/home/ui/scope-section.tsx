@@ -1,5 +1,5 @@
 import { componentCount } from "@/shared/site-map";
-import { limits } from "../model/home-content";
+import { limits } from "@/shared/package-facts";
 import { sectionHeading, sectionLead } from "./type-scale";
 
 export function ScopeSection() {
