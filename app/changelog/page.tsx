@@ -172,7 +172,8 @@ export default function Changelog() {
                       <h4 className="text-xl font-extrabold">
                         {group.name}{" "}
                         <span className="font-medium text-timetable-grey">
-                          {group.notes.length}
+                          · {group.notes.length}{" "}
+                          {group.notes.length === 1 ? "change" : "changes"}
                         </span>
                       </h4>
                       <ul className="grid gap-4">

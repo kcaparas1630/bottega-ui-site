@@ -113,7 +113,7 @@ export function SiteSearch() {
         }}
       >
         <input
-          type="search"
+          type="text"
           role="combobox"
           aria-expanded="true"
           aria-controls={listId}

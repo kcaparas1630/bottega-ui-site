@@ -85,7 +85,7 @@ export function OnThisPage({
       <a
         href={`#${entry.id}`}
         aria-current={entry.id === current ? "location" : undefined}
-        className={`flex min-h-10 items-center rounded-control border-l-4 border-transparent text-timetable-grey hover:bg-panel-white hover:text-sign-ink focus-visible:focus-ring aria-[current=location]:border-sign-ink aria-[current=location]:text-sign-ink ${entry.level === 2 ? "px-3 text-base font-bold" : "pr-3 pl-7 text-[15px] font-medium"}`}
+        className={`flex min-h-10 items-center rounded-control text-timetable-grey hover:bg-panel-white hover:text-sign-ink focus-visible:focus-ring aria-[current=location]:bg-panel-white aria-[current=location]:text-sign-ink ${entry.level === 2 ? "px-3 text-base font-bold" : "pr-3 pl-7 text-[15px] font-medium"}`}
       >
         {entry.label}
       </a>
