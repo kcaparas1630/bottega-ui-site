@@ -22,6 +22,50 @@ function NoteText({ text }: { text: string }) {
   );
 }
 
+/** A note's first sentence, and the rest of it. */
+function splitNote(paragraphs: readonly string[]) {
+  const [first = "", ...others] = paragraphs;
+  const end = /[.!?](?=\s+[A-Z`"(])/.exec(first);
+  if (!end) return { lead: first, rest: others };
+  const cut = end.index + 1;
+  const remainder = first.slice(cut).trim();
+  return {
+    lead: first.slice(0, cut),
+    rest: remainder ? [remainder, ...others] : others,
+  };
+}
+
+/**
+ * A note shows its first sentence; the rest of its words sit behind a
+ * "Full note" disclosure, unchanged, so the release reads as a list.
+ */
+function NoteBody({ paragraphs }: { paragraphs: readonly string[] }) {
+  const { lead, rest } = splitNote(paragraphs);
+
+  return (
+    <>
+      <p className="font-bold text-sign-ink">
+        <NoteText text={lead} />
+      </p>
+      {rest.length > 0 && (
+        <details className="group">
+          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-bold text-sign-ink underline decoration-2 underline-offset-4 focus-visible:focus-ring [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">Full note</span>
+            <span className="hidden group-open:inline">Less</span>
+          </summary>
+          <div className="grid gap-3 pt-2">
+            {rest.map((paragraph, index) => (
+              <p key={index}>
+                <NoteText text={paragraph} />
+              </p>
+            ))}
+          </div>
+        </details>
+      )}
+    </>
+  );
+}
+
 export default function Changelog() {
   const { releases } = readReleases();
 
@@ -85,17 +129,13 @@ export default function Changelog() {
                 >
                   {part.heading}
                 </h3>
-                <ul className="grid min-w-0 gap-8">
+                <ul className="grid min-w-0 gap-6">
                   {part.notes.map((note) => (
                     <li
                       key={note.commit}
-                      className="grid max-w-[44rem] gap-3 border-t-2 border-disabled-fill pt-5 text-lg leading-relaxed font-medium text-timetable-grey [overflow-wrap:anywhere]"
+                      className="grid max-w-[44rem] gap-2 border-t-2 border-disabled-fill pt-5 text-lg leading-relaxed font-medium text-timetable-grey [overflow-wrap:anywhere]"
                     >
-                      {note.paragraphs.map((paragraph, index) => (
-                        <p key={index}>
-                          <NoteText text={paragraph} />
-                        </p>
-                      ))}
+                      <NoteBody paragraphs={note.paragraphs} />
                       <a
                         href={`${repository}/commit/${note.commit}`}
                         className="inline-flex min-h-11 w-fit items-center font-mono text-[15px] text-sign-ink underline decoration-2 underline-offset-4"

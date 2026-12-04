@@ -1,4 +1,5 @@
 import { DocsPager } from "../docs-pager";
+import { OnThisPage } from "./on-this-page";
 import type { ReactNode } from "react";
 import { familyHref, familyOf, type FamilySlug } from "../families";
 
@@ -28,9 +29,10 @@ export function FamilyPage({
         <h1 className="text-[clamp(3rem,7vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
           {family.name}
         </h1>
-        <div className="grid max-w-[70ch] gap-4 text-xl leading-relaxed font-medium text-timetable-grey">
+        <div className="grid max-w-[62ch] gap-4 text-xl leading-relaxed font-medium text-timetable-grey">
           {intro}
         </div>
+        <OnThisPage />
       </header>
 
       {children}
@@ -54,7 +56,7 @@ export function DocSection({
       aria-labelledby={id}
       className="grid gap-6 border-t-2 border-sign-ink pt-8"
     >
-      <h2 id={id} className={sectionHeading}>
+      <h2 id={id} className={`scroll-mt-6 ${sectionHeading}`}>
         {heading}
       </h2>
       {children}
@@ -65,7 +67,7 @@ export function DocSection({
 /** Running text, held to a reading measure. */
 export function Prose({ children }: { children: ReactNode }) {
   return (
-    <div className="grid max-w-[70ch] gap-4 text-lg leading-relaxed font-medium text-timetable-grey">
+    <div className="grid max-w-[62ch] gap-4 text-lg leading-relaxed font-medium text-timetable-grey">
       {children}
     </div>
   );
@@ -76,6 +78,14 @@ export function Code({ children }: { children: ReactNode }) {
   return (
     <code className="font-mono text-[0.9em] text-sign-ink">{children}</code>
   );
+}
+
+/** An id for a state's heading, from its name. */
+function stateId(name: string) {
+  return `state-${name
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]+/g, "-")
+    .replaceAll(/^-|-$/g, "")}`;
 }
 
 /** The live states of a family, one under the other. */
@@ -105,8 +115,12 @@ export function Specimen({
 
   return (
     <li className="grid gap-5 border-t-2 border-disabled-fill py-8">
-      <div className="grid max-w-[70ch] gap-1">
-        <Heading className="text-xl leading-tight font-extrabold">
+      <div className="grid max-w-[62ch] gap-1">
+        <Heading
+          id={stateId(name)}
+          data-state-heading
+          className="scroll-mt-6 text-xl leading-tight font-extrabold"
+        >
           {name}
         </Heading>
         {note && (

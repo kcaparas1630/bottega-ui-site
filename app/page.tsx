@@ -115,7 +115,7 @@ export default function Home() {
                   key={look.app}
                   className={`grid gap-3 border border-[#dedede] bg-white p-5 font-[Arial,sans-serif] shadow-[0_1px_3px_rgba(0,0,0,0.08)] ${look.radius}`}
                 >
-                  <span className="text-[13px] text-[#666]">{look.app}</span>
+                  <span className="text-sm text-[#666]">{look.app}</span>
                   <span
                     className={`h-9 border border-[#cfcfcf] bg-white ${look.radius}`}
                   />
@@ -155,7 +155,7 @@ export default function Home() {
                 </p>
               </div>
               <div data-slide={index % 2 === 1 ? "left" : "right"} className="rounded-panel bg-panel-white p-6 text-sign-ink md:p-10">
-                <PromiseDemo name={demo} className={slot} />
+                <PromiseDemo name={demo} className={`grid content-center ${slot}`} />
               </div>
             </article>
           ))}
