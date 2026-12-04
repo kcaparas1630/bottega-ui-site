@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { isCurrentPage, sitePages } from "@/shared/site-map";
+import { isCurrentSection, sitePages } from "@/shared/site-map";
 
 const headerPages = sitePages.filter(
   (page) => page.group === "site" && page.href !== "/",
@@ -14,7 +14,7 @@ export function NavLinks() {
   return (
     <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
       {headerPages.map((page) => {
-        const current = isCurrentPage(page.href, pathname);
+        const current = isCurrentSection(page.href, pathname);
 
         return (
           <li key={page.href}>

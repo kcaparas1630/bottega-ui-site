@@ -1,4 +1,4 @@
-import { isCurrentPage } from "..";
+import { isCurrentPage, isCurrentSection } from "..";
 
 test("marks Home only on the home page", () => {
   expect(isCurrentPage("/", "/")).toBe(true);
@@ -20,4 +20,10 @@ test("never marks an outside link", () => {
   expect(isCurrentPage("https://github.com/kcaparas1630/bottega-ui", "/")).toBe(
     false,
   );
+});
+
+test("marks Docs as the section being read on a family page", () => {
+  expect(isCurrentSection("/docs", "/docs/button")).toBe(true);
+  expect(isCurrentSection("/docs", "/docs")).toBe(true);
+  expect(isCurrentSection("/docs", "/compositions")).toBe(false);
 });

@@ -10,7 +10,7 @@ export {
   type FamilySlug,
 } from "./families";
 export { findPages } from "./find-pages";
-export { isCurrentPage } from "./is-current-page";
+export { isCurrentPage, isCurrentSection } from "./is-current-page";
 export { pageNeighbours } from "./page-neighbours";
 export {
   packageOnNpm,
