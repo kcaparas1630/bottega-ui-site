@@ -142,47 +142,6 @@ export function SameSitesExample() {
   );
 }
 
-/** The three parts the story names, each labelled as what it is. */
-export function PartsExample() {
-  return (
-    <Example>
-      <div aria-hidden="true" className="grid justify-items-center gap-3">
-        <span
-          data-piece="pop"
-          className="rounded-full border border-[#e4e4e7] bg-white/70 px-3 py-1 text-[13px] font-medium text-[#3f3f46] shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
-        >
-          The pill
-        </span>
-        <span className="flex gap-2">
-          <span
-            data-piece
-            style={at({ "--i": 2 })}
-            className="rounded-xl bg-[#2563eb] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_8px_24px_rgba(37,99,235,0.35)]"
-          >
-            Button
-          </span>
-          <span
-            data-piece
-            style={at({ "--i": 3 })}
-            className="rounded-xl border border-[#e4e4e7] bg-white/80 px-4 py-2 text-[13px] font-semibold"
-          >
-            Button
-          </span>
-        </span>
-        <span className="grid w-full max-w-xs grid-cols-3 gap-2">
-          {[0, 1, 2].map((card) => (
-            <span key={card} data-piece style={at({ "--i": 5 + card })}>
-              <Glass className="grid gap-1.5 p-2.5">
-                <span className="size-6 rounded-lg bg-linear-to-br from-[#eef2ff] to-[#ede9fe]" />
-                <span className="text-[13px] font-semibold">Card</span>
-              </Glass>
-            </span>
-          ))}
-        </span>
-      </div>
-    </Example>
-  );
-}
 
 /**
  * A list item's box. A done one fills and then draws its tick, `wait`
@@ -217,38 +176,6 @@ function Tick({ done, wait = 0 }: { done: boolean; wait?: number }) {
   );
 }
 
-/** The hard parts as a list nobody has ticked. */
-export function HardPartsExample() {
-  const parts = [
-    "Works with a keyboard",
-    "Works on a phone",
-    "Loads quickly",
-    "Makes sense to a first-time visitor",
-  ];
-
-  return (
-    <Example>
-      <div data-piece>
-        <Glass className="p-4 md:p-5">
-          <ul className="grid gap-2.5">
-            {parts.map((part, index) => (
-              <li
-                key={part}
-                data-piece
-                style={at({ "--i": 1 + index })}
-                className="flex items-center gap-3 text-[15px]"
-              >
-                <Tick done={false} />
-                {part}
-                <span className="sr-only"> (not done)</span>
-              </li>
-            ))}
-          </ul>
-        </Glass>
-      </div>
-    </Example>
-  );
-}
 
 /** The same list ticked off by hand, on one project and again on the next. */
 export function ByHandExample() {

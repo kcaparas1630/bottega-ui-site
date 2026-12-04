@@ -7,8 +7,6 @@ import { CopyCommand } from "../copy-command";
 import { AboutMotion } from "./about-motion";
 import {
   ByHandExample,
-  HardPartsExample,
-  PartsExample,
   SameSitesExample,
   TimeExample,
 } from "./default-examples";
@@ -183,12 +181,12 @@ export default function About() {
                 <path d="M8 3v10M4 9l4 4 4-4" />
               </svg>
             </a>
-            <Link
-              href="/docs"
+            <a
+              href="#designed"
               className="inline-flex min-h-11 items-center rounded-xl border border-[#e4e4e7] bg-white/80 px-5 text-[15px] font-semibold text-[#18181b] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]"
             >
-              Get started
-            </Link>
+              Skip to the designed half
+            </a>
           </div>
           <ul className="mt-2 grid w-full max-w-3xl grid-cols-3 gap-2.5 text-left md:mt-4 md:gap-5">
             {defaultCards.map((card) => (
@@ -222,14 +220,8 @@ export default function About() {
         <div id="story" tabIndex={-1} className="outline-none">
           <DefaultPanel>
             <DefaultLine>
-              I love building websites. One used to take me weeks.
-            </DefaultLine>
-          </DefaultPanel>
-
-          <DefaultPanel>
-            <DefaultLine>
-              Then I built one with AI, and it took less than an hour. It felt
-              like magic.
+              I love building websites. One used to take me weeks. Then I built
+              one with AI, and it took less than an hour. It felt like magic.
             </DefaultLine>
             <TimeExample />
           </DefaultPanel>
@@ -237,39 +229,25 @@ export default function About() {
           <DefaultPanel>
             <DefaultLine>
               It kept feeling like magic until I noticed that my site looked
-              like everyone else&apos;s magic site.
+              like everyone else&apos;s: the small pill above the headline, the
+              two buttons side by side, the three cards with an icon in a
+              rounded square.
             </DefaultLine>
             <SameSitesExample />
           </DefaultPanel>
 
           <DefaultPanel>
             <DefaultLine>
-              They all had the small pill above the headline, the two buttons
-              side by side, and the three cards with an icon in a rounded
-              square, because AI designs from what it has already seen.
-            </DefaultLine>
-            <PartsExample />
-          </DefaultPanel>
-
-          <DefaultPanel>
-            <DefaultLine>
-              This is that page. I have built it before, and maybe so have you.
+              AI designs from what it has already seen. This is that page. I
+              have built it before, and maybe so have you.
             </DefaultLine>
           </DefaultPanel>
 
           <DefaultPanel>
             <DefaultLine>
-              That hour didn&apos;t include the hard parts: making the site work
-              with a keyboard, on a phone, quickly, for someone who has never
-              seen it.
-            </DefaultLine>
-            <HardPartsExample />
-          </DefaultPanel>
-
-          <DefaultPanel>
-            <DefaultLine>
-              At work I did those by hand on top of the same kit as everyone
-              else, on one project and then again on the next.
+              That hour didn&apos;t include the hard parts: a keyboard, a phone,
+              speed, a first-time visitor. At work I did those by hand, on one
+              project and then again on the next.
             </DefaultLine>
             <ByHandExample />
           </DefaultPanel>
@@ -277,7 +255,7 @@ export default function About() {
       </div>
 
       {/* The line: default above it, designed below it, on one screen. */}
-      <section data-panel>
+      <section id="designed" tabIndex={-1} data-panel className="outline-none">
         <div className="sticky top-0 grid min-h-lvh grid-rows-[1fr_auto_1fr]">
           <div
             className={`default-panel grid content-end px-6 pt-16 pb-10 md:px-14 md:pb-14 ${defaultFace}`}

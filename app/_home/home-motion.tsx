@@ -41,7 +41,7 @@ export function HomeMotion() {
           });
         }
         const items = gsap.utils.toArray<HTMLElement>("[data-reveal-item]");
-        gsap.set(items, { opacity: 0, y: 40 });
+        gsap.set(items, { opacity: 0.4, y: 24 });
         ScrollTrigger.batch(items, {
           start: "top 88%",
           once: true,
@@ -49,8 +49,7 @@ export function HomeMotion() {
             gsap.to(entering, {
               opacity: 1,
               y: 0,
-              delay: 0.05,
-              duration: 1.3,
+              duration: 0.5,
               ease: "expo.out",
               stagger: 0.08,
               overwrite: true,
@@ -68,11 +67,10 @@ export function HomeMotion() {
             )) {
               const fromLeft = panel.dataset.slide === "left";
               gsap.from(panel, {
-                x: wide ? (fromLeft ? -96 : 96) : 0,
-                y: wide ? 0 : 48,
-                opacity: 0,
-                duration: 1.5,
-                delay: 0.1,
+                x: wide ? (fromLeft ? -48 : 48) : 0,
+                y: wide ? 0 : 24,
+                opacity: 0.4,
+                duration: 0.6,
                 ease: "expo.out",
                 scrollTrigger: { trigger: panel, start: "top 85%", once: true },
               });
@@ -109,8 +107,7 @@ export function HomeMotion() {
             onSplit: (split) =>
               gsap.from(split.lines, {
                 yPercent: 110,
-                duration: 1.4,
-                delay: 0.05,
+                duration: 0.6,
                 ease: "expo.out",
                 stagger: 0.08,
                 scrollTrigger: {

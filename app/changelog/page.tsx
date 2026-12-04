@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { readReleases } from "./releases";
+import { families } from "../docs/families";
+import { readReleases, type Note } from "./releases";
 
 export const metadata: Metadata = {
   title: "Changelog · bottega-ui",
@@ -66,6 +67,38 @@ function NoteBody({ paragraphs }: { paragraphs: readonly string[] }) {
   );
 }
 
+/**
+ * Which family a note is about: the one whose component the note names
+ * first. Notes about none of them, such as tokens or tooling, are grouped as
+ * "Everything else".
+ */
+function familyOfNote(note: Note) {
+  const text = note.paragraphs.join(" ");
+  let found: { name: string; at: number } | undefined;
+  for (const family of families) {
+    for (const component of family.components) {
+      const at = new RegExp(String.raw`\b${component}\b`).exec(text)?.index;
+      if (at !== undefined && (found === undefined || at < found.at)) {
+        found = { name: family.name, at };
+      }
+    }
+  }
+  return found?.name ?? "Everything else";
+}
+
+/** A part's notes in groups, in the order the docs list the families. */
+function groupNotes(notes: readonly Note[]) {
+  const order = [...families.map((family) => family.name), "Everything else"];
+  const groups = new Map<string, Note[]>();
+  for (const note of notes) {
+    const name = familyOfNote(note);
+    groups.set(name, [...(groups.get(name) ?? []), note]);
+  }
+  return order
+    .filter((name) => groups.has(name))
+    .map((name) => ({ name, notes: groups.get(name) ?? [] }));
+}
+
 export default function Changelog() {
   const { releases } = readReleases();
 
@@ -129,23 +162,39 @@ export default function Changelog() {
                 >
                   {part.heading}
                 </h3>
-                <ul className="grid min-w-0 gap-6">
-                  {part.notes.map((note) => (
-                    <li
-                      key={note.commit}
-                      className="grid max-w-[44rem] gap-2 border-t-2 border-disabled-fill pt-5 text-lg leading-relaxed font-medium text-timetable-grey [overflow-wrap:anywhere]"
+                <div className="grid min-w-0 gap-10">
+                  {groupNotes(part.notes).map((group) => (
+                    <section
+                      key={group.name}
+                      aria-label={`${part.heading}: ${group.name}`}
+                      className="grid gap-3"
                     >
-                      <NoteBody paragraphs={note.paragraphs} />
-                      <a
-                        href={`${repository}/commit/${note.commit}`}
-                        className="inline-flex min-h-11 w-fit items-center font-mono text-[15px] text-timetable-grey hover:text-sign-ink hover:underline focus-visible:focus-ring"
-                      >
-                        <span className="sr-only">Commit </span>
-                        {note.commit}
-                      </a>
-                    </li>
+                      <h4 className="text-xl font-extrabold">
+                        {group.name}{" "}
+                        <span className="font-medium text-timetable-grey">
+                          {group.notes.length}
+                        </span>
+                      </h4>
+                      <ul className="grid gap-4">
+                        {group.notes.map((note) => (
+                          <li
+                            key={note.commit}
+                            className="grid max-w-[44rem] gap-1 border-t-2 border-disabled-fill pt-4 text-lg leading-relaxed font-medium text-timetable-grey [overflow-wrap:anywhere]"
+                          >
+                            <NoteBody paragraphs={note.paragraphs} />
+                            <a
+                              href={`${repository}/commit/${note.commit}`}
+                              className="inline-flex min-h-11 w-fit items-center font-mono text-[15px] text-timetable-grey hover:text-sign-ink hover:underline focus-visible:focus-ring"
+                            >
+                              <span className="sr-only">Commit </span>
+                              {note.commit}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
                   ))}
-                </ul>
+                </div>
               </section>
             ))}
           </section>
