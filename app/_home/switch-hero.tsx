@@ -191,7 +191,7 @@ export function SwitchHero({ version }: { version: string }) {
                 Default
               </span>
               <span
-                className={word(designed)}
+                className={`${word(designed)} ${designed ? "" : "underline decoration-line-yellow decoration-[3px] underline-offset-[6px]"}`}
                 onClick={() => {
                   flip(true);
                 }}

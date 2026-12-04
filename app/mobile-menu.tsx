@@ -103,6 +103,27 @@ export function MobileMenu({
     const button = floating.current;
     if (button && !button.matches(":popover-open")) button.showPopover();
   }, []);
+
+  // It steps aside while the visitor scrolls down to read, and comes back
+  // as soon as they scroll up, or reach the top or bottom of the page.
+  useEffect(() => {
+    const button = floating.current;
+    if (!button) return;
+    let last = window.scrollY;
+    const follow = () => {
+      const now = window.scrollY;
+      const atEnd =
+        now < 80 ||
+        window.innerHeight + now >= document.documentElement.scrollHeight - 80;
+      if (atEnd || now < last - 4) delete button.dataset.away;
+      else if (now > last + 4) button.dataset.away = "";
+      last = now;
+    };
+    window.addEventListener("scroll", follow, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", follow);
+    };
+  }, []);
   const drag = useRef<{ y: number; time: number; down: number } | null>(null);
 
   useEffect(() => {
@@ -173,7 +194,7 @@ export function MobileMenu({
         aria-haspopup="dialog"
         ref={floating}
         popover="manual"
-        className="fixed top-auto right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-auto m-0 grid size-14 overflow-visible p-0 sm:hidden place-items-center rounded-full border-2 border-panel-white bg-sign-ink text-panel-white shadow-[0_6px_18px_rgb(23_23_21/0.3)] focus-visible:focus-ring"
+        className="fixed top-auto right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-auto m-0 grid size-14 overflow-visible p-0 sm:hidden place-items-center rounded-full border-2 border-panel-white bg-sign-ink text-panel-white shadow-[0_6px_18px_rgb(23_23_21/0.3)] transition-[translate,opacity] duration-(--motion-return) ease-(--ease-settle) focus-visible:focus-ring motion-reduce:transition-none data-away:pointer-events-none data-away:translate-y-24 data-away:opacity-0 focus-visible:translate-y-0 focus-visible:opacity-100"
         onClick={() => {
           setQuery("");
           setOpen(true);

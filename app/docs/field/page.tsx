@@ -1,7 +1,6 @@
 import { CodeBlock } from "../../code-block";
 import {
   Code,
-  ComponentStates,
   DocSection,
   FamilyPage,
   KeyboardTable,
@@ -9,6 +8,7 @@ import {
   Prose,
   TryIt,
 } from "../_family/doc-parts";
+import { ComponentGroup } from "../_family/component-group";
 import { familyMetadata } from "../families";
 import {
   SelectStatesWhenLoaded,
@@ -70,12 +70,15 @@ export default function FieldPage() {
           them: they are live. Hover a select to see it sink to the stone
           ground.
         </TryIt>
-        <ComponentStates component="TextInput" />
-        <TextInputStates />
-        <ComponentStates component="Textarea" />
-        <TextareaStates />
-        <ComponentStates component="Select" />
-        <SelectStatesWhenLoaded />
+        <ComponentGroup component="TextInput">
+          <TextInputStates />
+        </ComponentGroup>
+        <ComponentGroup component="Textarea">
+          <TextareaStates />
+        </ComponentGroup>
+        <ComponentGroup component="Select">
+          <SelectStatesWhenLoaded />
+        </ComponentGroup>
       </DocSection>
 
       <DocSection id="usage" heading="Use it">
