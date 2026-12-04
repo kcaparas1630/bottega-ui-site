@@ -2,31 +2,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { isCurrentPage, sitePages } from "@/shared/site-map";
 
-export const destinations = [
-  { href: "/about", label: "About" },
-  { href: "/docs", label: "Docs" },
-  { href: "/compositions", label: "Compositions" },
-  { href: "/make-it-yours", label: "Make it yours" },
-  { href: "/changelog", label: "Changelog" },
-] as const;
+const headerPages = sitePages.filter(
+  (page) => page.group === "site" && page.href !== "/",
+);
 
-/** The site's destinations, with the one the visitor is on marked as current. */
 export function NavLinks() {
   const pathname = usePathname();
 
   return (
     <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
-      {destinations.map((destination) => {
-        const current = pathname.startsWith(destination.href);
+      {headerPages.map((page) => {
+        const current = isCurrentPage(page.href, pathname);
+
         return (
-          <li key={destination.href}>
+          <li key={page.href}>
             <Link
-              href={destination.href}
+              href={page.href}
               aria-current={current ? "page" : undefined}
               className={`inline-flex min-h-11 items-center rounded-control px-3 whitespace-nowrap underline-offset-[6px] transition-colors duration-(--motion-quick) hover:text-panel-white motion-reduce:transition-none ${current ? "text-panel-white underline decoration-line-yellow decoration-2" : "text-panel-white/75"}`}
             >
-              {destination.label}
+              {page.label}
             </Link>
           </li>
         );

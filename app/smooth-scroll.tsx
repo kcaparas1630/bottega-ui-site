@@ -34,7 +34,8 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
         // not in the menu, which sits above it.
         onFocusIn: (_, event) =>
           event.target instanceof Element &&
-          event.target.closest("#smooth-content") !== null,
+          event.target.closest("#smooth-content") !== null &&
+          event.target.closest("dialog") === null,
       });
 
       const followInPageLink = (event: MouseEvent) => {

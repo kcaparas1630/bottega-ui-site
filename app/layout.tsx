@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { MobileMenu } from "./mobile-menu";
-import { destinations } from "./nav-links";
 import { SiteFooter } from "@/widgets/site-footer";
-import { SiteNavigation } from "./site-navigation";
+import { SiteNavigation } from "@/widgets/site-navigation";
 import { SmoothScroll } from "./smooth-scroll";
 
 export const metadata: Metadata = {
@@ -21,7 +19,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <SiteFooter />
         </SmoothScroll>
-        <MobileMenu destinations={destinations} />
       </body>
     </html>
   );
