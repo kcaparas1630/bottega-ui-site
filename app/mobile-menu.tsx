@@ -124,9 +124,14 @@ export function MobileMenu({
       // Scroll only the list, never the page behind it.
       const list = dialog.querySelector("nav");
       const current = list?.querySelector<HTMLElement>("[aria-current=page]");
+      // Only when the current page would be hidden: otherwise the list
+      // opens at its top, so the Site group is in view.
       if (list && current) {
-        list.scrollTop =
-          current.offsetTop - list.offsetTop - list.clientHeight / 2;
+        const below = current.offsetTop - list.offsetTop + current.offsetHeight;
+        if (below > list.clientHeight) {
+          list.scrollTop =
+            current.offsetTop - list.offsetTop - list.clientHeight / 2;
+        }
       }
     }
     if (!open && dialog.open) dialog.close();

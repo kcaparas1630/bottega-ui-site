@@ -44,7 +44,7 @@ function NoteBody({ paragraphs }: { paragraphs: readonly string[] }) {
 
   return (
     <>
-      <p className="font-bold text-sign-ink">
+      <p className="text-sign-ink">
         <NoteText text={lead} />
       </p>
       {rest.length > 0 && (

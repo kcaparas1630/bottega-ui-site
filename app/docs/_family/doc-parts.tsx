@@ -24,20 +24,27 @@ export function FamilyPage({
   const family = familyOf(slug);
 
   return (
-    <div className="grid max-w-[52rem] gap-16">
-      <header className="grid gap-6">
-        <h1 className="text-[clamp(3rem,7vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
-          {family.name}
-        </h1>
-        <div className="grid max-w-[62ch] gap-4 text-xl leading-relaxed font-medium text-timetable-grey">
-          {intro}
-        </div>
-        <OnThisPage />
-      </header>
+    <div className="xl:grid xl:grid-cols-[minmax(0,52rem)_13rem] xl:items-start xl:gap-10">
+      <div className="grid max-w-[52rem] gap-16">
+        <header className="grid gap-6">
+          <h1 className="text-[clamp(3rem,7vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
+            {family.name}
+          </h1>
+          <div className="grid max-w-[54ch] gap-4 text-xl leading-relaxed font-medium text-timetable-grey">
+            {intro}
+          </div>
+          <div className="xl:hidden">
+            <OnThisPage />
+          </div>
+        </header>
 
-      {children}
+        {children}
 
-      <DocsPager href={familyHref(slug)} />
+        <DocsPager href={familyHref(slug)} />
+      </div>
+      <aside className="sticky top-8 hidden max-h-[calc(100svh-4rem)] overflow-y-auto xl:block">
+        <OnThisPage variant="rail" />
+      </aside>
     </div>
   );
 }
@@ -67,7 +74,7 @@ export function DocSection({
 /** Running text, held to a reading measure. */
 export function Prose({ children }: { children: ReactNode }) {
   return (
-    <div className="grid max-w-[62ch] gap-4 text-lg leading-relaxed font-medium text-timetable-grey">
+    <div className="grid max-w-[58ch] gap-4 text-lg leading-relaxed font-medium text-timetable-grey">
       {children}
     </div>
   );

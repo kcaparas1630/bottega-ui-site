@@ -10,7 +10,11 @@ type Entry = { id: string; label: string; level: 2 | 3 };
  * nothing until the page has been read, and nothing if there is little to
  * list.
  */
-export function OnThisPage() {
+export function OnThisPage({
+  variant = "disclosure",
+}: {
+  variant?: "disclosure" | "rail";
+}) {
   const [entries, setEntries] = useState<Entry[]>([]);
 
   useEffect(() => {
@@ -33,6 +37,28 @@ export function OnThisPage() {
   }, []);
 
   if (entries.length < 4) return null;
+
+  const links = entries.map((entry) => (
+    <li key={entry.id}>
+      <a
+        href={`#${entry.id}`}
+        className={`flex min-h-10 items-center rounded-control px-3 hover:bg-panel-white focus-visible:focus-ring ${entry.level === 2 ? "text-base font-extrabold" : "text-[15px] font-medium text-timetable-grey"}`}
+      >
+        {entry.label}
+      </a>
+    </li>
+  ));
+
+  if (variant === "rail") {
+    return (
+      <nav aria-label="On this page" className="grid gap-2">
+        <p className="px-3 text-sm font-bold text-timetable-grey">
+          On this page
+        </p>
+        <ul className="grid">{links}</ul>
+      </nav>
+    );
+  }
 
   return (
     <details className="group rounded-panel border-2 border-sign-ink bg-panel-white">
