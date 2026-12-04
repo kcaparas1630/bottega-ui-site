@@ -44,3 +44,5 @@ next-env.d.ts
 .impeccable/reference/
 .impeccable/mocks/
 .impeccable/review/
+test-results/
+playwright-report/
