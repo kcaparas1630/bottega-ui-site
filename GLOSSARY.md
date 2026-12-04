@@ -22,7 +22,8 @@ _Avoid_: Example, demo, story
 
 **Plain-text twin**:
 The Markdown version of a page, served at the page's address with `.md` added and drawn from the same data.
-_Avoid_: Markdown export, raw page
+The functions that write it are named after the format, such as `familyMarkdown`.
+_Avoid_: Raw page, export
 
 **Outline**:
 The list of a family page's sections, beside it on wide screens and folded under its title on narrow ones, marking the section being read.
@@ -31,6 +32,10 @@ _Avoid_: Table of contents, TOC
 **Look**:
 How the home page's checkout is drawn: default, as a typical kit draws it, or designed, with the package.
 _Avoid_: Theme, mode
+
+**Promise demo**:
+A live component beside one of the home page's three promises, loaded when it scrolls near.
+_Avoid_: Specimen (that is a state on a family page)
 
 **Receipt**:
 One of the package's own figures on the home page, such as passing tests, shown instead of testimonials.

@@ -22,6 +22,7 @@ export function useNear(
       },
       { rootMargin: `${margin} 0px` },
     );
+
     watcher.observe(watched);
 
     return () => {
