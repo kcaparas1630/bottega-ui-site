@@ -25,7 +25,7 @@ import {
   useState,
 } from "react";
 import { useCopy } from "@/shared/lib";
-import { CodeBlock } from "../code-block";
+import { CodeBlock } from "@/shared/ui";
 import {
   type ColourToken,
   type Corner,

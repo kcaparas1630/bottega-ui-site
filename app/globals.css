@@ -261,6 +261,10 @@ html:has(.menu-sheet[open]) {
   transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --text-swap-dur: 0ms;
+  }
+
   .t-text-swap {
     transition: none !important;
   }

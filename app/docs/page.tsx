@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyCommand } from "../copy-command";
-import { CodeBlock } from "../code-block";
+import { CodeBlock } from "@/shared/ui";
 import { DocsPager } from "./docs-pager";
 import { installedVersion } from "@/shared/package-facts";
 import { componentsOf, familyHref, families } from "@/shared/site-map";

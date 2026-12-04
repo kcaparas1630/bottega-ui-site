@@ -7,7 +7,7 @@ import { loadMotion, prefersStillness } from "../_shared/motion";
 import { firstOrder, type Order } from "./checkout-order";
 import { CopyCommand } from "../copy-command";
 import { DefaultCheckout } from "./default-checkout";
-import { StartBuilding } from "./start-building";
+import { GetStartedLink } from "@/shared/ui";
 
 const loadDesignedCheckout = () => import("./designed-checkout");
 const DesignedCheckout = dynamic(loadDesignedCheckout, { ssr: false });
@@ -15,7 +15,7 @@ const DesignedCheckout = dynamic(loadDesignedCheckout, { ssr: false });
 function HeroActions({ tone }: { tone: "stone" | "ink" }) {
   return (
     <div className="flex flex-wrap items-center gap-3.5">
-      <StartBuilding />
+      <GetStartedLink />
       <CopyCommand
         command="npm install bottega-ui"
         label="the install command"

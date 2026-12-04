@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { StartBuilding } from "./_home/start-building";
+import { GetStartedLink } from "@/shared/ui";
 
 export const metadata: Metadata = {
   title: "Page not found · bottega-ui",
@@ -23,7 +23,7 @@ export default function NotFound() {
         it was.
       </p>
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-        <StartBuilding />
+        <GetStartedLink />
         <Link
           href="/"
           className="inline-flex min-h-11 items-center text-lg font-bold underline decoration-2 underline-offset-4"

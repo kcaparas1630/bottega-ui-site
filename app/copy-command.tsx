@@ -1,6 +1,6 @@
 "use client";
 
-import { SwapText } from "./_shared/swap-text";
+import { SwapText } from "@/shared/ui";
 import { useCopy } from "@/shared/lib";
 
 const tones = {

@@ -1,4 +1,3 @@
-/** Code to read and copy by hand, on ink. Scrolls sideways, and so takes focus. */
 export function CodeBlock({ code, label }: { code: string; label: string }) {
   return (
     <pre

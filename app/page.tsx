@@ -5,8 +5,7 @@ import { HomeMotion } from "./_home/home-motion";
 import { ReceiptFigure } from "./_home/receipt-figure";
 import { readReceipts } from "./_home/receipts";
 import { componentCount } from "@/shared/site-map";
-import { CodeBlock } from "./code-block";
-import { StartBuilding } from "./_home/start-building";
+import { CodeBlock, GetStartedLink } from "@/shared/ui";
 
 const limits = [
   {
@@ -294,7 +293,7 @@ export default function Home() {
             Are you ready to make it yours?
           </h2>
           <div data-reveal-item className="flex flex-wrap items-center gap-3.5">
-            <StartBuilding />
+            <GetStartedLink />
             <CopyCommand
               command="npm install bottega-ui"
               label="the install command"
