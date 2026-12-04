@@ -15,7 +15,6 @@ export function SelectStates() {
   return (
     <>
       <Specimen
-        level={4}
         name="Showing its placeholder"
         note="Open it with a click, or Tab to it and press the down arrow. The highlighted option takes the stone fill; Bilbao can be reached but not chosen."
       >
@@ -24,7 +23,6 @@ export function SelectStates() {
         </Field>
       </Specimen>
       <Specimen
-        level={4}
         name="Holding a choice"
         note="Open it to see the chosen option carry the done mark."
       >
@@ -33,7 +31,6 @@ export function SelectStates() {
         </Field>
       </Specimen>
       <Specimen
-        level={4}
         name="Invalid"
         note="The same red edge, triangle and message as every field."
       >
@@ -46,7 +43,6 @@ export function SelectStates() {
         </Field>
       </Specimen>
       <Specimen
-        level={4}
         name="Disabled"
         note="Its text and its arrow turn grey. Tab skips it and it does not open."
       >
