@@ -110,6 +110,11 @@ export function HomeMotion() {
                 duration: 0.6,
                 ease: "expo.out",
                 stagger: 0.08,
+                // The line masks clip descenders at this line height, so the
+                // split is undone once the lines have risen.
+                onComplete: () => {
+                  split.revert();
+                },
                 scrollTrigger: {
                   trigger: closing,
                   start: "top 85%",

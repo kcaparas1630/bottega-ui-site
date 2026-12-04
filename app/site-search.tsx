@@ -18,7 +18,7 @@ const everything: (Result & { words: string })[] = [
     href: familyHref(family.slug),
     label: family.name,
     detail: componentsOf(family),
-    words: `${family.name} ${family.components.join(" ")} ${family.detail}`,
+    words: `${family.name} ${family.components.join(" ")}`,
   })),
   {
     href: "https://github.com/kcaparas1630/bottega-ui",
@@ -45,8 +45,20 @@ export function SiteSearch() {
   const listId = useId();
 
   const wanted = query.trim().toLowerCase();
+  // A word matches when it starts with what was typed. Pages whose name
+  // matches come first, then those that only cover a component by that name.
+  const starts = (text: string) =>
+    // Each word, and each part of a joined name: ListRow is also "row".
+    [...text.split(/\s+/), ...text.split(/(?=[A-Z])|\s+/)]
+      .map((word) => word.toLowerCase())
+      .some((word) => word.startsWith(wanted));
   const results = wanted
-    ? everything.filter((page) => page.words.toLowerCase().includes(wanted))
+    ? [
+        ...everything.filter((page) => starts(page.label)),
+        ...everything.filter(
+          (page) => !starts(page.label) && starts(page.words),
+        ),
+      ]
     : everything;
   const current = Math.min(active, Math.max(0, results.length - 1));
 
@@ -161,7 +173,7 @@ export function SiteSearch() {
               }}
             >
               <span className="text-base font-bold">{result.label}</span>
-              {result.detail && (
+              {result.detail && result.detail !== result.label && (
                 <span className="truncate text-sm text-timetable-grey">
                   {result.detail}
                 </span>
@@ -174,6 +186,17 @@ export function SiteSearch() {
             </li>
           )}
         </ul>
+        <p className="flex gap-4 border-t-2 border-disabled-fill px-5 py-2.5 text-sm font-bold text-timetable-grey">
+          <span>
+            <kbd className="font-sans text-sign-ink">↑ ↓</kbd> to move
+          </span>
+          <span>
+            <kbd className="font-sans text-sign-ink">Enter</kbd> to open
+          </span>
+          <span>
+            <kbd className="font-sans text-sign-ink">Esc</kbd> to close
+          </span>
+        </p>
       </dialog>
     </>
   );

@@ -549,6 +549,9 @@ export function Playground() {
           role="tabpanel"
           className="min-h-0 flex-1 px-5 pb-28 sm:pb-10 lg:overflow-y-auto"
         >
+          <p className="pt-4 text-sm font-bold text-timetable-grey lg:hidden">
+            Only the preview restyles. Your changes show on the Preview tab.
+          </p>
           {controlTab === "colours" && (
             <>
               <Group title="Forward">

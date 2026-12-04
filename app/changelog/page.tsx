@@ -146,7 +146,7 @@ export default function Changelog() {
           >
             <h2
               id={`release-${release.version}`}
-              className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] tabular-nums"
+              className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]"
             >
               {release.version}
             </h2>
