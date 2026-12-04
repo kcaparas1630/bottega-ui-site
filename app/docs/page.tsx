@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyCommand } from "@/features/copy-command";
 import { CodeBlock } from "@/shared/ui";
-import { DocsPager } from "./docs-pager";
+import { DocumentationPager } from "@/widgets/docs-navigation";
 import { installedVersion } from "@/shared/package-facts";
 import { componentsOf, familyHref, families } from "@/shared/site-map";
 
@@ -170,7 +170,7 @@ export default function GettingStarted() {
         </ul>
       </section>
 
-      <DocsPager href="/docs" />
+      <DocumentationPager href="/docs" />
     </div>
   );
 }

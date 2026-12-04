@@ -1,17 +1,10 @@
-import { DocsPager } from "../docs-pager";
-import { OnThisPage } from "./on-this-page";
+import { DocumentationPager, PageWithOutline } from "@/widgets/docs-navigation";
 import type { ReactNode } from "react";
 import { familyHref, familyOf, type FamilySlug } from "@/shared/site-map";
-
-/*
- * The parts every family page is made of. Nothing here holds state, so the
- * server pages and the client specimen files can both use them.
- */
 
 const sectionHeading =
   "text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-extrabold tracking-[-0.03em] text-balance";
 
-/** A family page: its title and intro, its sections, then the way on. */
 export function FamilyPage({
   slug,
   intro,
@@ -24,31 +17,22 @@ export function FamilyPage({
   const family = familyOf(slug);
 
   return (
-    <div
-      data-family-page
-      className="xl:grid xl:grid-cols-[minmax(0,52rem)_13rem] xl:items-start xl:gap-10"
-    >
-      <div className="grid max-w-[52rem] gap-16">
-        <header className="grid gap-6">
+    <PageWithOutline
+      header={
+        <>
           <h1 className="text-[clamp(3rem,7vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
             {family.name}
           </h1>
           <div className="grid max-w-[54ch] gap-4 text-xl leading-relaxed font-medium text-timetable-grey">
             {intro}
           </div>
-          <div className="xl:hidden">
-            <OnThisPage />
-          </div>
-        </header>
+        </>
+      }
+    >
+      {children}
 
-        {children}
-
-        <DocsPager href={familyHref(slug)} />
-      </div>
-      <aside className="sticky top-8 hidden max-h-[calc(100svh-4rem)] overflow-y-auto xl:block">
-        <OnThisPage variant="rail" />
-      </aside>
-    </div>
+      <DocumentationPager href={familyHref(slug)} />
+    </PageWithOutline>
   );
 }
 
