@@ -333,8 +333,8 @@ export default function About() {
           </dl>
         }
       >
-        There are {tests?.figure} of them, and the checker reports{" "}
-        {violations?.figure} violations.
+        {tests?.figure} tests run on every change, and the accessibility
+        checker reports {violations?.figure} violations.
       </Rule>
 
       <Rule title="Nothing is there by default.">
