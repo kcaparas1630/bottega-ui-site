@@ -65,27 +65,29 @@ export function TimeExample() {
 
   return (
     <Example>
-      <Glass className="grid gap-4 p-4 md:p-5">
-        {rows.map((row, index) => (
-          <div
-            key={row.label}
-            data-piece
-            style={at({ "--i": index * 2 })}
-            className="grid gap-1.5"
-          >
-            <p className="flex justify-between text-sm">
-              <span className="font-semibold">{row.label}</span>
-              <span className="text-[#52525b]">{row.time}</span>
-            </p>
-            <div className="h-2.5 rounded-full bg-[#f4f4f5]">
-              <div
-                style={at(row.bar)}
-                className={`ex-fill h-full rounded-full ${row.fill}`}
-              />
+      <div data-piece>
+        <Glass className="grid gap-4 p-4 md:p-5">
+          {rows.map((row, index) => (
+            <div
+              key={row.label}
+              data-piece
+              style={at({ "--i": 1 + index * 2 })}
+              className="grid gap-1.5"
+            >
+              <p className="flex justify-between text-sm">
+                <span className="font-semibold">{row.label}</span>
+                <span className="text-[#52525b]">{row.time}</span>
+              </p>
+              <div className="h-2.5 rounded-full bg-[#f4f4f5]">
+                <div
+                  style={at(row.bar)}
+                  className={`ex-fill h-full rounded-full ${row.fill}`}
+                />
+              </div>
             </div>
-          </div>
-        ))}
-      </Glass>
+          ))}
+        </Glass>
+      </div>
     </Example>
   );
 }
@@ -226,22 +228,24 @@ export function HardPartsExample() {
 
   return (
     <Example>
-      <Glass className="p-4 md:p-5">
-        <ul className="grid gap-2.5">
-          {parts.map((part, index) => (
-            <li
-              key={part}
-              data-piece
-              style={at({ "--i": index })}
-              className="flex items-center gap-3 text-[15px]"
-            >
-              <Tick done={false} />
-              {part}
-              <span className="sr-only"> (not done)</span>
-            </li>
-          ))}
-        </ul>
-      </Glass>
+      <div data-piece>
+        <Glass className="p-4 md:p-5">
+          <ul className="grid gap-2.5">
+            {parts.map((part, index) => (
+              <li
+                key={part}
+                data-piece
+                style={at({ "--i": 1 + index })}
+                className="flex items-center gap-3 text-[15px]"
+              >
+                <Tick done={false} />
+                {part}
+                <span className="sr-only"> (not done)</span>
+              </li>
+            ))}
+          </ul>
+        </Glass>
+      </div>
     </Example>
   );
 }

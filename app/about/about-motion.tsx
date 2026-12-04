@@ -19,8 +19,9 @@ import { loadMotion, prefersStillness } from "../_shared/motion";
  * fit one screen is not held; it is read as it climbs instead.
  *
  * A `data-count` number counts up from 0 once, on a timer, when its panel
- * arrives, and a `data-example` picture plays once in the same way. Neither
- * follows the scroll.
+ * arrives. A `data-example` picture stays hidden while its panel is read
+ * and plays once, on a timer, when the last word is lit. Neither follows the
+ * scroll.
  *
  * Nothing runs backwards: scrolling back up leaves content in place, words
  * lit and the line drawn. It renders nothing. Without JavaScript, or under reduced motion,
@@ -100,23 +101,13 @@ export function AboutMotion() {
             );
           }
 
-          // Pictures wait in their starting state and play once, on their
-          // own clock, as the panel is about to land.
+          // Pictures wait in their starting state. Each plays once, on its
+          // own clock, when the panel's sentences have been read.
           const examples = [
             ...screen.querySelectorAll<HTMLElement>("[data-example]"),
           ];
-          if (examples.length > 0) {
-            for (const example of examples) example.dataset.armed = "";
-            armed.push(...examples);
-            ScrollTrigger.create({
-              trigger: panel,
-              start: "top 15%",
-              once: true,
-              onEnter: () => {
-                for (const example of examples) example.dataset.play = "";
-              },
-            });
-          }
+          for (const example of examples) example.dataset.armed = "";
+          armed.push(...examples);
 
           for (const figure of screen.querySelectorAll<HTMLElement>(
             "[data-count]",
@@ -170,11 +161,24 @@ export function AboutMotion() {
             words += split.words.length;
           }
           if (words === 0) continue;
-          // A short rest on the finished sentence before the panel lets go.
-          reading.to({}, { duration: reading.duration() * 0.18 });
+          if (examples.length > 0) {
+            reading.call(() => {
+              for (const example of examples) example.dataset.play = "";
+            });
+          }
+          // A rest on the finished sentence before the panel lets go, long
+          // enough for a picture to play.
+          reading.to(
+            {},
+            {
+              duration: reading.duration() * (examples.length > 0 ? 0.5 : 0.18),
+            },
+          );
 
           if (fits) {
-            const hold = Math.min(290, Math.max(90, words * 6.5));
+            const hold =
+              Math.min(290, Math.max(90, words * 6.5)) +
+              (examples.length > 0 ? 45 : 0);
             panel.style.height = `calc(100lvh + ${String(hold)}lvh)`;
             held.push(panel);
           }
