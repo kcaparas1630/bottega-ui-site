@@ -63,7 +63,7 @@ export function MotionDemo() {
 }
 
 export function ForwardDemo() {
-  const [placing, place] = usePretendWork(2400);
+  const { working: placing, start: place } = usePretendWork(2400);
 
   return (
     <div className="grid justify-items-start gap-4">

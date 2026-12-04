@@ -5,7 +5,7 @@ import { usePretendWork } from "@/shared/lib";
 import { Specimen, Specimens } from "@/shared/specimen";
 
 function PlaceOrder() {
-  const [placing, place] = usePretendWork(2400);
+  const { working: placing, start: place } = usePretendWork(2400);
 
   return (
     <Button variant="primary" loading={placing} onClick={place}>

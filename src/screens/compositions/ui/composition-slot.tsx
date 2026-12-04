@@ -3,14 +3,13 @@
 import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { useNear } from "@/shared/lib";
+import type { Composition } from "../model/compositions";
 
 function Waiting({ text }: { text: string }) {
-  return (
-    <p className="text-base font-bold text-timetable-grey">{text}</p>
-  );
+  return <p className="text-base font-bold text-timetable-grey">{text}</p>;
 }
 
-const compositions = {
+const loaded = {
   checkout: dynamic(() => import("./checkout"), {
     loading: () => <Waiting text="Loading the checkout" />,
   }),
@@ -24,20 +23,14 @@ const waitingText = {
   settings: "The settings form loads as you scroll to it.",
 } as const;
 
-/** Loads a composition's code only once it comes within a screen of the viewport. */
-export function CompositionSlot({
-  name,
-}: {
-  name: keyof typeof compositions;
-}) {
+export function CompositionSlot({ name }: { name: Composition["name"] }) {
   const slot = useRef<HTMLDivElement>(null);
   const near = useNear(slot, "100%");
-
-  const Composition = compositions[name];
+  const Loaded = loaded[name];
 
   return (
     <div ref={slot}>
-      {near ? <Composition /> : <Waiting text={waitingText[name]} />}
+      {near ? <Loaded /> : <Waiting text={waitingText[name]} />}
     </div>
   );
 }

@@ -1,25 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 
-export function usePretendWork(milliseconds: number) {
-  const [working, setWorking] = useState(false);
+export type WorkProgress = "waiting" | "working" | "finished";
+
+export function usePretendWork(milliseconds: number, onFinish?: () => void) {
+  const [progress, setProgress] = useState<WorkProgress>("waiting");
+  const finish = useEffectEvent(() => {
+    setProgress("finished");
+    onFinish?.();
+  });
 
   useEffect(() => {
-    if (!working) return;
+    if (progress !== "working") return;
 
-    const finish = window.setTimeout(() => {
-      setWorking(false);
-    }, milliseconds);
+    const finished = window.setTimeout(finish, milliseconds);
 
     return () => {
-      window.clearTimeout(finish);
+      window.clearTimeout(finished);
     };
-  }, [working, milliseconds]);
+  }, [progress, milliseconds]);
 
-  const startWork = () => {
-    setWorking(true);
+  const start = () => {
+    setProgress("working");
   };
 
-  return [working, startWork] as const;
+  const reset = () => {
+    if (progress !== "working") setProgress("waiting");
+  };
+
+  return { progress, working: progress === "working", start, reset };
 }

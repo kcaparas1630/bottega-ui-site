@@ -1,11 +1,9 @@
 "use client";
 
 import { Button, Field, Select, TextInput } from "bottega-ui";
-import { type SubmitEvent, useEffect, useRef, useState } from "react";
-import { isEmail } from "@/shared/lib";
+import { type SubmitEvent, useRef, useState } from "react";
+import { isEmail, usePretendWork } from "@/shared/lib";
 import { type CheckoutProperties, cities } from "../model/checkout-order";
-
-type Progress = "filling" | "placing" | "placed";
 
 const placingTakes = 1600;
 
@@ -14,21 +12,8 @@ export default function DesignedCheckout({
   onChange,
 }: CheckoutProperties) {
   const checkout = useRef<HTMLFormElement>(null);
-  const [progress, setProgress] = useState<Progress>("filling");
   const [triedToPlace, setTriedToPlace] = useState(false);
-  const placing = progress === "placing";
-
-  useEffect(() => {
-    if (!placing) return;
-
-    const placed = window.setTimeout(() => {
-      setProgress("placed");
-    }, placingTakes);
-
-    return () => {
-      window.clearTimeout(placed);
-    };
-  }, [placing]);
+  const placing = usePretendWork(placingTakes);
 
   const emailError =
     triedToPlace && !isEmail(order.email)
@@ -38,17 +23,17 @@ export default function DesignedCheckout({
   const place = (event: SubmitEvent) => {
     event.preventDefault();
 
-    if (placing) return;
+    if (placing.working) return;
 
     if (!isEmail(order.email)) {
-      setProgress("filling");
+      placing.reset();
       setTriedToPlace(true);
       checkout.current?.querySelector("input")?.focus();
 
       return;
     }
 
-    setProgress("placing");
+    placing.start();
   };
 
   return (
@@ -64,7 +49,7 @@ export default function DesignedCheckout({
               type="email"
               value={order.email}
               onChange={(event) => {
-                if (!placing) setProgress("filling");
+                placing.reset();
                 onChange({ ...order, email: event.target.value });
               }}
             />
@@ -98,13 +83,13 @@ export default function DesignedCheckout({
         <Button
           type="submit"
           variant="primary"
-          forward={!placing}
-          loading={placing}
+          forward={!placing.working}
+          loading={placing.working}
         >
-          {placing ? "Continuing to payment" : "Continue to payment"}
+          {placing.working ? "Continuing to payment" : "Continue to payment"}
         </Button>
         <p role="status" className="text-sm font-bold text-timetable-grey">
-          {progress === "placed"
+          {placing.progress === "finished"
             ? "Done. It is a demo, so nothing was charged."
             : ""}
         </p>
