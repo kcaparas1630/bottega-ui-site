@@ -1,11 +1,12 @@
 import { CodeBlock } from "../../code-block";
 import {
   Code,
+  ComponentStates,
   DocSection,
   FamilyPage,
   KeyboardTable,
-  Prose,
   PropsTable,
+  Prose,
   TryIt,
 } from "../_family/doc-parts";
 import { familyMetadata } from "../families";
@@ -69,11 +70,11 @@ export default function FieldPage() {
           them: they are live. Hover a select to see it sink to the stone
           ground.
         </TryIt>
-        <h3 className="text-2xl leading-tight font-extrabold">TextInput</h3>
+        <ComponentStates component="TextInput" />
         <TextInputStates />
-        <h3 className="text-2xl leading-tight font-extrabold">Textarea</h3>
+        <ComponentStates component="Textarea" />
         <TextareaStates />
-        <h3 className="text-2xl leading-tight font-extrabold">Select</h3>
+        <ComponentStates component="Select" />
         <SelectStatesWhenLoaded />
       </DocSection>
 

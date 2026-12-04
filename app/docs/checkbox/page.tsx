@@ -1,11 +1,12 @@
 import { CodeBlock } from "../../code-block";
 import {
   Code,
+  ComponentStates,
   DocSection,
   FamilyPage,
   KeyboardTable,
-  Prose,
   PropsTable,
+  Prose,
   TryIt,
 } from "../_family/doc-parts";
 import { familyMetadata } from "../families";
@@ -63,9 +64,9 @@ export default function CheckboxPage() {
           Point at, Tab to and check any checkbox below. Hover and focus are the
           component&apos;s own, and pressing the label checks the box too.
         </TryIt>
-        <h3 className="text-2xl leading-tight font-extrabold">Checkbox</h3>
+        <ComponentStates component="Checkbox" />
         <CheckboxStates />
-        <h3 className="text-2xl leading-tight font-extrabold">CheckboxGroup</h3>
+        <ComponentStates component="CheckboxGroup" />
         <CheckboxGroupStates />
       </DocSection>
 

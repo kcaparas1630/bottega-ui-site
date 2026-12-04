@@ -152,6 +152,22 @@ export type Prop = {
   description: ReactNode;
 };
 
+/**
+ * The heading for one component's states, on a page that documents several
+ * components together. The page outline lists it under Every state.
+ */
+export function ComponentStates({ component }: { component: string }) {
+  return (
+    <h3
+      id={`states-${component.toLowerCase()}`}
+      data-component
+      className="scroll-mt-6 text-2xl leading-tight font-extrabold"
+    >
+      {component}
+    </h3>
+  );
+}
+
 /** A component's props, taken from the package's type declarations. */
 export function PropsTable({
   component,
@@ -166,7 +182,11 @@ export function PropsTable({
 
   return (
     <div className="grid gap-4">
-      <h3 id={id} className="text-2xl leading-tight font-extrabold">
+      <h3
+        id={id}
+        data-component
+        className="scroll-mt-6 text-2xl leading-tight font-extrabold"
+      >
         {component}
       </h3>
       {note && (
