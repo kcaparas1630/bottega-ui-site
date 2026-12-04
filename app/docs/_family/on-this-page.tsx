@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-type Entry = { id: string; label: string; level: 2 | 3 };
+type Entry = { id: string; label: string };
 
 /**
- * A list of the page's sections and states, read from the headings that
- * carry an id, so a long family page can be jumped through. It renders
+ * A list of the page's sections, read from its h2 headings, so a long family
+ * page can be jumped through. The section being read is marked as current:
+ * the last heading that has reached the top third of the screen. It renders
  * nothing until the page has been read, and nothing if there is little to
  * list.
  */
@@ -16,55 +17,55 @@ export function OnThisPage({
   variant?: "disclosure" | "rail";
 }) {
   const [entries, setEntries] = useState<Entry[]>([]);
+  const [current, setCurrent] = useState("");
 
   useEffect(() => {
     const headings = [
-      ...document.querySelectorAll<HTMLElement>(
-        "#content h2[id], #content h3, #content [data-state-heading][id]",
-      ),
+      ...document.querySelectorAll<HTMLElement>("#content h2[id]"),
     ];
-    // A state is named after the component heading above it when the same
-    // state name appears more than once, as Invalid does for each control.
-    let component = "";
-    const raw: (Entry & { component: string })[] = [];
-    for (const heading of headings) {
-      if (heading.tagName === "H3" && !heading.dataset.stateHeading) {
-        component = heading.textContent ?? "";
-        continue;
-      }
-      if (heading.tagName === "H2") component = "";
-      raw.push({
-        id: heading.id,
-        label: heading.textContent ?? "",
-        level: heading.tagName === "H2" ? 2 : 3,
-        component,
+    const found = headings.map((heading) => ({
+      id: heading.id,
+      label: heading.textContent ?? "",
+    }));
+
+    let frame = 0;
+    const follow = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const line = window.innerHeight / 3;
+        let reached = headings[0]?.id ?? "";
+        for (const heading of headings) {
+          if (heading.getBoundingClientRect().top <= line) reached = heading.id;
+        }
+        // At the very bottom the last section is current, however short.
+        if (
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2
+        ) {
+          reached = headings.at(-1)?.id ?? reached;
+        }
+        setEntries(found);
+        setCurrent(reached);
       });
-    }
-    const counts = new Map<string, number>();
-    for (const entry of raw) {
-      counts.set(entry.label, (counts.get(entry.label) ?? 0) + 1);
-    }
-    const found: Entry[] = raw.map(({ component: owner, ...entry }) =>
-      entry.level === 3 && owner && (counts.get(entry.label) ?? 0) > 1
-        ? { ...entry, label: `${owner}: ${entry.label.toLowerCase()}` }
-        : entry,
-    );
-    // Shown on the next frame, once the page's headings have been read.
-    const frame = requestAnimationFrame(() => {
-      setEntries(found);
-    });
+    };
+    follow();
+    window.addEventListener("scroll", follow, { passive: true });
+    window.addEventListener("resize", follow);
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", follow);
+      window.removeEventListener("resize", follow);
     };
   }, []);
 
-  if (entries.length < 4) return null;
+  if (entries.length < 2) return null;
 
   const links = entries.map((entry) => (
     <li key={entry.id}>
       <a
         href={`#${entry.id}`}
-        className={`flex min-h-10 items-center rounded-control px-3 hover:bg-panel-white focus-visible:focus-ring ${entry.level === 2 ? "text-base font-extrabold" : "text-[15px] font-medium text-timetable-grey"}`}
+        aria-current={entry.id === current ? "location" : undefined}
+        className="flex min-h-10 items-center rounded-control border-l-4 border-transparent px-3 text-base font-bold text-timetable-grey hover:bg-panel-white hover:text-sign-ink focus-visible:focus-ring aria-[current=location]:border-sign-ink aria-[current=location]:text-sign-ink"
       >
         {entry.label}
       </a>
@@ -99,18 +100,7 @@ export function OnThisPage({
           />
         </svg>
       </summary>
-      <ul className="grid border-t-2 border-sign-ink p-2 sm:grid-cols-2">
-        {entries.map((entry) => (
-          <li key={entry.id}>
-            <a
-              href={`#${entry.id}`}
-              className={`flex min-h-11 items-center rounded-control px-3 hover:bg-stone-ground focus-visible:focus-ring ${entry.level === 2 ? "text-base font-extrabold" : "text-base font-medium text-timetable-grey"}`}
-            >
-              {entry.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <ul className="grid border-t-2 border-sign-ink p-2">{links}</ul>
     </details>
   );
 }

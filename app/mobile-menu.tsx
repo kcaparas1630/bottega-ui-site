@@ -151,10 +151,9 @@ export function MobileMenu({
   const wanted = query.trim().toLowerCase();
   const matches = (...words: string[]) =>
     words.some((word) => word.toLowerCase().includes(wanted));
-  const pages = [
-    { href: "/", label: "Home" },
-    ...destinations.filter((destination) => destination.href !== "/docs"),
-  ].filter((page) => matches(page.label));
+  const pages = [{ href: "/", label: "Home" }, ...destinations].filter((page) =>
+    matches(page.label),
+  );
   const showStart = matches("Getting started", "Docs", "Install");
   const components = families.filter((family) =>
     matches(family.name, family.detail, ...family.components),
@@ -268,9 +267,10 @@ export function MobileMenu({
                     <Link
                       href={page.href}
                       aria-current={
+                        // Docs is marked by its own pages in the lists below.
                         (
-                          page.href === "/"
-                            ? pathname === "/"
+                          page.href === "/" || page.href === "/docs"
+                            ? pathname === page.href
                             : pathname.startsWith(page.href)
                         )
                           ? "page"
