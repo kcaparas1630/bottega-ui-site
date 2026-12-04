@@ -52,7 +52,7 @@ export function HomeMotion() {
               delay: 0.05,
               duration: 1.3,
               ease: "expo.out",
-              stagger: 0.1,
+              stagger: 0.08,
               overwrite: true,
             });
           },
@@ -98,9 +98,8 @@ export function HomeMotion() {
           );
         }
 
-        const closing = document.querySelector<HTMLElement>(
-          "[data-split-lines]",
-        );
+        const closing =
+          document.querySelector<HTMLElement>("[data-split-lines]");
         if (closing) {
           SplitText.create(closing, {
             type: "lines",
@@ -113,7 +112,7 @@ export function HomeMotion() {
                 duration: 1.4,
                 delay: 0.05,
                 ease: "expo.out",
-                stagger: 0.14,
+                stagger: 0.08,
                 scrollTrigger: {
                   trigger: closing,
                   start: "top 85%",

@@ -53,6 +53,7 @@ Upgrade with `npm update bottega-ui`. Components need a client boundary in the N
 - [Stepper](/docs/stepper)
 - [List and ListRow](/docs/list)
 - [Carousel and CarouselSlide](/docs/carousel)
+- [Why bottega-ui exists](/about)
 - [Changelog](/changelog)
 - [Token playground](/make-it-yours): change the colour, type, corner and motion tokens and copy the CSS.
 

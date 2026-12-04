@@ -1,5 +1,6 @@
 "use client";
 
+import { SwapText } from "./_shared/swap-text";
 import { useCopy } from "./_shared/use-copy";
 
 const tones = {
@@ -46,7 +47,7 @@ export function CopyCommand({
             copy(command);
           }}
         >
-          {state === "copied" ? "Copied" : "Copy"}
+          <SwapText>{state === "copied" ? "Copied" : "Copy"}</SwapText>
           <span className="sr-only"> {label}</span>
         </button>
       </div>

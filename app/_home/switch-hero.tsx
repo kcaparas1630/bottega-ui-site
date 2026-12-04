@@ -105,7 +105,7 @@ export function SwitchHero({ version }: { version: string }) {
             autoAlpha: 0,
             duration: 1,
             ease: "expo.out",
-            stagger: 0.1,
+            stagger: 0.08,
             clearProps: "transform,opacity,visibility",
           },
           outgoing ? "-=0.15" : 0,
