@@ -31,7 +31,7 @@ export function ReceiptFigure({ figure }: { figure: number }) {
           onEnter: () => {
             gsap.to(count, {
               value: figure,
-              duration: 1.8,
+              duration: 0.6,
               ease: "power2.out",
               onUpdate: () => {
                 element.textContent = String(Math.round(count.value));

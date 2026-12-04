@@ -54,7 +54,6 @@ export function TextInputStates() {
   return (
     <Specimens>
       <Specimen
-        level={4}
         name="At rest"
         note="The label sits above at weight 700, the help below. Click or Tab into it to see its focus ring."
       >
@@ -63,7 +62,6 @@ export function TextInputStates() {
         </Field>
       </Specimen>
       <Specimen
-        level={4}
         name="Invalid"
         note="A 3px red border, a warning triangle and a bold message. The help stays, and the error takes its own row below it."
       >
@@ -76,7 +74,6 @@ export function TextInputStates() {
         </Field>
       </Specimen>
       <Specimen
-        level={4}
         name="Disabled"
         note="Grey fill and border. Tab skips it and it cannot be typed into."
       >
@@ -89,7 +86,6 @@ export function TextInputStates() {
         </Field>
       </Specimen>
       <Specimen
-        level={4}
         name="Failed, then corrected"
         note="The postcode holds a letter O. Press Check postcode: the input shakes once, takes focus and shows the error. Change the O to a zero and check again: the error goes and the done mark settles in beside the help."
       >
@@ -103,7 +99,6 @@ export function TextareaStates() {
   return (
     <Specimens>
       <Specimen
-        level={4}
         name="Holding a short note"
         note="It starts three lines tall. Type into it: it grows with the text up to eight lines, then scrolls."
       >
@@ -112,7 +107,6 @@ export function TextareaStates() {
         </Field>
       </Specimen>
       <Specimen
-        level={4}
         name="Counting"
         note="With a character limit it shows how many characters it holds out of the limit. Near the limit it announces how many are left once typing pauses."
       >
@@ -121,7 +115,6 @@ export function TextareaStates() {
         </Field>
       </Specimen>
       <Specimen
-        level={4}
         name="Past its limit"
         note="The limit is advice, not a wall: a person can type past it, and the count turns red. Your validation decides whether the form accepts it."
       >
@@ -130,7 +123,6 @@ export function TextareaStates() {
         </Field>
       </Specimen>
       <Specimen
-        level={4}
         name="Invalid"
         note="The same edge and message as a text input."
       >
@@ -142,7 +134,7 @@ export function TextareaStates() {
           <Textarea defaultValue={note} characterLimit={30} />
         </Field>
       </Specimen>
-      <Specimen level={4} name="Disabled">
+      <Specimen name="Disabled">
         <Field
           label="Delivery note"
           help="Locked while the order is placed"
@@ -152,7 +144,6 @@ export function TextareaStates() {
         </Field>
       </Specimen>
       <Specimen
-        level={4}
         name="Showing a placeholder"
         note="A placeholder is an example, never the label."
       >

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { readReleases } from "./releases";
+import { families } from "../docs/families";
+import { readReleases, type Note } from "./releases";
 
 export const metadata: Metadata = {
   title: "Changelog · bottega-ui",
@@ -20,6 +21,82 @@ function NoteText({ text }: { text: string }) {
       piece
     ),
   );
+}
+
+/** A note's first sentence, and the rest of it. */
+function splitNote(paragraphs: readonly string[]) {
+  const [first = "", ...others] = paragraphs;
+  const end = /[.!?](?=\s+[A-Z`"(])/.exec(first);
+  if (!end) return { lead: first, rest: others };
+  const cut = end.index + 1;
+  const remainder = first.slice(cut).trim();
+  return {
+    lead: first.slice(0, cut),
+    rest: remainder ? [remainder, ...others] : others,
+  };
+}
+
+/**
+ * A note shows its first sentence; the rest of its words sit behind a
+ * "Full note" disclosure, unchanged, so the release reads as a list.
+ */
+function NoteBody({ paragraphs }: { paragraphs: readonly string[] }) {
+  const { lead, rest } = splitNote(paragraphs);
+
+  return (
+    <>
+      <p className="text-sign-ink">
+        <NoteText text={lead} />
+      </p>
+      {rest.length > 0 && (
+        <details className="group">
+          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-bold text-sign-ink underline decoration-2 underline-offset-4 focus-visible:focus-ring [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">Full note</span>
+            <span className="hidden group-open:inline">Less</span>
+          </summary>
+          <div className="grid gap-3 pt-2">
+            {rest.map((paragraph, index) => (
+              <p key={index}>
+                <NoteText text={paragraph} />
+              </p>
+            ))}
+          </div>
+        </details>
+      )}
+    </>
+  );
+}
+
+/**
+ * Which family a note is about: the one whose component the note names
+ * first. Notes about none of them, such as tokens or tooling, are grouped as
+ * "Everything else".
+ */
+function familyOfNote(note: Note) {
+  const text = note.paragraphs.join(" ");
+  let found: { name: string; at: number } | undefined;
+  for (const family of families) {
+    for (const component of family.components) {
+      const at = new RegExp(String.raw`\b${component}\b`).exec(text)?.index;
+      if (at !== undefined && (found === undefined || at < found.at)) {
+        found = { name: family.name, at };
+      }
+    }
+  }
+  return found?.name ?? "Everything else";
+}
+
+/** A part's notes in groups, in the order the docs list the families. */
+function groupNotes(notes: readonly Note[]) {
+  const order = [...families.map((family) => family.name), "Everything else"];
+  const groups = new Map<string, Note[]>();
+  for (const note of notes) {
+    const name = familyOfNote(note);
+    groups.set(name, [...(groups.get(name) ?? []), note]);
+  }
+  return order
+    .filter((name) => groups.has(name))
+    .map((name) => ({ name, notes: groups.get(name) ?? [] }));
 }
 
 export default function Changelog() {
@@ -69,7 +146,7 @@ export default function Changelog() {
           >
             <h2
               id={`release-${release.version}`}
-              className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] tabular-nums"
+              className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]"
             >
               {release.version}
             </h2>
@@ -85,27 +162,40 @@ export default function Changelog() {
                 >
                   {part.heading}
                 </h3>
-                <ul className="grid min-w-0 gap-8">
-                  {part.notes.map((note) => (
-                    <li
-                      key={note.commit}
-                      className="grid max-w-[44rem] gap-3 border-t-2 border-disabled-fill pt-5 text-lg leading-relaxed font-medium text-timetable-grey [overflow-wrap:anywhere]"
+                <div className="grid min-w-0 gap-10">
+                  {groupNotes(part.notes).map((group) => (
+                    <section
+                      key={group.name}
+                      aria-label={`${part.heading}: ${group.name}`}
+                      className="grid gap-3"
                     >
-                      {note.paragraphs.map((paragraph, index) => (
-                        <p key={index}>
-                          <NoteText text={paragraph} />
-                        </p>
-                      ))}
-                      <a
-                        href={`${repository}/commit/${note.commit}`}
-                        className="inline-flex min-h-11 w-fit items-center font-mono text-[15px] text-sign-ink underline decoration-2 underline-offset-4"
-                      >
-                        <span className="sr-only">Commit </span>
-                        {note.commit}
-                      </a>
-                    </li>
+                      <h4 className="text-xl font-extrabold">
+                        {group.name}{" "}
+                        <span className="font-medium text-timetable-grey">
+                          · {group.notes.length}{" "}
+                          {group.notes.length === 1 ? "change" : "changes"}
+                        </span>
+                      </h4>
+                      <ul className="grid gap-4">
+                        {group.notes.map((note) => (
+                          <li
+                            key={note.commit}
+                            className="grid max-w-[44rem] gap-1 border-t-2 border-disabled-fill pt-4 text-lg leading-relaxed font-medium text-timetable-grey [overflow-wrap:anywhere]"
+                          >
+                            <NoteBody paragraphs={note.paragraphs} />
+                            <a
+                              href={`${repository}/commit/${note.commit}`}
+                              className="inline-flex min-h-11 w-fit items-center font-mono text-[15px] text-timetable-grey hover:text-sign-ink hover:underline focus-visible:focus-ring"
+                            >
+                              <span className="sr-only">Commit </span>
+                              {note.commit}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
                   ))}
-                </ul>
+                </div>
               </section>
             ))}
           </section>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HeaderMenuButton } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
+import { SiteSearch } from "./site-search";
 
 export function SiteNavigation() {
   return (
@@ -23,6 +24,7 @@ export function SiteNavigation() {
           bottega-ui
         </Link>
         <NavLinks />
+        <SiteSearch />
         <a
           href="https://github.com/kcaparas1630/bottega-ui"
           className="ml-3 hidden h-11 items-center rounded-tag border-2 border-panel-white/40 px-3 transition-colors duration-(--motion-quick) hover:border-panel-white lg:inline-flex"

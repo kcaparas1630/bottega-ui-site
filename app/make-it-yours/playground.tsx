@@ -547,8 +547,11 @@ export function Playground() {
         <div
           id="editor-tokens"
           role="tabpanel"
-          className="min-h-0 flex-1 px-5 pb-10 lg:overflow-y-auto"
+          className="min-h-0 flex-1 px-5 pb-28 sm:pb-10 lg:overflow-y-auto"
         >
+          <p className="pt-4 text-sm font-bold text-timetable-grey lg:hidden">
+            Only the preview restyles. Your changes show on the Preview tab.
+          </p>
           {controlTab === "colours" && (
             <>
               <Group title="Forward">
@@ -720,7 +723,7 @@ export function Playground() {
           aria-label="Preview"
           data-token-scope=""
           style={previewProperties(settings) as CSSProperties}
-          className="min-h-0 flex-1 bg-stone-ground p-4 font-house text-sign-ink md:p-8 lg:overflow-y-auto"
+          className="min-h-0 flex-1 bg-stone-ground p-4 pb-28 font-house text-sign-ink sm:pb-4 md:p-8 lg:overflow-y-auto"
         >
           <h2 className="sr-only">
             {previewTab === "components" ? "Components" : "Checkout"}

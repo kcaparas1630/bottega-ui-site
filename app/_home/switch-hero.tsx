@@ -122,7 +122,7 @@ export function SwitchHero({ version }: { version: string }) {
   }, [designed]);
 
   const word = (on: boolean) =>
-    `cursor-pointer transition-colors duration-[600ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none ${on ? "text-panel-white" : "text-panel-white/35 hover:text-panel-white/60"}`;
+    `cursor-pointer transition-colors duration-[600ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none ${on ? "text-panel-white" : "text-panel-white/60 hover:text-panel-white/80"}`;
 
   return (
     // On desktop the stage and the example fill the first screen below the
@@ -191,7 +191,7 @@ export function SwitchHero({ version }: { version: string }) {
                 Default
               </span>
               <span
-                className={word(designed)}
+                className={`${word(designed)} ${designed ? "" : "underline decoration-line-yellow decoration-[3px] underline-offset-[6px]"}`}
                 onClick={() => {
                   flip(true);
                 }}

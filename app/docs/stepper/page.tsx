@@ -61,9 +61,9 @@ export default function StepperPage() {
     >
       <DocSection id="states" heading="Every state">
         <TryIt>
-          Move the first stepper with its buttons, Tab to a done stop and press
-          it, and point at a done stop to see its label underline and its mark
-          deepen.
+          Move the first stepper with its buttons, then tap a done stop, or Tab
+          to it and press it, to go back. With a mouse, point at a done stop to
+          see its label underline and its mark deepen.
         </TryIt>
         <StepperStates />
       </DocSection>

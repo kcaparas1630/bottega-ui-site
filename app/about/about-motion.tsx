@@ -124,7 +124,7 @@ export function AboutMotion() {
               onEnter: () => {
                 gsap.to(count, {
                   value,
-                  duration: 1.8,
+                  duration: 0.6,
                   ease: "power2.out",
                   onUpdate: () => {
                     figure.textContent = String(Math.round(count.value));
@@ -177,8 +177,9 @@ export function AboutMotion() {
 
           if (fits) {
             const hold =
-              Math.min(290, Math.max(90, words * 6.5)) +
-              (examples.length > 0 ? 45 : 0);
+              // About two thirds of a slow read, so the page keeps moving.
+              Math.min(190, Math.max(60, words * 4.2)) +
+              (examples.length > 0 ? 30 : 0);
             panel.style.height = `calc(100lvh + ${String(hold)}lvh)`;
             held.push(panel);
           }

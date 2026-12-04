@@ -28,7 +28,9 @@ Upgrade with `npm update bottega-ui`. Components need a client boundary in the N
 ## Components (version 0.1.0)
 
 - Button: quiet (the default), primary and destructive variants; `forward` adds the forward arrow; `loading` shows it is busy.
-- Field, TextInput, Textarea, Select: labelled form controls with help and error text.
+- Field, TextInput: a labelled form control with help and error text.
+- Textarea: an answer over several lines, with a character count.
+- Select: one option from a fixed list.
 - Checkbox, CheckboxGroup: including a select-all checkbox and the mixed state.
 - RadioGroup, Radio
 - Switch
@@ -46,7 +48,9 @@ Upgrade with `npm update bottega-ui`. Components need a client boundary in the N
 
 - [Getting started](/docs)
 - [Button](/docs/button)
-- [Field, TextInput, Textarea and Select](/docs/field)
+- [Field and TextInput](/docs/field)
+- [Textarea](/docs/textarea)
+- [Select](/docs/select)
 - [Checkbox and CheckboxGroup](/docs/checkbox)
 - [RadioGroup and Radio](/docs/radio-group)
 - [Switch](/docs/switch)

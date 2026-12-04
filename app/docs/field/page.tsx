@@ -4,42 +4,24 @@ import {
   DocSection,
   FamilyPage,
   KeyboardTable,
-  Prose,
   PropsTable,
+  Prose,
   TryIt,
 } from "../_family/doc-parts";
 import { familyMetadata } from "../families";
-import {
-  SelectStatesWhenLoaded,
-  TextareaStates,
-  TextInputStates,
-} from "./specimens";
+import { TextInputStates } from "./specimens";
 
 export const metadata = familyMetadata("field");
 
 const usage = `"use client";
 
-import { Field, Select, TextInput, Textarea } from "bottega-ui";
+import { Field, TextInput } from "bottega-ui";
 
-const cities = [
-  { value: "madrid", label: "Madrid" },
-  { value: "sevilla", label: "Sevilla" },
-  { value: "bilbao", label: "Bilbao", disabled: true },
-];
-
-export function DeliveryFields({ postcodeError }: { postcodeError?: string }) {
+export function PostcodeField({ postcodeError }: { postcodeError?: string }) {
   return (
-    <>
-      <Field label="Postcode" help="Sets the delivery cost" error={postcodeError}>
-        <TextInput name="postcode" inputMode="numeric" />
-      </Field>
-      <Field label="City">
-        <Select name="city" placeholder="Choose a city" options={cities} />
-      </Field>
-      <Field label="Delivery note" help="Where to leave the parcel">
-        <Textarea name="note" characterLimit={500} />
-      </Field>
-    </>
+    <Field label="Postcode" help="Sets the delivery cost" error={postcodeError}>
+      <TextInput name="postcode" inputMode="numeric" />
+    </Field>
   );
 }`;
 
@@ -57,8 +39,9 @@ export default function FieldPage() {
             invalid state from the field.
           </p>
           <p>
-            Use TextInput for a short answer, Textarea for one that runs over
-            several lines, and Select to choose one option from a fixed list.
+            This page shows Field with TextInput, for a short answer. Textarea,
+            for an answer over several lines, and Select, to choose from a fixed
+            list, have pages of their own.
           </p>
         </>
       }
@@ -66,15 +49,9 @@ export default function FieldPage() {
       <DocSection id="states" heading="Every state">
         <TryIt>
           Click or Tab into any field below to see its focus ring, and type into
-          them: they are live. Hover a select to see it sink to the stone
-          ground.
+          them: they are live.
         </TryIt>
-        <h3 className="text-2xl leading-tight font-extrabold">TextInput</h3>
         <TextInputStates />
-        <h3 className="text-2xl leading-tight font-extrabold">Textarea</h3>
-        <TextareaStates />
-        <h3 className="text-2xl leading-tight font-extrabold">Select</h3>
-        <SelectStatesWhenLoaded />
       </DocSection>
 
       <DocSection id="usage" heading="Use it">
@@ -93,7 +70,7 @@ export default function FieldPage() {
             reached with Tab stays clear of them.
           </p>
         </Prose>
-        <CodeBlock code={usage} label="Using Field with its controls" />
+        <CodeBlock code={usage} label="Using Field with TextInput" />
       </DocSection>
 
       <DocSection id="props" heading="Props">
@@ -167,104 +144,6 @@ export default function FieldPage() {
             },
           ]}
         />
-        <PropsTable
-          component="Textarea"
-          note={
-            <>
-              Textarea also takes every prop of a <Code>&lt;textarea&gt;</Code>{" "}
-              element, including <Code>ref</Code>.
-            </>
-          }
-          props={[
-            {
-              name: "rows",
-              type: "number",
-              description: "How many lines it starts at. 3 when left out.",
-            },
-            {
-              name: "maxRows",
-              type: "number",
-              description:
-                "How many lines it grows to before it scrolls. 8 when left out.",
-            },
-            {
-              name: "characterLimit",
-              type: "number",
-              description:
-                "Shows a count such as “48 of 120” under it. A person can type past it; the count then turns red.",
-            },
-            {
-              name: "countName",
-              type: "(length: number, limit: number) => string",
-              description: "Words for the count, in your language.",
-            },
-            {
-              name: "remainingName",
-              type: "(remaining: number) => string",
-              description:
-                "Words for the announcement near or past the limit, such as “12 characters left”. Remaining is negative past the limit.",
-            },
-            {
-              name: "countClassName",
-              type: "string",
-              description: "Classes for the count.",
-            },
-          ]}
-        />
-        <PropsTable
-          component="Select"
-          props={[
-            {
-              name: "options",
-              type: "readonly { value: string; label: string; disabled?: boolean }[]",
-              description:
-                "Required. The options, in order. A disabled option can be reached but not chosen.",
-            },
-            {
-              name: "placeholder",
-              type: "ReactNode",
-              description: "Shown on the trigger while nothing is chosen.",
-            },
-            {
-              name: "value",
-              type: "string | null",
-              description:
-                "The chosen value, when your app holds it. null shows the placeholder again.",
-            },
-            {
-              name: "defaultValue",
-              type: "string | null",
-              description:
-                "The value chosen at first, when the select holds it.",
-            },
-            {
-              name: "onValueChange",
-              type: "(value: string | null) => void",
-              description: "Called with the value a person chooses.",
-            },
-            {
-              name: "name",
-              type: "string",
-              description:
-                "Sends the chosen value with its form, or an empty value when nothing is chosen.",
-            },
-            {
-              name: "required",
-              type: "boolean",
-              description: "Marks a choice as needed.",
-            },
-            {
-              name: "className",
-              type: "string",
-              description: "Classes for the trigger.",
-            },
-            {
-              name: "classNames",
-              type: "{ trigger, value, arrow, positioner, popup, option, optionMark, optionText }",
-              description: "Classes for each part, each a string.",
-            },
-          ]}
-        />
       </DocSection>
 
       <DocSection id="keyboard" heading="Keyboard">
@@ -272,31 +151,7 @@ export default function FieldPage() {
           rows={[
             {
               keys: ["Tab", "Shift+Tab"],
-              does: "Moves into and out of a control. A disabled one is skipped.",
-            },
-            {
-              keys: ["Enter"],
-              does: "In a textarea, starts a new line instead of submitting the form.",
-            },
-            {
-              keys: ["Down arrow"],
-              does: "On a select, opens its list.",
-            },
-            {
-              keys: ["Up arrow", "Down arrow", "End"],
-              does: "In an open list, moves between options, disabled ones included.",
-            },
-            {
-              keys: ["Enter"],
-              does: "In an open list, chooses the highlighted option, closes the list and returns focus to the trigger. A disabled option is not chosen.",
-            },
-            {
-              keys: ["Escape"],
-              does: "Closes the list without choosing.",
-            },
-            {
-              keys: ["Letters"],
-              does: "Typing the first letters of an option in an open list moves to it.",
+              does: "Moves into and out of the control. A disabled one is skipped.",
             },
           ]}
         />

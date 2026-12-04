@@ -15,8 +15,20 @@ export const families = [
   {
     slug: "field",
     name: "Field",
-    components: ["Field", "TextInput", "Textarea", "Select"],
-    detail: "Labelled controls with help and errors.",
+    components: ["Field", "TextInput"],
+    detail: "A label, its control, help and an error.",
+  },
+  {
+    slug: "textarea",
+    name: "Textarea",
+    components: ["Textarea"],
+    detail: "An answer over several lines, with a character count.",
+  },
+  {
+    slug: "select",
+    name: "Select",
+    components: ["Select"],
+    detail: "One option from a fixed list.",
   },
   {
     slug: "checkbox",
