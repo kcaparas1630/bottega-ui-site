@@ -9,7 +9,7 @@ export const noComments = createRule({
     docs: { description: "Source files carry no comments of any kind." },
     messages: {
       comment:
-        "Comments are not allowed. A name or a test title carries the meaning instead (ADR 0004).",
+        "Comments are not allowed. A name or a test title carries the meaning instead (ADR 0001).",
     },
     schema: [],
   },

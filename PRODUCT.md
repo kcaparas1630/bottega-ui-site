@@ -47,7 +47,7 @@ Capabilities:
 - An about page that tells the true story of why the package was made.
 - Documentation: getting started (install, upgrade, eject), then one page per component family showing every state live.
 - Compositions: hand-built screens made only from the package's components, such as a checkout and a settings form.
-- A live token playground, where a visitor changes colour, type, radius and motion and watches a composition restyle without ejecting, then copies the CSS.
+- A live token editor, where a visitor changes colour, type, radius and motion and watches every component restyle without ejecting, then copies the CSS.
 - A changelog of every release.
 - A component registry in the format the shadcn command-line tool reads, so ejecting a component is one command.
 - An `llms.txt` and a plain-text version of every documentation page and the changelog, at the page's address with `.md` added, for coding agents.
@@ -55,13 +55,13 @@ Capabilities:
 Constraints:
 
 - The site is built from the package's own components wherever one exists. It follows the package's house design language (DESIGN.md in `kcaparas1630/bottega-ui`).
-- Scroll-driven motion runs on every device, phones included, and is switched off under reduced motion. Smooth scrolling runs on pages without sticky panels (the home page, later the about page), lightly on touch, and never under reduced motion. Keyboard scrolling, find in page and anchor links keep working everywhere.
-- The site follows the same factory rules as the package repo, shaped for a site: lint rules, real-browser tests, screenshot comparisons, accessibility scans of every page, and an AGENTS.md. Package-only rules (Changesets, the behaviour layer) do not apply.
+- Scroll-driven motion runs on every device, phones included, and is switched off under reduced motion. Smooth scrolling runs only on the home page, which has no sticky panels, lightly on touch, and never under reduced motion. Keyboard scrolling, find in page and anchor links keep working everywhere.
+- The site follows the same factory rules as the package repo, shaped for a site: lint rules, import boundaries, unit tests, real-browser tests with an accessibility scan of every page, and an AGENTS.md. Package-only rules (Changesets, the behaviour layer) do not apply.
 
 Open decisions:
 
 - The domain. The author will buy one; until then the site uses a temporary address, given as `kcaparas.bottega-ui.dev`, to be confirmed.
-- A drag-and-drop canvas for composing screens from the components, with a properties panel. Planned after the token playground, not in the first version.
+- A drag-and-drop canvas for composing screens from the components, with a properties panel. Planned after the token editor, not in the first version.
 
 ## Brand Commitments
 
@@ -81,7 +81,7 @@ No testimonials, adopters, download counts, star counts or reviews exist. Future
 2. **The site is the first host app.** It installs, upgrades and is built from the package exactly as a stranger's app would be, so its rough edges are the package's rough edges.
 3. **Say what it isn't.** Scope is stated plainly; the site never pretends to be a large kit.
 4. **True story only.** The about page, the receipts and the changelog are factual.
-5. **Written for people and for agents.** Every page a person reads has a plain-text form an agent can read.
+5. **Written for people and for agents.** Every documentation page and the changelog has a plain-text form an agent can read.
 
 ## Accessibility & Inclusion
 
