@@ -1,19 +1,27 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
-/**
- * The pictures beside the default side of the story, drawn in the same
- * generated look as the page around them: glass cards, soft shadows and one
- * accent colour.
- *
- * Each picture is a `data-example`. The page's motion plays it once when its
- * screen arrives; the styles for that are in globals.css. A `data-piece`
- * rises in, `--i` steps later than the first, and `data-piece="pop"` pops in.
- */
+const timeRows = [
+  {
+    label: "By hand",
+    time: "Weeks",
+    fill: "bg-[#a1a1aa]",
+    bar: { "--w": "100%", "--fill": "1200ms", "--wait": "200ms" },
+  },
+  {
+    label: "With AI",
+    time: "Under an hour",
+    fill: "bg-linear-to-r from-[#2563eb] to-[#7c3aed]",
+    bar: { "--w": "4%", "--fill": "150ms", "--wait": "1450ms" },
+  },
+] as const;
 
-/** Custom properties for one piece of a picture. */
-function at(properties: Record<`--${string}`, string | number>) {
-  return properties as CSSProperties;
-}
+const handChecks = ["Keyboard", "Phone", "Speed", "New visitors"];
+
+const projects = ["One project", "The next"];
+
+const firstTickWait = 350;
+const nextProjectWait = 550;
+const nextTickWait = 80;
 
 function Glass({
   children,
@@ -39,39 +47,16 @@ function Example({ children }: { children: ReactNode }) {
   );
 }
 
-/** How long a site took before and after: one long bar and one very short one. */
 export function TimeExample() {
-  const rows: {
-    label: string;
-    time: string;
-    fill: string;
-    bar: Record<`--${string}`, string>;
-  }[] = [
-    // The first bar fills slowly and the second in a blink, after it: the
-    // two durations are the point, so they sit outside the motion scale.
-    {
-      label: "By hand",
-      time: "Weeks",
-      fill: "bg-[#a1a1aa]",
-      bar: { "--w": "100%", "--fill": "1200ms", "--wait": "200ms" },
-    },
-    {
-      label: "With AI",
-      time: "Under an hour",
-      fill: "bg-linear-to-r from-[#2563eb] to-[#7c3aed]",
-      bar: { "--w": "4%", "--fill": "150ms", "--wait": "1450ms" },
-    },
-  ];
-
   return (
     <Example>
       <div data-piece>
         <Glass className="grid gap-4 p-4 md:p-5">
-          {rows.map((row, index) => (
+          {timeRows.map((row, index) => (
             <div
               key={row.label}
               data-piece
-              style={at({ "--i": 1 + index * 2 })}
+              style={{ "--i": 1 + index * 2 }}
               className="grid gap-1.5"
             >
               <p className="flex justify-between text-sm">
@@ -80,7 +65,7 @@ export function TimeExample() {
               </p>
               <div className="h-2.5 rounded-full bg-[#f4f4f5]">
                 <div
-                  style={at(row.bar)}
+                  style={row.bar}
                   className={`ex-fill h-full rounded-full ${row.fill}`}
                 />
               </div>
@@ -92,10 +77,9 @@ export function TimeExample() {
   );
 }
 
-/** One generated site in miniature: pill, headline, two buttons, three cards. */
 function MiniSite({ accent, order }: { accent: string; order: number }) {
   return (
-    <div data-piece style={at({ "--i": order * 2 })}>
+    <div data-piece style={{ "--i": order * 2 }}>
       <Glass className="grid justify-items-center gap-1.5 p-2 md:gap-2 md:p-3">
         <span
           className="h-1.5 w-8 rounded-full opacity-40"
@@ -129,7 +113,6 @@ function MiniSite({ accent, order }: { accent: string; order: number }) {
   );
 }
 
-/** Three sites that differ only in their accent colour. */
 export function SameSitesExample() {
   return (
     <Example>
@@ -142,25 +125,11 @@ export function SameSitesExample() {
   );
 }
 
-
-/**
- * A list item's box. A done one fills and then draws its tick, `wait`
- * milliseconds after its picture starts.
- */
-function Tick({ done, wait = 0 }: { done: boolean; wait?: number }) {
-  if (!done) {
-    return (
-      <span
-        aria-hidden="true"
-        className="size-5 shrink-0 rounded-md border border-[#d4d4d8] bg-white"
-      />
-    );
-  }
-
+function Tick({ wait }: { wait: number }) {
   return (
     <span
       aria-hidden="true"
-      style={at({ "--wait": `${String(wait)}ms` })}
+      style={{ "--wait": `${String(wait)}ms` }}
       className="ex-check grid size-5 shrink-0 place-items-center rounded-md border border-[#2563eb] bg-[#2563eb] text-white"
     >
       <svg
@@ -176,26 +145,27 @@ function Tick({ done, wait = 0 }: { done: boolean; wait?: number }) {
   );
 }
 
-
-/** The same list ticked off by hand, on one project and again on the next. */
 export function ByHandExample() {
-  const parts = ["Keyboard", "Phone", "Speed", "New visitors"];
-
   return (
     <Example>
       <div className="grid grid-cols-2 gap-2.5 md:gap-4">
-        {["One project", "The next"].map((project, card) => (
-          <div key={project} data-piece style={at({ "--i": card * 2 })}>
+        {projects.map((project, card) => (
+          <div key={project} data-piece style={{ "--i": card * 2 }}>
             <Glass className="grid gap-2.5 p-3 md:p-4">
               <p className="text-[13px] font-semibold text-[#52525b]">
                 {project}
               </p>
               <ul className="grid gap-2">
-                {parts.map((part, index) => (
-                  <li key={part} className="flex items-center gap-2 text-sm">
-                    {/* One list is ticked top to bottom, then the next. */}
-                    <Tick done wait={350 + card * 550 + index * 80} />
-                    {part}
+                {handChecks.map((check, index) => (
+                  <li key={check} className="flex items-center gap-2 text-sm">
+                    <Tick
+                      wait={
+                        firstTickWait +
+                        card * nextProjectWait +
+                        index * nextTickWait
+                      }
+                    />
+                    {check}
                     <span className="sr-only"> (done by hand)</span>
                   </li>
                 ))}

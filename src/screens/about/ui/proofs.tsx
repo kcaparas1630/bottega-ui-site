@@ -3,7 +3,6 @@
 import { Button, Field, Stepper, Switch, TextInput } from "bottega-ui";
 import { useState } from "react";
 
-/** A few states side by side: forward, loading, disabled and invalid. */
 export function StatesProof() {
   return (
     <div className="grid gap-6">
@@ -25,21 +24,19 @@ export function StatesProof() {
 
 const steps = ["Basket", "Delivery", "Payment"];
 
-/** A stepper and a switch to move, so the motion can be seen explaining a change. */
 export function MotionProof() {
   const [current, setCurrent] = useState(0);
   const last = current === steps.length - 1;
+
+  const step = () => {
+    setCurrent(last ? 0 : current + 1);
+  };
 
   return (
     <div className="grid gap-6">
       <Stepper steps={steps} current={current} label="Checkout progress" />
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Button
-          forward={!last}
-          onClick={() => {
-            setCurrent(last ? 0 : current + 1);
-          }}
-        >
+        <Button forward={!last} onClick={step}>
           {last ? "Start again" : "Next step"}
         </Button>
         <Switch label="Gift wrap" />
