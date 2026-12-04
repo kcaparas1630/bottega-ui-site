@@ -13,7 +13,7 @@ import {
   Stepper,
   TextInput,
 } from "bottega-ui";
-import { isEmail } from "../_shared/is-email";
+import { isEmail } from "@/shared/lib";
 import { useEffect, useRef, useState } from "react";
 
 const steps = ["Cart", "Delivery", "Payment"] as const;

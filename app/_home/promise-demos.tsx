@@ -2,7 +2,7 @@
 
 import { Button, Checkbox, CheckboxGroup, Stepper } from "bottega-ui";
 import { useRef, useState } from "react";
-import { useBusy } from "../_shared/use-busy";
+import { usePretendWork } from "@/shared/lib";
 
 const extras = ["wrap", "card", "note"];
 
@@ -65,7 +65,7 @@ export function MotionDemo() {
 }
 
 export function ForwardDemo() {
-  const [placing, place] = useBusy(2400);
+  const [placing, place] = usePretendWork(2400);
 
   return (
     <div className="grid justify-items-start gap-4">

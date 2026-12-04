@@ -2,7 +2,7 @@
 
 import { Button, Field, Select, TextInput } from "bottega-ui";
 import { useEffect, useRef, useState } from "react";
-import { isEmail } from "../_shared/is-email";
+import { isEmail } from "@/shared/lib";
 import { type CheckoutProperties, cities } from "./checkout-order";
 
 /** The same checkout drawn with bottega-ui, including its invalid and busy states. */

@@ -1,7 +1,7 @@
 "use client";
 
 import { SwapText } from "./_shared/swap-text";
-import { useCopy } from "./_shared/use-copy";
+import { useCopy } from "@/shared/lib";
 
 const tones = {
   ink: {

@@ -1,11 +1,11 @@
 "use client";
 
 import { Button } from "bottega-ui";
-import { useBusy } from "../../_shared/use-busy";
+import { usePretendWork } from "@/shared/lib";
 import { Specimen, Specimens } from "../_family/doc-parts";
 
 function PlaceOrder() {
-  const [placing, place] = useBusy(2400);
+  const [placing, place] = usePretendWork(2400);
 
   return (
     <Button variant="primary" loading={placing} onClick={place}>

@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useRef } from "react";
-import { useNear } from "../_shared/use-near";
+import { useNear } from "@/shared/lib";
 
 const demos = {
   states: dynamic(() => import("./promise-demos").then((m) => m.StatesDemo), {

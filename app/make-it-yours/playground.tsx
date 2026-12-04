@@ -24,7 +24,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { useCopy } from "../_shared/use-copy";
+import { useCopy } from "@/shared/lib";
 import { CodeBlock } from "../code-block";
 import {
   type ColourToken,
