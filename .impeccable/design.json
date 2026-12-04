@@ -15,7 +15,7 @@
       "on-ink-secondary": { "role": "neutral", "displayName": "On-ink Secondary (white 70%)", "canonical": "rgba(255, 255, 255, 0.7)" },
       "on-ink-link": { "role": "neutral", "displayName": "On-ink Link (white 75%)", "canonical": "rgba(255, 255, 255, 0.75)" },
       "on-ink-outline": { "role": "neutral", "displayName": "On-ink Outline (white 40%)", "canonical": "rgba(255, 255, 255, 0.4)" },
-      "on-ink-off": { "role": "neutral", "displayName": "On-ink Off (white 35%)", "canonical": "rgba(255, 255, 255, 0.35)" },
+      "on-ink-off": { "role": "neutral", "displayName": "On-ink Off (white 60%)", "canonical": "rgba(255, 255, 255, 0.6)" },
       "on-ink-rule": { "role": "neutral", "displayName": "On-ink Rule (white 15%)", "canonical": "rgba(255, 255, 255, 0.15)" },
       "on-yellow-body": { "role": "neutral", "displayName": "On-yellow Body (ink 80%)", "canonical": "rgba(23, 23, 21, 0.8)" }
     },
@@ -38,9 +38,9 @@
     ],
     "motion": [
       { "name": "skin-in", "value": "opacity 0 to 1, translate 0 8px to 0, 260ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "The product window's content swap when the Switch flips; none under reduced motion." },
-      { "name": "motion-quick", "value": "150ms", "purpose": "Hover colour and border changes on site links, the copy button and Start building (package token)." },
-      { "name": "ease-settle", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Start building and its arrow (package token)." },
-      { "name": "motion-arrow-depart", "value": "3px", "purpose": "Start building's arrow on hover (package token)." }
+      { "name": "motion-quick", "value": "150ms", "purpose": "Hover colour and border changes on site links, the copy button and Get started (package token)." },
+      { "name": "ease-settle", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Get started and its arrow (package token)." },
+      { "name": "motion-arrow-depart", "value": "3px", "purpose": "Get started's arrow on hover (package token)." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -50,11 +50,11 @@
   },
   "components": [
     {
-      "name": "Start building",
+      "name": "Get started",
       "kind": "button",
-      "refersTo": "start-building",
+      "refersTo": "get-started",
       "description": "The site's forward action: yellow, ink-edged, with an arrow that departs on hover.",
-      "html": "<a class=\"ds-start\" href=\"#\">Start building<svg class=\"ds-start-arrow\" viewBox=\"0 0 18 18\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 9h11.5M10 4.5 14.5 9 10 13.5\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "html": "<a class=\"ds-start\" href=\"#\">Get started<svg class=\"ds-start-arrow\" viewBox=\"0 0 18 18\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 9h11.5M10 4.5 14.5 9 10 13.5\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
       "css": ".ds-start { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 2px solid var(--color-sign-ink, #171715); border-radius: var(--radius-control, 4px); background: var(--color-line-yellow, #f2b90c); color: var(--color-sign-ink, #171715); font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; font-weight: 700; text-decoration: none; transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), translate 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-start-arrow { width: 18px; height: 18px; transition: translate 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-start:hover { background: var(--color-yellow-deep, #d49f00); } .ds-start:hover .ds-start-arrow { translate: 3px 0; } .ds-start:active { background: var(--color-sign-ink, #171715); color: #fff; translate: 0 1px; } .ds-start:focus-visible { outline: none; box-shadow: 0 0 0 3px #fff, 0 0 0 6px #171715; }"
     },
     {
