@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Entry = { id: string; label: string };
 
@@ -18,11 +18,14 @@ export function OnThisPage({
 }) {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [current, setCurrent] = useState("");
+  const anchor = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const headings = [
-      ...document.querySelectorAll<HTMLElement>("#content h2[id]"),
-    ];
+    // Only this page's headings: a page visited before can stay in the
+    // document, hidden, after client-side navigation.
+    const page = anchor.current?.closest("[data-family-page]");
+    if (!page) return;
+    const headings = [...page.querySelectorAll<HTMLElement>("h2[id]")];
     const found = headings.map((heading) => ({
       id: heading.id,
       label: heading.textContent ?? "",
@@ -58,7 +61,7 @@ export function OnThisPage({
     };
   }, []);
 
-  if (entries.length < 2) return null;
+  if (entries.length < 2) return <span ref={anchor} hidden />;
 
   const links = entries.map((entry) => (
     <li key={entry.id}>
@@ -75,6 +78,7 @@ export function OnThisPage({
   if (variant === "rail") {
     return (
       <nav aria-label="On this page" className="grid gap-2">
+        <span ref={anchor} hidden />
         <p className="px-3 text-sm font-bold text-timetable-grey">
           On this page
         </p>
@@ -101,6 +105,7 @@ export function OnThisPage({
         </svg>
       </summary>
       <ul className="grid border-t-2 border-sign-ink p-2">{links}</ul>
+      <span ref={anchor} hidden />
     </details>
   );
 }

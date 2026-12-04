@@ -24,7 +24,10 @@ export function FamilyPage({
   const family = familyOf(slug);
 
   return (
-    <div className="xl:grid xl:grid-cols-[minmax(0,52rem)_13rem] xl:items-start xl:gap-10">
+    <div
+      data-family-page
+      className="xl:grid xl:grid-cols-[minmax(0,52rem)_13rem] xl:items-start xl:gap-10"
+    >
       <div className="grid max-w-[52rem] gap-16">
         <header className="grid gap-6">
           <h1 className="text-[clamp(3rem,7vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
