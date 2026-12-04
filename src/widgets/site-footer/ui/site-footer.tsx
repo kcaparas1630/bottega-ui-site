@@ -1,14 +1,15 @@
+import { packageOnNpm, packageRepository } from "@/shared/site-map";
 
 const links = [
-  { href: "https://github.com/kcaparas1630/bottega-ui", label: "GitHub" },
-  { href: "https://www.npmjs.com/package/bottega-ui", label: "npm" },
+  { href: packageRepository, label: "GitHub" },
+  { href: packageOnNpm, label: "npm" },
   { href: "/changelog", label: "Changelog" },
   { href: "/llms.txt", label: "llms.txt" },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="bg-sign-ink px-9 pb-28 text-panel-white lg:pb-12 md:px-[88px]">
+    <footer className="bg-sign-ink px-9 pb-28 text-panel-white md:px-[88px] lg:pb-12">
       <div className="border-t-2 border-panel-white/15 pt-12">
         <div className="flex flex-wrap items-end justify-between gap-10">
           <div className="grid gap-3">
@@ -20,6 +21,7 @@ export function SiteFooter() {
               designed.
             </p>
           </div>
+
           <ul className="flex flex-wrap gap-x-6 gap-y-1 text-base font-bold">
             {links.map((link) => (
               <li key={link.label}>

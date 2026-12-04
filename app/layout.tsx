@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { MobileMenu } from "./mobile-menu";
 import { destinations } from "./nav-links";
-import { SiteFooter } from "./site-footer";
+import { SiteFooter } from "@/widgets/site-footer";
 import { SiteNavigation } from "./site-navigation";
 import { SmoothScroll } from "./smooth-scroll";
 
