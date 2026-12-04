@@ -3,7 +3,7 @@ import { Outfit } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { readPackageFigures } from "@/shared/package-facts";
-import { CopyCommand } from "../copy-command";
+import { CopyCommand } from "@/features/copy-command";
 import { AboutMotion } from "./about-motion";
 import {
   ByHandExample,

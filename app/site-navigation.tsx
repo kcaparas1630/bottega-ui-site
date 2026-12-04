@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { HeaderMenuButton } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
-import { SiteSearch } from "./site-search";
+import { SiteSearch } from "@/features/search-pages";
 
 export function SiteNavigation() {
   return (

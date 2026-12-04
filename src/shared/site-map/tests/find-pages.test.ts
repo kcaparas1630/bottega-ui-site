@@ -45,3 +45,16 @@ test("lists every page, outside links included, before anything is typed", () =>
 test("puts pages named for the words before pages that only document them", () => {
   expect(labels("text")).toEqual(["Textarea", "Field"]);
 });
+
+test("describes a family that documents several components by naming them", () => {
+  const field = findPages("field").find((page) => page.label === "Field");
+
+  expect(field?.detail).toBe("Field and TextInput");
+});
+
+test("leaves a page that documents one component undescribed", () => {
+  const button = findPages("button").find((page) => page.label === "Button");
+
+  expect(button).toBeDefined();
+  expect(button?.detail).toBeUndefined();
+});

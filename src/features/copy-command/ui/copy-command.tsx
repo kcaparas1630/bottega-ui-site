@@ -1,7 +1,7 @@
 "use client";
 
-import { SwapText } from "@/shared/ui";
 import { useCopy } from "@/shared/lib";
+import { SwapText } from "@/shared/ui";
 
 const tones = {
   ink: {
@@ -25,7 +25,6 @@ export function CopyCommand({
   tone = "stone",
 }: {
   command: string;
-  /** What the command is, read after "Copy" by assistive technology. */
   label: string;
   tone?: keyof typeof tones;
 }) {
@@ -51,6 +50,7 @@ export function CopyCommand({
           <span className="sr-only"> {label}</span>
         </button>
       </div>
+
       <p role="status" className={`text-sm font-bold ${look.blocked}`}>
         {state === "copied" && <span className="sr-only">Copied {label}</span>}
         {state === "blocked" &&

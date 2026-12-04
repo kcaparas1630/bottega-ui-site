@@ -1,4 +1,4 @@
-import { CopyCommand } from "./copy-command";
+import { CopyCommand } from "@/features/copy-command";
 import { SwitchHero } from "./_home/switch-hero";
 import { PromiseDemo } from "./_home/promise-demo";
 import { HomeMotion } from "./_home/home-motion";

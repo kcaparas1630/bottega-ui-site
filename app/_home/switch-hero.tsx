@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { loadMotion, prefersStillness } from "../_shared/motion";
 import { firstOrder, type Order } from "./checkout-order";
-import { CopyCommand } from "../copy-command";
+import { CopyCommand } from "@/features/copy-command";
 import { DefaultCheckout } from "./default-checkout";
 import { GetStartedLink } from "@/shared/ui";
 
