@@ -160,7 +160,7 @@ export function PropsTable({
         {component}
       </h3>
       {note && (
-        <p className="max-w-[70ch] text-lg leading-relaxed font-medium text-timetable-grey">
+        <p className="max-w-[62ch] text-lg leading-relaxed font-medium text-timetable-grey">
           {note}
         </p>
       )}
@@ -258,7 +258,7 @@ export function KeyboardTable({ rows }: { rows: readonly KeyRow[] }) {
 /** The sentence that sends the visitor to the live states for hover, focus and press. */
 export function TryIt({ children }: { children: ReactNode }) {
   return (
-    <p className="max-w-[70ch] text-lg leading-relaxed font-bold text-sign-ink">
+    <p className="max-w-[62ch] text-lg leading-relaxed font-bold text-sign-ink">
       {children}
     </p>
   );

@@ -127,7 +127,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <figcaption data-reveal-item className="text-base font-bold text-timetable-grey">
+            <figcaption data-reveal-item className="text-lg font-bold text-sign-ink">
               Three made-up apps, three kits, one look.
             </figcaption>
           </figure>
