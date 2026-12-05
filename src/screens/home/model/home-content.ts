@@ -18,33 +18,3 @@ export const promises = [
     slot: "min-h-[8.5rem]",
   },
 ] as const;
-
-export const usage = `/* app.css */
-@import "tailwindcss";
-@import "bottega-ui/styles.css";
-
-/* checkout.tsx */
-import { Switch } from "bottega-ui";
-
-<Switch label="Gift wrap" />`;
-
-export const upgradeSteps = [
-  {
-    heading: "Install it.",
-    body: "One package, one stylesheet. Your app gets the whole house language at once.",
-    command: "npm install bottega-ui",
-    label: "the install command",
-  },
-  {
-    heading: "Upgrade it.",
-    body: "Fixes and new states arrive in every app that uses it, with a version bump, not a merge.",
-    command: "npm update bottega-ui",
-    label: "the update command",
-  },
-  {
-    heading: "Eject one, when you must.",
-    body: "Props and your own classes cover most changes. For the rest, you will be able to take one component's source and keep upgrading all the others. The registry that makes this one command is coming next.",
-    command: null,
-    label: null,
-  },
-] as const;

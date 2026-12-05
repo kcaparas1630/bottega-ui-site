@@ -4,41 +4,32 @@ import { PromiseDemo } from "./promise-demo";
 export function PromisesSection() {
   return (
     <section
-      aria-label="Three promises"
-      className="bg-sign-ink px-9 py-28 text-panel-white md:px-[88px]"
+      aria-label="Live components"
+      className="bg-sign-ink px-6 py-14 text-panel-white md:px-14 md:py-16"
     >
-      <div className="grid gap-24">
-        {promises.map(({ heading, body, demo, slot }, index) => {
-          const demoOnTheLeft = index % 2 === 1;
-
-          return (
-            <article
-              key={heading}
-              className="grid items-center gap-10 lg:grid-cols-2 lg:gap-24"
-            >
-              <div
-                data-reveal-item
-                className={`grid max-w-[34rem] gap-5 ${demoOnTheLeft ? "lg:order-2" : ""}`}
-              >
-                <h2 className="text-[clamp(2.25rem,3.8vw,3.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance">
-                  {heading}
-                </h2>
-                <p className="text-lg leading-relaxed font-medium text-panel-white/70">
-                  {body}
-                </p>
-              </div>
-              <div
-                data-slide={demoOnTheLeft ? "left" : "right"}
-                className="rounded-panel bg-panel-white p-6 text-sign-ink md:p-10"
-              >
-                <PromiseDemo
-                  name={demo}
-                  className={`grid content-center ${slot}`}
-                />
-              </div>
-            </article>
-          );
-        })}
+      <div
+        tabIndex={0}
+        aria-label="Swipe for more"
+        className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 pb-3 md:scroll-px-14 focus-visible:focus-ring md:-mx-14 md:px-14 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-10 lg:overflow-visible lg:px-0 lg:pb-0"
+      >
+        {promises.map(({ heading, body, demo, slot }) => (
+          <article
+            key={heading}
+            data-reveal-item
+            className="grid w-[84%] shrink-0 snap-start content-start gap-5 border-t-2 border-panel-white/25 pt-6 sm:w-[60%] lg:w-auto"
+          >
+            <h2 className="text-2xl leading-tight font-extrabold">{heading}</h2>
+            <p className="text-base leading-relaxed font-medium text-panel-white/70">
+              {body}
+            </p>
+            <div className="rounded-panel bg-panel-white p-6 text-sign-ink">
+              <PromiseDemo
+                name={demo}
+                className={`grid content-center ${slot}`}
+              />
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

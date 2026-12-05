@@ -3,9 +3,7 @@ import { ClosingSection } from "./closing-section";
 import { HomeMotion } from "./home-motion";
 import { PromisesSection } from "./promises-section";
 import { ReceiptsSection } from "./receipts-section";
-import { ScopeSection } from "./scope-section";
 import { SwitchHero } from "./switch-hero";
-import { UpgradeSection } from "./upgrade-section";
 
 export function HomeScreen() {
   const receipts = readReceipts();
@@ -14,9 +12,7 @@ export function HomeScreen() {
     <main id="content" tabIndex={-1}>
       <SwitchHero version={receipts.version} />
       <PromisesSection />
-      <UpgradeSection />
       <ReceiptsSection receipts={receipts} />
-      <ScopeSection />
       <ClosingSection />
       <HomeMotion />
     </main>
