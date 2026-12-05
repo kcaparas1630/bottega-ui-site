@@ -107,3 +107,22 @@ test("no generic-kit form appears outside the hero window", async ({
 
   expect(arialOutsideHero).toBe(0);
 });
+
+for (const [width, height, most] of [
+  [390, 844, 3400],
+  [1366, 850, 3 * 850],
+]) {
+  test.describe(`at ${String(width)}×${String(height)}, at rest`, () => {
+    test.use({ viewport: { width, height }, reducedMotion: "reduce" });
+
+    test(`the home page is at most ${String(most)}px tall`, async ({
+      page,
+    }) => {
+      await page.goto("/", { waitUntil: "networkidle" });
+
+      expect(
+        await page.evaluate(() => document.documentElement.scrollHeight),
+      ).toBeLessThanOrEqual(most);
+    });
+  });
+}

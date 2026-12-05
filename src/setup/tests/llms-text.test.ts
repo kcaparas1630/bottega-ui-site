@@ -4,7 +4,7 @@ const text = llmsText("https://example.com");
 
 test("names the package, says what it is and where plain text lives", () => {
   expect(
-    text.startsWith("# bottega-ui\n\n> A small set of React components"),
+    text.startsWith("# bottega-ui\n\n> React components for Tailwind CSS v4."),
   ).toBe(true);
   expect(text).toContain("add .md to its address");
 });
@@ -20,7 +20,7 @@ test("lists every documentation page as plain text", () => {
 
 test("says what the package does not do yet, from the home page's limits", () => {
   expect(text).toContain(
-    "## Limits\n\n- No dark theme yet: The house language has one theme today",
+    "## Limits\n\n- No dark theme yet: There is one theme.",
   );
 });
 

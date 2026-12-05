@@ -52,8 +52,9 @@ export function SwitchHero({ version }: { version: string }) {
               Between default and designed.
             </p>
             <p className="max-w-[33rem] text-lg leading-relaxed font-medium text-panel-white/70">
-              React components for Tailwind CSS v4, designed to the last state,
-              with motion built in and accessibility enforced by tests.
+              Every component has all of its states designed, its motion built
+              in, and its keyboard and accessibility tested in a real browser.
+              For React and Tailwind CSS v4.
             </p>
             <div className="hidden lg:block">
               <InstallActions tone="ink" />
