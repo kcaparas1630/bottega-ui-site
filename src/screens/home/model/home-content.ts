@@ -18,7 +18,7 @@ export const promises = [
     slot: "min-h-[9.5rem]",
   },
   {
-    heading: "Accessible, and proven.",
+    heading: "Accessible, and tested.",
     body: "Every component is driven by keyboard in a real browser and scanned for accessibility before it ships.",
     demo: "forward",
     slot: "min-h-[8.5rem]",
