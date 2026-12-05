@@ -1,6 +1,6 @@
 # bottega-ui site
 
-The site that introduces, documents and shows off the `bottega-ui` package. The package's own words (family, primitive, composition, line, stop, forward action) are defined in `GLOSSARY.md` of `kcaparas1630/bottega-ui` and mean the same here.
+The site that introduces, documents and shows off the `bottega-ui` package. The package's own words (family, primitive, composition, line, stop, forward action, AI slop) are defined in `GLOSSARY.md` of `kcaparas1630/bottega-ui` and mean the same here.
 
 ## Language
 
