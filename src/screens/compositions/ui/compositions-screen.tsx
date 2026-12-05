@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/shared/site-map";
 import { compositions } from "../model/compositions";
 import { CompositionSection } from "./composition-section";
 
-export const compositionsMetadata: Metadata = {
+export const compositionsMetadata = pageMetadata({
   title: "Compositions · bottega-ui",
   description:
     "A checkout and a settings form, built only from bottega-ui components and layout.",
-};
+  path: "/compositions",
+});
 
 export function CompositionsScreen() {
   return (
