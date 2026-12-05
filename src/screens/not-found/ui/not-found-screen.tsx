@@ -4,6 +4,8 @@ import { GetStartedLink } from "@/shared/ui";
 
 export const notFoundMetadata: Metadata = {
   title: "Page not found · bottega-ui",
+  openGraph: null,
+  twitter: null,
 };
 
 export function NotFoundScreen() {
