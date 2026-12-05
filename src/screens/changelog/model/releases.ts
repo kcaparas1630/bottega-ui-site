@@ -17,6 +17,22 @@ export type Release = { version: string; parts: readonly ReleasePart[] };
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.1",
+    parts: [
+      {
+        heading: "Patch changes",
+        notes: [
+          {
+            commit: "0f31987",
+            family: everythingElse,
+            summary: "Ship the MIT licence file with the package.",
+            details: [],
+          },
+        ],
+      },
+    ],
+  },
+  {
     version: "0.1.0",
     parts: [
       {
