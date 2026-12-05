@@ -42,7 +42,11 @@ export function familySocialCard(slug: FamilySlug) {
             }}
           />
           <div
-            style={{ fontSize: 40, fontWeight: 600, color: house.quietWhite }}
+            style={{
+              fontSize: 40,
+              fontWeight: 600,
+              color: house.onInkSecondary,
+            }}
           >
             {`${componentsOf(family)}: every state, live.`}
           </div>

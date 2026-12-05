@@ -1,5 +1,6 @@
-export { cardContentType as contentType, cardSize as size } from "@/setup";
 export {
-  buttonFamilyCardAlt as alt,
-  buttonFamilySocialCard as default,
-} from "@/screens/button-family";
+  cardContentType as contentType,
+  cardSize as size,
+  buttonCardAlt as alt,
+  buttonSocialCard as default,
+} from "@/setup/social-cards";

@@ -1,5 +1,6 @@
-export { cardContentType as contentType, cardSize as size } from "@/setup";
 export {
-  switchFamilyCardAlt as alt,
-  switchFamilySocialCard as default,
-} from "@/screens/switch-family";
+  cardContentType as contentType,
+  cardSize as size,
+  switchCardAlt as alt,
+  switchSocialCard as default,
+} from "@/setup/social-cards";

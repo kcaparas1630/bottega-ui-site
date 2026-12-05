@@ -22,6 +22,8 @@ const pages = [
   "/changelog",
 ];
 
+const familyPages = pages.filter((path) => path.startsWith("/docs/"));
+
 type AxeResults = { violations: { id: string }[] };
 
 declare global {
@@ -78,7 +80,7 @@ for (const path of pages) {
   });
 }
 
-for (const path of ["/", "/docs/radio-group"]) {
+for (const path of ["/", ...familyPages]) {
   test(`${path} shows its social card in link previews`, async ({
     page,
     request,

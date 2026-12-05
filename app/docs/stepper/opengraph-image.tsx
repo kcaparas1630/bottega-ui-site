@@ -1,5 +1,6 @@
-export { cardContentType as contentType, cardSize as size } from "@/setup";
 export {
-  stepperFamilyCardAlt as alt,
-  stepperFamilySocialCard as default,
-} from "@/screens/stepper-family";
+  cardContentType as contentType,
+  cardSize as size,
+  stepperCardAlt as alt,
+  stepperSocialCard as default,
+} from "@/setup/social-cards";

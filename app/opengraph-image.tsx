@@ -3,4 +3,4 @@ export {
   cardSize as size,
   homeCardAlt as alt,
   homeSocialCard as default,
-} from "@/setup";
+} from "@/setup/social-cards";

@@ -28,7 +28,7 @@ function DrawnSwitch() {
         />
       </div>
       <div style={{ display: "flex", gap: 24, fontSize: 34, fontWeight: 800 }}>
-        <span style={{ color: house.restingWhite }}>Default</span>
+        <span style={{ color: house.onInkOff }}>Default</span>
         <span>Designed</span>
       </div>
     </div>
@@ -71,7 +71,11 @@ export function homeSocialCard() {
               We draw the line.
             </div>
             <div
-              style={{ fontSize: 40, fontWeight: 600, color: house.quietWhite }}
+              style={{
+                fontSize: 40,
+                fontWeight: 600,
+                color: house.onInkSecondary,
+              }}
             >
               Between default and designed.
             </div>

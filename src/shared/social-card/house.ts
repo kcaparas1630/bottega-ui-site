@@ -8,8 +8,8 @@ export const cardContentType = "image/png";
 export const house = {
   signInk: "#171715",
   panelWhite: "#ffffff",
-  quietWhite: "rgba(255, 255, 255, 0.7)",
-  restingWhite: "rgba(255, 255, 255, 0.6)",
+  onInkSecondary: "rgba(255, 255, 255, 0.7)",
+  onInkOff: "rgba(255, 255, 255, 0.6)",
   lineYellow: "#f2b90c",
   font: "Schibsted Grotesk",
 };
