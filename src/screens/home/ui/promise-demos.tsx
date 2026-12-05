@@ -12,7 +12,7 @@ export function StatesDemo() {
   return (
     <CheckboxGroup
       legend="Extras for this order"
-      help="Hover, tab, press: every state is drawn on purpose."
+      help="Hover, tab and press to see them."
       allValues={extras}
       defaultValue={["wrap"]}
     >

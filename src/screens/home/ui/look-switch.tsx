@@ -69,7 +69,7 @@ export function LookSwitch({
           Designed
         </span>
         <span className="basis-full text-[15px] font-bold tracking-normal text-panel-white/70">
-          Flip it. The checkout below changes with you.
+          Switch to Default to see the same checkout with a default kit.
         </span>
       </p>
     </div>

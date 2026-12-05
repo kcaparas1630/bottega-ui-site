@@ -14,24 +14,26 @@ export function ReceiptsSection({
     <section
       data-sweep
       aria-labelledby="receipts"
-      className="bg-line-yellow px-9 py-28 md:px-[88px]"
+      className="bg-line-yellow px-9 py-12 md:px-[88px] md:py-14"
     >
-      <div className="grid max-w-6xl gap-16">
-        <div className="grid max-w-[44rem] gap-5">
+      <div className="grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <div className="grid content-start gap-5">
           <h2 data-reveal-item id="receipts" className={sectionHeading}>
-            Receipts, not reviews.
+            The numbers for version {receipts.version}
           </h2>
-          <p
-            data-reveal-item
-            className="text-xl leading-relaxed font-medium text-sign-ink/80"
-          >
-            No testimonials, no logos. These are the numbers for version{" "}
-            {receipts.version}, from the package&apos;s own checks, and anyone
-            can run them.
+          <p data-reveal-item className="text-lg leading-relaxed font-bold">
+            It is installed from npm, so one update brings a fix to every app
+            that uses it.
           </p>
+          <a
+            href={testsOnGitHub}
+            className="inline-flex min-h-11 w-fit items-center text-lg font-bold underline decoration-2 underline-offset-4"
+          >
+            Read the tests on GitHub
+          </a>
         </div>
 
-        <dl className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-5 gap-y-6 lg:gap-x-8">
           {receipts.rows.map((row) => (
             <div
               data-reveal-item
@@ -39,7 +41,7 @@ export function ReceiptsSection({
               className="grid content-start gap-3 border-t-2 border-sign-ink pt-5"
             >
               <dt className="grid gap-2">
-                <span className="text-[clamp(4rem,7vw,6rem)] leading-[0.85] font-extrabold tracking-[-0.04em] tabular-nums">
+                <span className="text-[clamp(3rem,5.5vw,5rem)] leading-[0.85] font-extrabold tracking-[-0.04em] tabular-nums">
                   <ReceiptFigure figure={row.figure} />
                 </span>
                 <span className="text-lg leading-snug font-extrabold">
@@ -52,13 +54,6 @@ export function ReceiptsSection({
             </div>
           ))}
         </dl>
-
-        <a
-          href={testsOnGitHub}
-          className="inline-flex min-h-11 w-fit items-center text-lg font-bold underline decoration-2 underline-offset-4"
-        >
-          Read the tests on GitHub
-        </a>
       </div>
     </section>
   );

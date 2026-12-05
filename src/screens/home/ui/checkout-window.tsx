@@ -4,28 +4,19 @@ import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { firstOrder, type Order } from "../model/checkout-order";
 import { useLookSwap } from "../model/use-look-swap";
-import { DefaultCheckout } from "./default-checkout";
+import { DesignedCheckout } from "./designed-checkout";
+import { WindowDots } from "./window-dots";
 
-export const loadDesignedCheckout = () => import("./designed-checkout");
+export const loadDefaultCheckout = () => import("./default-checkout");
 
-const DesignedCheckout = dynamic(loadDesignedCheckout, { ssr: false });
-
-function WindowDots() {
-  return (
-    <span className="flex gap-2" aria-hidden="true">
-      <span className="size-3 rounded-full bg-disabled-fill" />
-      <span className="size-3 rounded-full bg-disabled-fill" />
-      <span className="size-3 rounded-full bg-disabled-fill" />
-    </span>
-  );
-}
+const DefaultCheckout = dynamic(loadDefaultCheckout, { ssr: false });
 
 export function CheckoutWindow({
   designed,
-  designedLoaded,
+  defaultLoaded,
 }: {
   designed: boolean;
-  designedLoaded: boolean;
+  defaultLoaded: boolean;
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const [order, setOrder] = useState<Order>(firstOrder);
@@ -48,19 +39,19 @@ export function CheckoutWindow({
 
       <div ref={stage} className="grid px-6 py-7 md:px-10 md:py-8">
         <div
-          data-look="default"
-          inert={designed}
-          className={`[grid-area:1/1] ${designed ? "invisible" : ""}`}
+          data-look="designed"
+          inert={!designed}
+          className={`[grid-area:1/1] ${designed ? "" : "invisible"}`}
         >
-          <DefaultCheckout order={order} onChange={setOrder} />
+          <DesignedCheckout order={order} onChange={setOrder} />
         </div>
-        {(designed || designedLoaded) && (
+        {(!designed || defaultLoaded) && (
           <div
-            data-look="designed"
-            inert={!designed}
-            className={`[grid-area:1/1] ${designed ? "" : "invisible"}`}
+            data-look="default"
+            inert={designed}
+            className={`[grid-area:1/1] ${designed ? "invisible" : ""}`}
           >
-            <DesignedCheckout order={order} onChange={setOrder} />
+            <DefaultCheckout order={order} onChange={setOrder} />
           </div>
         )}
       </div>
