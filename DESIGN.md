@@ -216,7 +216,7 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 
 ## Layout
 
-Full-bleed bands stacked vertically: ink stage, stone problem, ink promises, stone upgrade, one yellow drench for the receipts, stone limits, ink close and footer. No cards in a grid; sections are wide single columns or two-column splits.
+Full-bleed bands stacked vertically: ink stage, ink promises, stone upgrade, one yellow drench for the receipts, stone limits, ink close and footer. No cards in a grid; sections are wide single columns or two-column splits.
 
 Two gutters. The **stage gutter** (24px, 56px from md) aligns the top bar, the hero and the product window. The **reading gutter** (36px, 88px from md) indents the selling sections, the close and the footer, so copy sits inside the frame the stage draws.
 
@@ -304,4 +304,4 @@ Continues the ink close with no break: a 15% white rule, the wordmark at display
 - **Don't** separate surfaces with shadows, blurs or gradients; use ground, border and seam.
 - **Don't** restyle a `bottega-ui` component to suit the stage beyond scaling it through its class slots, as the hero does with the Switch.
 - **Don't** put a kicker or eyebrow above a headline, or set anything under 14px.
-- **Don't** treat the default checkout's values (Arial, 13px grey labels, a bright blue button, soft drop shadows) as part of this system. They are a deliberate quotation of a generic kit, used only as the foil the Switch flips to, and in the problem section's three look-alike apps, which quote the same kit. The About page's default half (the Outfit face, a gradient headline, glass cards on a soft glow over a faint grid) is the same kind of quotation, ended by the line.
+- **Don't** treat the default checkout's values (Arial, 13px grey labels, a bright blue button, soft drop shadows) as part of this system. They are a deliberate quotation of a generic kit, used only as the foil the Switch flips to. The About page's default half (the Outfit face, a gradient headline, glass cards on a soft glow over a faint grid) is the same kind of quotation, ended by the line.

@@ -83,3 +83,27 @@ for (const [width, height] of [
     });
   });
 }
+
+test("no generic-kit form appears outside the hero window", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const defaultLooks = page.locator('[data-look="default"]');
+
+  await expect(defaultLooks).toHaveCount(
+    await page.locator('[data-hero-window] [data-look="default"]').count(),
+  );
+
+  const arialOutsideHero = await page.evaluate(() => {
+    const heroWindow = document.querySelector("[data-hero-window]");
+
+    return [...document.querySelectorAll("main *")].filter(
+      (element) =>
+        !heroWindow?.contains(element) &&
+        getComputedStyle(element).fontFamily.toLowerCase().includes("arial"),
+    ).length;
+  });
+
+  expect(arialOutsideHero).toBe(0);
+});

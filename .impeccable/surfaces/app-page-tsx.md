@@ -13,11 +13,11 @@ Audience and job: a developer arriving from npm or GitHub, comparing component l
 
 Action: "Start building" (to getting started), with `npm install bottega-ui` copyable beside it. Proof: every component on the page is a live bottega-ui component; numbers come from the package repo; never reviews.
 
-Sections after the hero, in order, all selling rather than cataloguing: the problem ("Every app looks the same"); three promises, each proven live with a hero piece (the Gift wrap checkbox in a mixed group, the three-stop stepper, the Continue to payment button with its focus and loading states); Upgrade, don't fork (install, upgrade, eject one component); receipts; what it isn't; the close, "Are you ready to make it yours?" with Start building. The component catalogue lives on the Components tab, not here.
+Sections after the hero, in order, all selling rather than cataloguing: three promises, each proven live with a hero piece (the Gift wrap checkbox in a mixed group, the three-stop stepper, the Continue to payment button with its focus and loading states); Upgrade, don't fork (install, upgrade, eject one component); receipts; what it isn't; the close, "Are you ready to make it yours?" with Start building. The component catalogue lives on the Components tab, not here.
 
 Constraints: the switch and both checkout skins work by keyboard and screen reader; reduced motion makes the re-skin instant; WCAG 2.2 AA. The page loads with the switch off. The default skin is a deliberately generic kit, built from plain HTML, never from bottega-ui.
 
-Open: final copy for the problem, the promises and "what it isn't"; the receipt numbers' source at build time.
+Open: final copy for the promises and "what it isn't"; the receipt numbers' source at build time.
 
 ## Direction contract
 
@@ -25,7 +25,7 @@ THESIS: You draw the line yourself. One giant, working bottega-ui Switch on an i
 
 OWN-WORLD: The package's house language, on a bold stage (Kent's "bold stage, strict pieces"): Sign Ink grounds the hero and closing sections; Line Yellow is spent at sculpture scale on the switch, on the forward action, and once as a drench behind the receipts' numerals; Stone Ground and Panel White carry the selling sections; Schibsted Grotesk at 800 for display. The components themselves stay exactly as DESIGN.md designs them. Playful touches come from one sticker set at an angle, never from extra colours.
 
-STORY: The visitor reads the claim, flips the switch, watches the checkout below become designed, reads why it matters (the problem, three promises proven live, upgrade don't fork, receipts, honest scope), then presses Start building or copies the install command.
+STORY: The visitor reads the claim, flips the switch, watches the checkout below become designed, reads why it matters (three promises proven live, upgrade don't fork, receipts, honest scope), then presses Start building or copies the install command.
 
 FIRST VIEWPORT: An ink top bar (wordmark left, links centred, GitHub outlined right). On the ink stage, the left half holds "We draw the line." at billboard scale, the subline, one line of description, Start building and the copyable install command. The right half holds the giant switch (about a third of the screen wide, off on arrival) with a "v0.1.0, now on npm" sticker on its corner and "Default / Designed" with "Flip it" beneath. A live checkout framed as an app window starts at the bottom edge.
 

@@ -1,9 +1,3 @@
-export const lookalikes = [
-  { app: "Ledgerly", button: "bg-[#2563eb]", radius: "rounded-lg" },
-  { app: "Notebase", button: "bg-[#1d4ed8]", radius: "rounded-md" },
-  { app: "Shipwise", button: "bg-[#4f46e5]", radius: "rounded-lg" },
-] as const;
-
 export const promises = [
   {
     heading: "Designed to the last state.",
