@@ -147,7 +147,7 @@ The site is the package's first host app, and it wears the package's house langu
 
 The stage is loud where the pieces are strict. Sign Ink grounds the hero, the three promises and the close, and the close runs straight into an ink footer. Line Yellow, which the package spends on one forward action per screen, is spent here at sculpture scale twice: as the lit line of a giant working Switch, and as a drenched section ground behind the receipts, where the package's own numbers are set as display numerals. Display type is set at billboard scale, weight 800, tracked tight. Stone Ground and Panel White carry the reading sections between the two ink bookends. Playfulness comes from one angled sticker, never from an extra colour.
 
-The hero's job is to let the visitor draw the line themselves: a framed product window straddles the seam between the ink stage and the stone page, and the checkout inside it re-skins when the Switch is flipped.
+The hero's job is to let the visitor draw the line themselves: a framed product window straddles the seam between the ink stage and the stone page. It opens on the designed checkout, server-rendered in the first paint, and flipping the Switch to Default re-skins it as a generic kit, so the visitor sees what the package replaces.
 
 **Key Characteristics:**
 
@@ -304,4 +304,4 @@ Continues the ink close with no break: a 15% white rule, the wordmark at display
 - **Don't** separate surfaces with shadows, blurs or gradients; use ground, border and seam.
 - **Don't** restyle a `bottega-ui` component to suit the stage beyond scaling it through its class slots, as the hero does with the Switch.
 - **Don't** put a kicker or eyebrow above a headline, or set anything under 14px.
-- **Don't** treat the default checkout's values (Arial, 13px grey labels, a bright blue button, soft drop shadows) as part of this system. They are a deliberate quotation of a generic kit, used only as the foil the Switch flips away from, and in the problem section's three look-alike apps, which quote the same kit. The About page's default half (the Outfit face, a gradient headline, glass cards on a soft glow over a faint grid) is the same kind of quotation, ended by the line.
+- **Don't** treat the default checkout's values (Arial, 13px grey labels, a bright blue button, soft drop shadows) as part of this system. They are a deliberate quotation of a generic kit, used only as the foil the Switch flips to, and in the problem section's three look-alike apps, which quote the same kit. The About page's default half (the Outfit face, a gradient headline, glass cards on a soft glow over a faint grid) is the same kind of quotation, ended by the line.
