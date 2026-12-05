@@ -57,15 +57,20 @@ for (const path of pages) {
 }
 
 for (const path of pages) {
-  test(`${path} says accessibility is tested, never proven`, async ({
-    page,
-  }) => {
-    await page.goto(path);
-    const text = await page.locator("body").textContent();
+  test(`${path} never claims anything is proven`, async ({ page }) => {
+    const response = await page.goto(path);
+    const text = await page.locator("body").innerText();
 
-    expect(text?.toLowerCase()).not.toContain("proven");
+    expect(response?.ok()).toBe(true);
+    expect(text.toLowerCase()).not.toContain("proven");
   });
 }
+
+test("llms.txt never claims anything is proven", async ({ request }) => {
+  const text = await (await request.get("/llms.txt")).text();
+
+  expect(text.toLowerCase()).not.toContain("proven");
+});
 
 test("a missing page answers 404 in the house look", async ({ page }) => {
   const response = await page.goto("/no-such-page");
