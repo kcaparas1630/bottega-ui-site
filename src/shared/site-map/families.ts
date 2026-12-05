@@ -87,6 +87,7 @@ export function familyMetadata(slug: FamilySlug): Metadata {
     title: `${family.name} · bottega-ui`,
     description: `${componentsOf(family)}: every state, live. ${family.detail}`,
     path: familyHref(slug),
+    hasSocialCard: true,
   });
 }
 

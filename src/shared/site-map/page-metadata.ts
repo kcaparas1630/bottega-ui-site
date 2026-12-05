@@ -4,12 +4,14 @@ type DescribedPage = {
   title: string;
   description: string | undefined;
   path: string;
+  hasSocialCard?: boolean;
 };
 
 export function pageMetadata({
   title,
   description,
   path,
+  hasSocialCard = false,
 }: DescribedPage): Metadata {
   return {
     title,
@@ -21,6 +23,10 @@ export function pageMetadata({
       title,
       description,
     },
-    twitter: { card: "summary", title, description },
+    twitter: {
+      card: hasSocialCard ? "summary_large_image" : "summary",
+      title,
+      description,
+    },
   };
 }
