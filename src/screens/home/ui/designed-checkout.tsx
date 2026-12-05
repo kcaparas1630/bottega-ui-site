@@ -8,10 +8,7 @@ import { type CheckoutProperties, cities } from "../model/checkout-order";
 
 const placingTakes = 1600;
 
-export default function DesignedCheckout({
-  order,
-  onChange,
-}: CheckoutProperties) {
+export function DesignedCheckout({ order, onChange }: CheckoutProperties) {
   const checkout = useRef<HTMLFormElement>(null);
   const [triedToPlace, setTriedToPlace] = useState(false);
   const placing = usePretendWork(placingTakes);

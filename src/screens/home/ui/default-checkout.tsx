@@ -12,7 +12,10 @@ function stayOnThePage(event: SubmitEvent) {
   event.preventDefault();
 }
 
-export function DefaultCheckout({ order, onChange }: CheckoutProperties) {
+export default function DefaultCheckout({
+  order,
+  onChange,
+}: CheckoutProperties) {
   return (
     <form className="grid gap-6" onSubmit={stayOnThePage}>
       <div className="grid gap-5 md:grid-cols-3">

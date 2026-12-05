@@ -1,0 +1,85 @@
+import { expect, test } from "@playwright/test";
+
+test("the home page's first paint holds the designed checkout", async ({
+  request,
+}) => {
+  const html = await (await request.get("/")).text();
+
+  expect(html).toContain("This checkout, with bottega-ui");
+  expect(html).not.toContain("This checkout, with a default kit");
+});
+
+test("the hero starts on Designed, and the keyboard flips it to Default and back", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const lookSwitch = page.getByRole("switch", {
+    name: "Show the checkout designed with bottega-ui",
+  });
+  const windowLabel = page.locator("[data-hero-window]");
+
+  await expect(lookSwitch).toBeChecked();
+  await expect(windowLabel).toContainText("This checkout, with bottega-ui");
+
+  await lookSwitch.focus();
+  await page.keyboard.press("Space");
+
+  await expect(lookSwitch).not.toBeChecked();
+  await expect(windowLabel).toContainText("This checkout, with a default kit");
+  await expect(
+    page.locator('[data-look="default"]').getByRole("button").first(),
+  ).toBeVisible();
+
+  await page.keyboard.press("Space");
+
+  await expect(lookSwitch).toBeChecked();
+  await expect(windowLabel).toContainText("This checkout, with bottega-ui");
+});
+
+test("the hero does not shift while the page loads and hydrates", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const shift = await page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        let total = 0;
+
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if ("value" in entry && typeof entry.value === "number") {
+              total += entry.value;
+            }
+          }
+        }).observe({ type: "layout-shift", buffered: true });
+
+        window.setTimeout(() => {
+          resolve(total);
+        }, 500);
+      }),
+  );
+
+  expect(shift).toBeLessThan(0.01);
+});
+
+for (const [width, height] of [
+  [390, 844],
+  [1366, 850],
+]) {
+  test.describe(`at ${String(width)}×${String(height)} with no JavaScript`, () => {
+    test.use({ viewport: { width, height }, javaScriptEnabled: false });
+
+    test("the first screen shows the designed checkout", async ({ page }) => {
+      await page.goto("/");
+
+      const designed = page.locator('[data-look="designed"]');
+
+      await expect(designed).toBeVisible();
+      await expect(
+        designed.getByRole("button", { name: "Continue to payment" }),
+      ).toBeVisible();
+    });
+  });
+}

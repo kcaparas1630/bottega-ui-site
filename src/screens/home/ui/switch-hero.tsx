@@ -2,21 +2,34 @@
 
 import { useState } from "react";
 import { useLoadWhenIdle } from "../model/use-load-when-idle";
-import { CheckoutWindow, loadDesignedCheckout } from "./checkout-window";
+import { CheckoutWindow, loadDefaultCheckout } from "./checkout-window";
 import { InstallActions } from "./install-actions";
 import { LookSwitch } from "./look-switch";
 
 export function SwitchHero({ version }: { version: string }) {
-  const [designed, setDesigned] = useState(false);
-  const [designedLoaded, setDesignedLoaded] = useState(false);
+  const [designed, setDesigned] = useState(true);
+  const [defaultLoaded, setDefaultLoaded] = useState(false);
 
-  const loadDesigned = () => {
-    void loadDesignedCheckout().then(() => {
-      setDesignedLoaded(true);
+  const loadDefault = () => {
+    void loadDefaultCheckout().then(() => {
+      setDefaultLoaded(true);
     });
   };
 
-  useLoadWhenIdle(loadDesigned);
+  useLoadWhenIdle(loadDefault);
+
+  const flip = (toDesigned: boolean) => {
+    if (toDesigned || defaultLoaded) {
+      setDesigned(toDesigned);
+
+      return;
+    }
+
+    void loadDefaultCheckout().then(() => {
+      setDefaultLoaded(true);
+      setDesigned(false);
+    });
+  };
 
   return (
     <div className="lg:flex lg:min-h-[calc(100svh-72px)] lg:flex-col">
@@ -49,8 +62,8 @@ export function SwitchHero({ version }: { version: string }) {
           <LookSwitch
             version={version}
             designed={designed}
-            onFlip={setDesigned}
-            onInterest={loadDesigned}
+            onFlip={flip}
+            onInterest={loadDefault}
           />
         </div>
       </section>
@@ -60,7 +73,7 @@ export function SwitchHero({ version }: { version: string }) {
           aria-hidden="true"
           className="absolute inset-x-0 -top-px h-24 bg-sign-ink md:h-28"
         />
-        <CheckoutWindow designed={designed} designedLoaded={designedLoaded} />
+        <CheckoutWindow designed={designed} defaultLoaded={defaultLoaded} />
       </div>
 
       <div data-reveal-item className="px-6 pt-10 md:px-14 lg:hidden">
