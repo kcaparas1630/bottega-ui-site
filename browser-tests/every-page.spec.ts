@@ -59,6 +59,22 @@ for (const path of pages) {
 }
 
 for (const path of pages) {
+  test(`${path} never claims anything is proven`, async ({ page }) => {
+    const response = await page.goto(path);
+    const text = await page.locator("body").innerText();
+
+    expect(response?.ok()).toBe(true);
+    expect(text.toLowerCase()).not.toContain("proven");
+  });
+}
+
+test("llms.txt never claims anything is proven", async ({ request }) => {
+  const text = await (await request.get("/llms.txt")).text();
+
+  expect(text.toLowerCase()).not.toContain("proven");
+});
+
+for (const path of pages) {
   test(`${path} describes itself to link previews`, async ({
     page,
     baseURL,
@@ -104,6 +120,48 @@ for (const path of ["/", ...familyPages]) {
     );
   });
 }
+
+for (const path of familyPages) {
+  test(`${path} shows what was tested automatically and by hand`, async ({
+    page,
+    request,
+  }) => {
+    await page.goto(path);
+
+    const section = page.getByRole("region", { name: "Accessibility" });
+
+    await expect(
+      section.getByRole("heading", { name: "Tested automatically" }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Checked by hand" }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Screen readers" }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Not yet tested" }),
+    ).toBeVisible();
+    await expect(section.getByRole("table").first()).toContainText(
+      "Accessibility scan of every state",
+    );
+    expect(await (await request.get(`${path}.md`)).text()).toContain(
+      "## Accessibility",
+    );
+  });
+}
+
+test("a family built without Base UI says it needs a screen-reader pass", async ({
+  page,
+}) => {
+  await page.goto("/docs/stepper");
+
+  await expect(
+    page
+      .getByRole("region", { name: "Accessibility" })
+      .getByText("so it needs a screen-reader pass"),
+  ).toBeVisible();
+});
 
 test("a missing page answers 404 in the house look", async ({ page }) => {
   const response = await page.goto("/no-such-page");

@@ -40,7 +40,7 @@ export function SwitchHero({ version }: { version: string }) {
             </p>
             <p className="max-w-[33rem] text-lg leading-relaxed font-medium text-panel-white/70">
               React components for Tailwind CSS v4, designed to the last state,
-              with motion built in and accessibility proven by tests.
+              with motion built in and accessibility enforced by tests.
             </p>
             <div className="hidden lg:block">
               <InstallActions tone="ink" />
