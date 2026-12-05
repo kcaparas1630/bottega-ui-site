@@ -1,9 +1,9 @@
 import { familyMetadata } from "@/shared/site-map";
 import { FamilyScreen } from "@/widgets/documentation-page";
-import { select } from "./content";
+import { selectFamily } from "./content";
 
 export const selectFamilyMetadata = familyMetadata("select");
 
 export function SelectFamilyScreen() {
-  return <FamilyScreen content={select} />;
+  return <FamilyScreen content={selectFamily} />;
 }

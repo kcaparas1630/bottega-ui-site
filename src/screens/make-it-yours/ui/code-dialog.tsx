@@ -2,7 +2,7 @@
 
 import { Button } from "bottega-ui";
 import type { RefObject } from "react";
-import { useCopy } from "@/shared/lib";
+import { useCopy } from "@/shared/clipboard";
 import { CodeBlock, Dialog } from "@/shared/ui";
 
 const covers = [

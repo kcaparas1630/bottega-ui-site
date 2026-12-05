@@ -25,7 +25,7 @@ export function OrderActions({
   );
 }`;
 
-export const button: FamilyContent = {
+export const buttonFamily: FamilyContent = {
   slug: "button",
   intro: (
     <>

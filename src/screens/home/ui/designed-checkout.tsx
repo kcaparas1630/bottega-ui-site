@@ -2,7 +2,8 @@
 
 import { Button, Field, Select, TextInput } from "bottega-ui";
 import { type SubmitEvent, useRef, useState } from "react";
-import { isEmail, usePretendWork } from "@/shared/lib";
+import { isEmail } from "@/shared/forms";
+import { usePretendWork } from "@/shared/pretend-work";
 import { type CheckoutProperties, cities } from "../model/checkout-order";
 
 const placingTakes = 1600;

@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useRef } from "react";
-import { useNear } from "@/shared/lib";
+import { useNear } from "@/shared/lazy-load";
 
 const loadDemos = () => import("./promise-demos");
 

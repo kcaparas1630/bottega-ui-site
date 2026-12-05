@@ -14,7 +14,7 @@ export function PostcodeField({ postcodeError }: { postcodeError?: string }) {
   );
 }`;
 
-export const field: FamilyContent = {
+export const fieldFamily: FamilyContent = {
   slug: "field",
   intro: (
     <>

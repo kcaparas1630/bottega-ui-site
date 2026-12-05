@@ -17,7 +17,7 @@ export function DeliveryNote() {
   );
 }`;
 
-export const textarea: FamilyContent = {
+export const textareaFamily: FamilyContent = {
   slug: "textarea",
   intro: (
     <>

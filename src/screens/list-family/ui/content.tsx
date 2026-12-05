@@ -30,7 +30,7 @@ export function OrderLines({
   );
 }`;
 
-export const list: FamilyContent = {
+export const listFamily: FamilyContent = {
   slug: "list",
   intro: (
     <>

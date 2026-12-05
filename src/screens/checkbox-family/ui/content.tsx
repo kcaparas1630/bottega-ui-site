@@ -27,7 +27,7 @@ export function Extras() {
   );
 }`;
 
-export const checkbox: FamilyContent = {
+export const checkboxFamily: FamilyContent = {
   slug: "checkbox",
   intro: (
     <>

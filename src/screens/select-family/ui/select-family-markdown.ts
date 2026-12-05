@@ -1,8 +1,8 @@
 import { markdownResponse } from "@/shared/rich-text";
 import { siteAddress } from "@/shared/site-map";
 import { familyMarkdown } from "@/widgets/documentation-page";
-import { select } from "./content";
+import { selectFamily } from "./content";
 
 export function selectFamilyMarkdown() {
-  return markdownResponse(familyMarkdown(select, siteAddress));
+  return markdownResponse(familyMarkdown(selectFamily, siteAddress));
 }

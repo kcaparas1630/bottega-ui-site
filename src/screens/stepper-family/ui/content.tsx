@@ -28,7 +28,7 @@ export function CheckoutProgress({
   );
 }`;
 
-export const stepper: FamilyContent = {
+export const stepperFamily: FamilyContent = {
   slug: "stepper",
   intro: (
     <>

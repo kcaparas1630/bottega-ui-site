@@ -1,9 +1,9 @@
 import { familyMetadata } from "@/shared/site-map";
 import { FamilyScreen } from "@/widgets/documentation-page";
-import { button } from "./content";
+import { buttonFamily } from "./content";
 
 export const buttonFamilyMetadata = familyMetadata("button");
 
 export function ButtonFamilyScreen() {
-  return <FamilyScreen content={button} />;
+  return <FamilyScreen content={buttonFamily} />;
 }

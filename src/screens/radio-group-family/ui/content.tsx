@@ -24,7 +24,7 @@ export function DeliverySpeed() {
   );
 }`;
 
-export const radioGroup: FamilyContent = {
+export const radioGroupFamily: FamilyContent = {
   slug: "radio-group",
   intro: (
     <>

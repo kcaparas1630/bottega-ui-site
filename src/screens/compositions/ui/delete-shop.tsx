@@ -2,7 +2,7 @@
 
 import { Button, Checkbox } from "bottega-ui";
 import { useState } from "react";
-import { usePretendWork } from "@/shared/lib";
+import { usePretendWork } from "@/shared/pretend-work";
 import { settingsHeading, settingsHelp } from "./settings-type";
 
 const deletingTakes = 1200;

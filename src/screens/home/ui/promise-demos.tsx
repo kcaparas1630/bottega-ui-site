@@ -2,7 +2,7 @@
 
 import { Button, Checkbox, CheckboxGroup, Stepper } from "bottega-ui";
 import { useRef, useState } from "react";
-import { usePretendWork } from "@/shared/lib";
+import { usePretendWork } from "@/shared/pretend-work";
 
 const extras = ["wrap", "card", "note"];
 

@@ -1,4 +1,4 @@
-import { isEmail } from "@/shared/lib";
+import { isEmail } from "@/shared/forms";
 
 export const descriptionLimit = 160;
 

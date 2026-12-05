@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "bottega-ui";
-import { usePretendWork } from "@/shared/lib";
+import { usePretendWork } from "@/shared/pretend-work";
 import { Specimen, Specimens } from "@/shared/specimen";
 
 function PlaceOrder() {

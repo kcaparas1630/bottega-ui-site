@@ -23,7 +23,7 @@ export function CityField() {
   );
 }`;
 
-export const select: FamilyContent = {
+export const selectFamily: FamilyContent = {
   slug: "select",
   intro: (
     <>

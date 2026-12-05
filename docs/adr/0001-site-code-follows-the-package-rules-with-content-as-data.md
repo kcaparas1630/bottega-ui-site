@@ -6,6 +6,8 @@ The site was written fast and became hard to read: comments that restated the co
 - Source files carry no comments, CSS included. A surprising piece of code is a named function, and a rule worth testing has a test whose title states it.
 - Content is data. A family page's intro, usage, props and keys are a `FamilyContent` value; release notes record their family and summary; Getting started is a list of steps. The page and its plain-text twin at `<address>.md` are both drawn from that data, so they cannot disagree.
 - Each family is its own screen, holding its content and specimens. A screen for all families, reached through one index, put every family's specimens into one shared chunk.
+- What every family page shares, its frame, outline, pager and plain-text twin, is the `documentation-page` widget, since one screen cannot import another.
+- A code sample is content. A comment inside a sample, such as the file it belongs in, is something the visitor reads, not a comment in the site's code.
 - Regular expressions are not used to recognise a specific value, such as a postcode or a hex colour. A small named function that checks each character does it, with a test.
 
 ## Considered Options

@@ -37,6 +37,10 @@ _Avoid_: Theme, mode
 A live component beside one of the home page's three promises, loaded when it scrolls near.
 _Avoid_: Specimen (that is a state on a family page)
 
+**Default example**:
+A small drawn scene on the About page beside one of the default look's arguments, such as weeks of work by hand, which plays once its words are read.
+_Avoid_: Specimen (that is a state on a family page), illustration
+
 **Receipt**:
 One of the package's own figures on the home page, such as passing tests, shown instead of testimonials.
 _Avoid_: Stat, metric, social proof

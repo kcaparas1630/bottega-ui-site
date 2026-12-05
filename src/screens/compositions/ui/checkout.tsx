@@ -2,7 +2,8 @@
 
 import { Button, Stepper } from "bottega-ui";
 import { type SubmitEvent, useRef, useState } from "react";
-import { useFocusFirstInvalid, usePretendWork } from "@/shared/lib";
+import { useFocusFirstInvalid } from "@/shared/forms";
+import { usePretendWork } from "@/shared/pretend-work";
 import {
   checkoutSteps,
   type Delivery,

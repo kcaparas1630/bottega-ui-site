@@ -1,4 +1,4 @@
-import { isEmail } from "@/shared/lib";
+import { isEmail } from "@/shared/forms";
 import { isUkPostcode } from "./is-uk-postcode";
 
 export const checkoutSteps = ["Cart", "Delivery", "Payment"] as const;

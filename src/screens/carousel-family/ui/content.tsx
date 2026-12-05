@@ -24,7 +24,7 @@ export function ApronPhotos() {
   );
 }`;
 
-export const carousel: FamilyContent = {
+export const carouselFamily: FamilyContent = {
   slug: "carousel",
   intro: (
     <>

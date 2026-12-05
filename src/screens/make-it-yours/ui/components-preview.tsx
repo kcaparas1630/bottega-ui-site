@@ -16,7 +16,7 @@ import {
   TextInput,
 } from "bottega-ui";
 import type { ReactNode } from "react";
-import { usePretendWork } from "@/shared/lib";
+import { usePretendWork } from "@/shared/pretend-work";
 
 const payingTakes = 1600;
 

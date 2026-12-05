@@ -8,6 +8,15 @@ const enterFromBelow = 0.2;
 const restAfterReading = 0.18;
 const restAfterReadingWithExample = 0.5;
 const extraHoldForExample = 30;
+const wordsADrawnLineReadsAs = 8;
+
+type PanelScene = {
+  motion: SplitMotion;
+  panel: HTMLElement;
+  screen: HTMLElement;
+};
+
+type ScrollRange = { trigger: HTMLElement; start: string; end: string };
 
 function smallestScreenHeight() {
   const probe = document.createElement("div");
@@ -37,9 +46,7 @@ function holdFor(words: number, hasExample: boolean) {
 function playAsFarAsScrolled(
   { gsap, ScrollTrigger }: SplitMotion,
   animation: gsap.core.Animation,
-  trigger: HTMLElement,
-  start: string,
-  end: string,
+  { trigger, start, end }: ScrollRange,
 ) {
   let furthest = 0;
 
@@ -61,11 +68,7 @@ function playAsFarAsScrolled(
   });
 }
 
-function riseAsThePanelArrives(
-  motion: SplitMotion,
-  panel: HTMLElement,
-  screen: HTMLElement,
-) {
+function riseAsThePanelArrives({ motion, panel, screen }: PanelScene) {
   const entering = screen.querySelectorAll<HTMLElement>("[data-enter]");
 
   if (entering.length === 0) return;
@@ -84,14 +87,14 @@ function riseAsThePanelArrives(
       0,
     );
 
-  playAsFarAsScrolled(motion, rise, panel, "top 75%", "top top");
+  playAsFarAsScrolled(motion, rise, {
+    trigger: panel,
+    start: "top 75%",
+    end: "top top",
+  });
 }
 
-function countFiguresOnArrival(
-  motion: SplitMotion,
-  panel: HTMLElement,
-  screen: HTMLElement,
-) {
+function countFiguresOnArrival({ motion, panel, screen }: PanelScene) {
   const figures = screen.querySelectorAll<HTMLElement>("[data-count]");
 
   return [...figures].map((figure) =>
@@ -132,12 +135,13 @@ function lightWordsAndDrawLines(
 
     if (unlit === undefined) {
       reading.from(part, { scaleX: 0, duration: 1.6, ease: "none" });
-      words += 8;
+      words += wordsADrawnLineReadsAs;
       continue;
     }
 
     const lit = getComputedStyle(part).color;
     const split = SplitText.create(part, { type: "words", aria: "none" });
+
     gsap.set(split.words, { color: unlit });
     reading.to(split.words, {
       color: lit,
@@ -160,9 +164,12 @@ function tellPanel(
 
   if (!(screen instanceof HTMLElement)) return [];
 
+  const scene = { motion, panel, screen };
   const fits = fitsOneScreen(screen, smallestScreen);
-  riseAsThePanelArrives(motion, panel, screen);
-  const undoCounts = countFiguresOnArrival(motion, panel, screen);
+
+  riseAsThePanelArrives(scene);
+
+  const undoCounts = countFiguresOnArrival(scene);
   const examples = armExamples(screen);
   const { reading, words } = lightWordsAndDrawLines(motion, screen);
   const undos = [
@@ -177,6 +184,7 @@ function tellPanel(
   const rest = examples.hasExample
     ? restAfterReadingWithExample
     : restAfterReading;
+
   reading.to({}, { duration: reading.duration() * rest });
 
   if (fits) {
@@ -186,13 +194,11 @@ function tellPanel(
     });
   }
 
-  playAsFarAsScrolled(
-    motion,
-    reading,
-    panel,
-    fits ? "top top" : "top 35%",
-    "bottom bottom",
-  );
+  playAsFarAsScrolled(motion, reading, {
+    trigger: panel,
+    start: fits ? "top top" : "top 35%",
+    end: "bottom bottom",
+  });
 
   return undos;
 }
@@ -203,6 +209,7 @@ export function tellTheStory(motion: SplitMotion): Undo {
   const undos = panels.flatMap((panel) =>
     tellPanel(motion, panel, smallestScreen),
   );
+
   motion.ScrollTrigger.refresh();
 
   return () => {

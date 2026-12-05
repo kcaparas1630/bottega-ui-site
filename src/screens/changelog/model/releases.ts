@@ -1,6 +1,8 @@
 import type { FamilySlug } from "@/shared/site-map";
 
-export type NoteFamily = FamilySlug | "everything-else";
+export const everythingElse = "everything-else";
+
+export type NoteFamily = FamilySlug | typeof everythingElse;
 
 export type Note = {
   commit: string;
@@ -118,7 +120,7 @@ export const releases: readonly Release[] = [
           },
           {
             commit: "631369f",
-            family: "everything-else",
+            family: everythingElse,
             summary: "Add the package and its one stylesheet.",
             details: [
               "A host app that runs Tailwind CSS v4 imports `bottega-ui/styles.css` once to get the house tokens, the Schibsted Grotesk face and the `focus-ring` utility, and Tailwind then scans the package for the classes its components use.",
