@@ -1,4 +1,4 @@
-export const promises = [
+export const liveDemos = [
   {
     heading: "Every state",
     demo: "states",

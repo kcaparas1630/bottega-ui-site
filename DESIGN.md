@@ -31,12 +31,6 @@ typography:
     letterSpacing: "-0.04em"
   headline:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
-    fontSize: "clamp(2.25rem, 3.8vw, 3.5rem)"
-    fontWeight: 800
-    lineHeight: 0.92
-    letterSpacing: "-0.04em"
-  headline-promise:
-    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
     fontSize: "clamp(2.5rem, 5vw, 4.5rem)"
     fontWeight: 800
     lineHeight: 0.92
@@ -145,7 +139,7 @@ components:
 
 The site is the package's first host app, and it wears the package's house language unchanged: Schibsted Grotesk, the stone and ink palette, one yellow, 2px ink borders, flat surfaces and the depart, travel, arrive motion grammar. Every component on it is a live `bottega-ui` component drawn exactly as [the package's DESIGN.md](https://github.com/kcaparas1630/bottega-ui/blob/main/DESIGN.md) designs it. This file does not repeat those rules. It records only what the site adds around the pieces: the stage they stand on.
 
-The stage is loud where the pieces are strict. Sign Ink grounds the hero, the three promises and the close, and the close runs straight into an ink footer. Line Yellow, which the package spends on one forward action per screen, is spent here at sculpture scale twice: as the lit line of a giant working Switch, and as a drenched section ground behind the receipts, where the package's own numbers are set as display numerals. Display type is set at billboard scale, weight 800, tracked tight. Stone Ground and Panel White carry the reading sections between the two ink bookends. Playfulness comes from one angled sticker, never from an extra colour.
+The stage is loud where the pieces are strict. Sign Ink grounds the hero and the close, and the close runs straight into an ink footer. Line Yellow, which the package spends on one forward action per screen, is spent here at sculpture scale twice: as the lit line of a giant working Switch, and as a drenched section ground behind the receipts, where the package's own numbers are set as display numerals. Display type is set at billboard scale, weight 800, tracked tight. Stone Ground and Panel White carry the reading sections between the two ink bookends. Playfulness comes from one angled sticker, never from an extra colour.
 
 The hero's job is to let the visitor draw the line themselves: a framed product window straddles the seam between the ink stage and the stone page. It opens on the designed checkout, server-rendered in the first paint, and flipping the Switch to Default re-skins it as a generic kit, so the visitor sees what the package replaces.
 
@@ -175,7 +169,7 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 - **Timetable Grey**: lead and body copy on stone; the product window's caption; the sticker's second line.
 - **Ahead Grey**: the giant Switch's line when off.
 - **Disabled Fill**: the product window's chrome rule and its three window dots.
-- **On-ink tones**: secondary copy on ink is white at 70%, links at 75%, outlines at 40%, the unselected Default or Designed word at 60% (80% on hover), and the footer rule at 15%. Body copy on the yellow drench is ink at 80%. Body copy beside the promise demos on ink is white at 70%.
+- **On-ink tones**: secondary copy on ink is white at 70%, links at 75%, outlines at 40%, the unselected Default or Designed word at 60% (80% on hover), and the footer rule at 15%. Body copy on the yellow drench is ink at 80%.
 
 ### Named Rules
 
@@ -200,7 +194,6 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 - **Display Billboard** (800, clamp(3.5rem, 7.4vw, 6rem), 0.88): the hero claim, once per page, on one line from desktop widths. 6rem is the ceiling, so the claim stays a headline rather than a picture of one.
 - **Display Close** (800, clamp(3rem, 6.5vw, 5.5rem), 0.9): the closing question on ink.
 - **Headline** (800, clamp(2.5rem, 5vw, 4.5rem), 0.92): section headlines, a clear step below the claim.
-- **Headline Promise** (800, clamp(2.25rem, 3.8vw, 3.5rem), 0.92): the three promise headlines on ink, one step down so the live demo beside them holds its weight.
 - **Subline** (700, clamp(1.375rem, 2.2vw, 1.875rem)): the tagline's second line, white at 70%.
 - **Title** (800, 1.5rem, -0.02em): step and item titles.
 - **Lead** (500, 1.25rem, 1.625): a section's one explanatory paragraph, max about 38rem.
@@ -216,13 +209,13 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 
 ## Layout
 
-Full-bleed bands stacked vertically: the ink stage with the product window on the seam, an ink band holding one product window of live components (three columns on wide screens, a snapping swipe row on phones), one yellow drench for the receipts, and the ink close holding the limits, running into the footer. No cards in a grid; sections are wide single columns or two-column splits, and several live components share one product window rather than a panel each.
+Full-bleed bands stacked vertically: the ink stage with the product window on the seam, a stone band holding one product window of live components (three columns on wide screens, a snapping swipe row on phones), one yellow drench for the receipts, and the ink close holding the limits, running into the footer. No cards in a grid; sections are wide single columns or two-column splits, and several live components share one product window rather than a panel each.
 
 Two gutters. The **stage gutter** (24px, 56px from md) aligns the top bar, the hero and the product window. The **reading gutter** (36px, 88px from md) indents the selling sections, the close and the footer, so copy sits inside the frame the stage draws.
 
 The home page is short on purpose: 48px to 64px of vertical padding per band, so the whole page fits in about three to four phone screens. Reading copy is held to about 34rem to 44rem.
 
-The hero is a two-column grid from lg: claim, subline, description and actions on the left; the Switch spanning both rows on the right, vertically centred. Below lg the Switch stacks under the claim at nearly full width. The promises alternate text and demo sides from lg.
+The hero is a two-column grid from lg: claim, subline, description and actions on the left; the Switch spanning both rows on the right, vertically centred. Below lg the Switch stacks under the claim at nearly full width.
 
 **The Seam Rule.** The product window straddles the ink and stone seam: an ink band fills the top half of its row behind it, so the window reads as lifted off the stage onto the page without a shadow.
 
@@ -274,9 +267,9 @@ One per page, on the corner of the hero object: Panel White, 3px ink border, pan
 
 A white frame with a 2px ink border and 10px corners, a 40px chrome row with three Disabled Fill dots and a right-aligned caption naming what is inside, then the content at 40px padding. It holds live components, never a picture of them. On a flip the outgoing look's pieces rise 32px and fade out in turn, then the incoming look's pieces rise 56px into place, one after another; both looks share one grid cell so the window never changes height. Under reduced motion the looks simply swap.
 
-### Demo panel
+### Live components window
 
-Panel White, 2px ink border, panel radius, 24px to 40px padding. Holds one live `bottega-ui` composition on the ink promises section; on ink it needs no border.
+The product window's frame and chrome row, on Stone Ground, holding the home page's live demos: three columns divided by 2px Disabled Fill rules on wide screens, a row that snaps to each demo on phones, each demo under a short label.
 
 ### Step rule
 

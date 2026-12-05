@@ -7,7 +7,7 @@ export function ClosingSection() {
         <h2
           data-split-lines
           id="close"
-          className="max-w-5xl text-[clamp(2.25rem,5vw,4rem)] leading-[0.9] font-extrabold tracking-[-0.04em] text-balance"
+          className="max-w-5xl text-[clamp(3rem,6.5vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em] text-balance"
         >
           Are you ready to make it yours?
         </h2>

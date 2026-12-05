@@ -10,13 +10,12 @@ export function SwitchHero({ version }: { version: string }) {
   const [designed, setDesigned] = useState(true);
   const [defaultLoaded, setDefaultLoaded] = useState(false);
 
-  const loadDefault = () => {
-    void loadDefaultCheckout().then(() => {
+  const loadDefault = () =>
+    loadDefaultCheckout().then(() => {
       setDefaultLoaded(true);
     });
-  };
 
-  useLoadWhenIdle(loadDefault);
+  useLoadWhenIdle(() => void loadDefault());
 
   const flip = (toDesigned: boolean) => {
     if (toDesigned || defaultLoaded) {
@@ -25,8 +24,7 @@ export function SwitchHero({ version }: { version: string }) {
       return;
     }
 
-    void loadDefaultCheckout().then(() => {
-      setDefaultLoaded(true);
+    void loadDefault().then(() => {
       setDesigned(false);
     });
   };
@@ -64,7 +62,7 @@ export function SwitchHero({ version }: { version: string }) {
             version={version}
             designed={designed}
             onFlip={flip}
-            onInterest={loadDefault}
+            onInterest={() => void loadDefault()}
           />
         </div>
       </section>
