@@ -1,13 +1,13 @@
 ---
 description: What the site may say and which sections earn a place. Read before writing or changing any words a visitor reads, or adding or removing a section.
-applies-to: src/screens, src/widgets, src/shared/package-facts, src/setup
+applies-to: app, src/screens, src/widgets, src/features, src/shared/package-facts, src/setup
 ---
 
 # Copy
 
-Only rules that need a reviewer's judgment are written here. AI slop is a look, words or page structure made of defaults nobody chose (GLOSSARY.md of `kcaparas1630/bottega-ui`). The test for any sentence or section: could it appear unchanged on another product's page?
+Only rules that need a reviewer's judgment are written here. They apply the glossary's **AI slop** (GLOSSARY.md of `kcaparas1630/bottega-ui`) to words and sections.
 
-## Words are chosen, not defaulted
+## Words
 
 **We want**: plain, specific sentences that only this product could say, and headings that label what a block is.
 **We don't want**: these six tells, on any page:
@@ -40,8 +40,8 @@ Only rules that need a reviewer's judgment are written here. AI slop is a look, 
 **We don't want**: a claim with nothing beside it. Cut it; do not reword it.
 **Checked by**: the review agent.
 
-## Bold is a choice
+## Copy fixes stay in the copy
 
-**We want**: the house look kept at full strength: ink, one yellow, billboard type, the giant switch. A strong choice made on purpose and repeated is the brand.
+**We want**: a problem in the words or the structure fixed in the words or the structure. The look is DESIGN.md's to change.
 **We don't want**: a pass that quietens the look to fix a problem that is really in the words or the structure.
 **Checked by**: the review agent.

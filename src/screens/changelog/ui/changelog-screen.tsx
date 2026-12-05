@@ -5,7 +5,7 @@ import {
   pageMetadata,
 } from "@/shared/site-map";
 import { readReleases } from "../model/read-releases";
-import { ReleasePart } from "./release-part";
+import { ReleasePart, releaseId } from "./release-part";
 
 export const changelogMetadata = pageMetadata({
   title: "Changelog · bottega-ui",
@@ -55,11 +55,11 @@ export function ChangelogScreen() {
         {releases.map((release) => (
           <section
             key={release.version}
-            aria-labelledby={`release-${release.version}`}
+            aria-labelledby={releaseId(release.version)}
             className="grid gap-12 border-t-2 border-sign-ink pt-8"
           >
             <h2
-              id={`release-${release.version}`}
+              id={releaseId(release.version)}
               className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]"
             >
               {release.version}
