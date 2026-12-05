@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import {
   descriptionOf,
   packageOnNpm,
   packageRepository,
+  pageMetadata,
 } from "@/shared/site-map";
 import { readReleases } from "../model/read-releases";
 import { ReleasePart } from "./release-part";
 
-export const changelogMetadata: Metadata = {
+export const changelogMetadata = pageMetadata({
   title: "Changelog · bottega-ui",
   description: descriptionOf("/changelog"),
-};
+  path: "/changelog",
+});
 
 const outsideLink =
   "inline-flex min-h-11 items-center underline decoration-2 underline-offset-4";

@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
-import { descriptionOf } from "@/shared/site-map";
+import { descriptionOf, pageMetadata } from "@/shared/site-map";
 import { DocumentationPager } from "@/widgets/documentation-page";
 import { introduction, steps } from "../model/steps";
 import { FamilyIndex } from "./family-index";
 import { Step } from "./step";
 
-export const gettingStartedMetadata: Metadata = {
+export const gettingStartedMetadata = pageMetadata({
   title: "Getting started · bottega-ui",
   description: descriptionOf("/docs"),
-};
+  path: "/docs",
+});
 
 export function GettingStartedScreen() {
   return (
