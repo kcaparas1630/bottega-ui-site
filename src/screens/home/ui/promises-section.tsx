@@ -1,44 +1,41 @@
 import { promises } from "../model/home-content";
 import { PromiseDemo } from "./promise-demo";
+import { WindowDots } from "./window-dots";
 
 export function PromisesSection() {
   return (
-    <section
-      aria-label="Three promises"
-      className="bg-sign-ink px-9 py-28 text-panel-white md:px-[88px]"
-    >
-      <div className="grid gap-24">
-        {promises.map(({ heading, body, demo, slot }, index) => {
-          const demoOnTheLeft = index % 2 === 1;
-
-          return (
+    <section className="bg-sign-ink px-9 py-14 md:px-[88px] md:py-16">
+      <div
+        data-reveal-item
+        className="overflow-hidden rounded-[10px] border-2 border-sign-ink bg-panel-white text-sign-ink"
+      >
+        <div className="flex h-10 items-center justify-between border-b-2 border-disabled-fill px-4">
+          <WindowDots />
+          <span className="text-sm font-bold text-timetable-grey">
+            Live bottega-ui components
+          </span>
+        </div>
+        <div
+          role="region"
+          aria-label="Live components"
+          tabIndex={0}
+          className="flex snap-x snap-mandatory overflow-x-auto focus-visible:focus-ring lg:grid lg:grid-cols-3 lg:overflow-visible"
+        >
+          {promises.map(({ heading, demo, slot }) => (
             <article
               key={heading}
-              className="grid items-center gap-10 lg:grid-cols-2 lg:gap-24"
+              className="grid w-[84%] shrink-0 snap-start content-start gap-5 border-r-2 border-disabled-fill p-6 last:border-r-0 sm:w-[60%] md:p-8 lg:w-auto"
             >
-              <div
-                data-reveal-item
-                className={`grid max-w-[34rem] gap-5 ${demoOnTheLeft ? "lg:order-2" : ""}`}
-              >
-                <h2 className="text-[clamp(2.25rem,3.8vw,3.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance">
-                  {heading}
-                </h2>
-                <p className="text-lg leading-relaxed font-medium text-panel-white/70">
-                  {body}
-                </p>
-              </div>
-              <div
-                data-slide={demoOnTheLeft ? "left" : "right"}
-                className="rounded-panel bg-panel-white p-6 text-sign-ink md:p-10"
-              >
-                <PromiseDemo
-                  name={demo}
-                  className={`grid content-center ${slot}`}
-                />
-              </div>
+              <h2 className="text-xl leading-tight font-extrabold">
+                {heading}
+              </h2>
+              <PromiseDemo
+                name={demo}
+                className={`grid content-center ${slot}`}
+              />
             </article>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -40,30 +40,6 @@ function settleItemsAsTheyArrive({ gsap, ScrollTrigger }: SplitMotion) {
   });
 }
 
-function slideDemosIn({ gsap }: SplitMotion) {
-  gsap
-    .matchMedia()
-    .add(
-      { wide: "(min-width: 1024px)", narrow: "(max-width: 1023px)" },
-      (state) => {
-        const wide = Boolean(state.conditions?.wide);
-
-        for (const panel of gsap.utils.toArray<HTMLElement>("[data-slide]")) {
-          const sideways = panel.dataset.slide === "left" ? -48 : 48;
-
-          gsap.from(panel, {
-            x: wide ? sideways : 0,
-            y: wide ? 0 : 24,
-            opacity: 0.4,
-            duration: 0.6,
-            ease: "expo.out",
-            scrollTrigger: { trigger: panel, start: "top 85%", once: true },
-          });
-        }
-      },
-    );
-}
-
 function sweepReceiptsOpen({ gsap }: SplitMotion) {
   const sweep = document.querySelector("[data-sweep]");
 
@@ -114,7 +90,6 @@ export function HomeMotion() {
   useMotion(loadSplitMotion, (motion) => {
     liftHeroCopyAway(motion);
     settleItemsAsTheyArrive(motion);
-    slideDemosIn(motion);
     sweepReceiptsOpen(motion);
     riseClosingLines(motion);
     motion.ScrollTrigger.refresh();
