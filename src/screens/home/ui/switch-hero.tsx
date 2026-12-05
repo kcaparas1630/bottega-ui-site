@@ -18,6 +18,19 @@ export function SwitchHero({ version }: { version: string }) {
 
   useLoadWhenIdle(loadDefault);
 
+  const flip = (toDesigned: boolean) => {
+    if (toDesigned || defaultLoaded) {
+      setDesigned(toDesigned);
+
+      return;
+    }
+
+    void loadDefaultCheckout().then(() => {
+      setDefaultLoaded(true);
+      setDesigned(false);
+    });
+  };
+
   return (
     <div className="lg:flex lg:min-h-[calc(100svh-72px)] lg:flex-col">
       <section
@@ -49,7 +62,7 @@ export function SwitchHero({ version }: { version: string }) {
           <LookSwitch
             version={version}
             designed={designed}
-            onFlip={setDesigned}
+            onFlip={flip}
             onInterest={loadDefault}
           />
         </div>

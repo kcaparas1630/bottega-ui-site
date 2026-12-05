@@ -63,3 +63,23 @@ test("the hero does not shift while the page loads and hydrates", async ({
 
   expect(shift).toBeLessThan(0.01);
 });
+
+for (const [width, height] of [
+  [390, 844],
+  [1366, 850],
+]) {
+  test.describe(`at ${String(width)}×${String(height)} with no JavaScript`, () => {
+    test.use({ viewport: { width, height }, javaScriptEnabled: false });
+
+    test("the first screen shows the designed checkout", async ({ page }) => {
+      await page.goto("/");
+
+      const designed = page.locator('[data-look="designed"]');
+
+      await expect(designed).toBeVisible();
+      await expect(
+        designed.getByRole("button", { name: "Continue to payment" }),
+      ).toBeVisible();
+    });
+  });
+}
