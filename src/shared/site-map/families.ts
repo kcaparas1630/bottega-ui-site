@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "./page-metadata";
 
 const familyBySlug = {
   button: {
@@ -82,10 +83,12 @@ export function componentsOf(family: Family) {
 export function familyMetadata(slug: FamilySlug): Metadata {
   const family = familyOf(slug);
 
-  return {
+  return pageMetadata({
     title: `${family.name} · bottega-ui`,
     description: `${componentsOf(family)}: every state, live. ${family.detail}`,
-  };
+    path: familyHref(slug),
+    hasSocialCard: true,
+  });
 }
 
 export const componentCount = families.reduce(

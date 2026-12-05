@@ -16,8 +16,9 @@ export {
   descriptionOf,
   packageOnNpm,
   packageRepository,
-  siteAddress,
   type Page,
   type PageGroup,
   sitePages,
 } from "./pages";
+export { pageMetadata } from "./page-metadata";
+export { siteAddress, siteAddressFrom } from "./site-address";

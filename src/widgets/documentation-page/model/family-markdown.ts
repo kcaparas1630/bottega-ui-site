@@ -1,5 +1,12 @@
 import { markdownOf, markdownTable } from "@/shared/rich-text";
-import { familyHref, familyOf } from "@/shared/site-map";
+import { handChecksOf, readAccessibilityRecords } from "@/shared/package-facts";
+import { familyHref, familyOf, type FamilySlug } from "@/shared/site-map";
+import {
+  accessibilityLabels as labels,
+  accessibilityRows,
+  checkedBy,
+  untestedCriteria,
+} from "./accessibility-rows";
 import type {
   ComponentProperties,
   FamilyContent,
@@ -27,6 +34,57 @@ function keyboardMarkdown(rows: readonly KeyRow[], origin: string) {
   );
 }
 
+function accessibilityMarkdown(slug: FamilySlug) {
+  const rows = accessibilityRows(readAccessibilityRecords(slug));
+  const hand = handChecksOf(slug);
+  const untested = untestedCriteria(
+    rows,
+    hand.criteria.map((check) => check.criterion),
+  );
+
+  return [
+    "## Accessibility",
+    `### ${labels.automatic}`,
+    markdownTable(
+      ["Criterion", "Checked by"],
+      rows.map((row) => [
+        `${row.criterion.id} ${row.criterion.name}`,
+        checkedBy(row).join("; "),
+      ]),
+    ),
+    `### ${labels.byHand}`,
+    hand.criteria.length === 0
+      ? labels.none
+      : markdownTable(
+          [...labels.handColumns],
+          hand.criteria.map((check) => [
+            check.criterion,
+            check.date,
+            check.version,
+            check.outcome,
+          ]),
+        ),
+    `### ${labels.screenReaders}`,
+    hand.needsScreenReaderPass ? labels.needsScreenReaderPass : "",
+    hand.screenReaders.length === 0
+      ? labels.none
+      : markdownTable(
+          [...labels.screenReaderColumns],
+          hand.screenReaders.map((check) => [
+            check.screenReader,
+            check.browser,
+            check.date,
+            check.version,
+            check.outcome,
+          ]),
+        ),
+    `### ${labels.untested}`,
+    untested
+      .map((criterion) => `- ${criterion.id} ${criterion.name}`)
+      .join("\n"),
+  ];
+}
+
 export function familyMarkdown(content: FamilyContent, origin: string) {
   const { usage, keyboard } = content;
   const href = familyHref(content.slug);
@@ -45,6 +103,7 @@ export function familyMarkdown(content: FamilyContent, origin: string) {
     "## Keyboard",
     markdownOf(keyboard.prose, origin),
     keyboard.rows ? keyboardMarkdown(keyboard.rows, origin) : "",
+    ...accessibilityMarkdown(content.slug),
   ];
 
   return `${blocks.filter((block) => block !== "").join("\n\n")}\n`;

@@ -7,6 +7,7 @@ export default defineConfig({
     command: "bun run build && bun run start -p 4340",
     url: "http://localhost:4340",
     reuseExistingServer: true,
+    env: { SITE_ADDRESS: "http://localhost:4340" },
     timeout: 300_000,
   },
   projects: [

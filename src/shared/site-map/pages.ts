@@ -15,8 +15,6 @@ export const packageRepository = "https://github.com/kcaparas1630/bottega-ui";
 
 export const packageOnNpm = "https://www.npmjs.com/package/bottega-ui";
 
-export const siteAddress = "https://bottega-ui-site.vercel.app";
-
 export const sitePages: readonly Page[] = [
   { href: "/", label: "Home", group: "site", searchWords: [] },
   {

@@ -1,6 +1,6 @@
 # bottega-ui site
 
-The site that introduces, documents and shows off the `bottega-ui` package. The package's own words (family, primitive, composition, line, stop, forward action) are defined in `GLOSSARY.md` of `kcaparas1630/bottega-ui` and mean the same here.
+The site that introduces, documents and shows off the `bottega-ui` package. The package's own words (family, primitive, composition, line, stop, forward action, AI slop) are defined in `GLOSSARY.md` of `kcaparas1630/bottega-ui` and mean the same here.
 
 ## Language
 
@@ -15,6 +15,10 @@ _Avoid_: Stats, constants
 **Family page**:
 The docs page for one family: its intro, every state live, how to use it, its props and its keys.
 _Avoid_: Component page, docs entry
+
+**Social card**:
+The 1200×630 image a link preview shows when the home page or a family page is shared, drawn on the ink stage at build time.
+_Avoid_: OG image, share image, thumbnail
 
 **Specimen**:
 One state of a component, rendered live on a family page under a heading that names the state.

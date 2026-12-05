@@ -50,7 +50,9 @@ const content: FamilyContent = {
 };
 
 test("writes a family page as Markdown, from the same content as the page", () => {
-  expect(familyMarkdown(content, "https://example.com")).toBe(
+  const markdown = familyMarkdown(content, "https://example.com");
+
+  expect(markdown.slice(0, markdown.indexOf("## Accessibility"))).toBe(
     [
       "# Switch",
       "",
@@ -87,6 +89,7 @@ test("writes a family page as Markdown, from the same content as the page", () =
       "| --- | --- |",
       "| Space, Enter | Switches it. |",
       "",
+      "",
     ].join("\n"),
   );
 });
@@ -102,5 +105,36 @@ test("leaves out a note or a keyboard table a family does not have", () => {
   );
 
   expect(markdown).toContain("### Switch\n\n| Name");
-  expect(markdown.endsWith("## Keyboard\n\nNo keys.\n")).toBe(true);
+  expect(markdown).toContain("## Keyboard\n\nNo keys.\n\n## Accessibility");
+});
+
+test("ends with what was tested automatically, by hand, and not yet", () => {
+  const markdown = familyMarkdown(content, "https://example.com");
+  const section = markdown.slice(markdown.indexOf("## Accessibility"));
+
+  expect(section.slice(0, section.indexOf("### Not yet tested"))).toBe(
+    [
+      "## Accessibility",
+      "",
+      "### Tested automatically",
+      "",
+      "| Criterion | Checked by |",
+      "| --- | --- |",
+      "| 1.4.3 Contrast (Minimum) | Accessibility scan of every state |",
+      "| 2.1.1 Keyboard | Keyboard tests: A switch is named by its label, and Space or Enter switches it at once |",
+      "| 4.1.2 Name, Role, Value | Accessibility scan of every state |",
+      "",
+      "### Checked by hand",
+      "",
+      "Not yet tested.",
+      "",
+      "### Screen readers",
+      "",
+      "Not yet tested.",
+      "",
+      "",
+    ].join(String.fromCharCode(10)),
+  );
+  expect(section).toContain("### Not yet tested\n\n- 1.1.1 Non-text Content\n");
+  expect(section).not.toContain("- 2.1.1 Keyboard");
 });

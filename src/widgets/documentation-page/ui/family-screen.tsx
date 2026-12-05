@@ -1,5 +1,6 @@
 import { familyHref, familyOf } from "@/shared/site-map";
 import { CodeBlock } from "@/shared/ui";
+import { AccessibilitySection } from "./accessibility-section";
 import { DocumentationPager } from "./documentation-pager";
 import { PageWithOutline } from "./page-with-outline";
 import type { FamilyContent } from "../model/family-content";
@@ -46,6 +47,8 @@ export function FamilyScreen({ content }: { content: FamilyContent }) {
         {keyboard.prose && <Prose>{keyboard.prose}</Prose>}
         {keyboard.rows && <KeyboardTable rows={keyboard.rows} />}
       </PageSection>
+
+      <AccessibilitySection slug={content.slug} />
 
       <DocumentationPager href={familyHref(content.slug)} />
     </PageWithOutline>
