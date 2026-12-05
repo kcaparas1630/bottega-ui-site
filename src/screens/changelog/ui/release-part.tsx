@@ -17,7 +17,7 @@ export function ReleasePart({
 
   return (
     <section
-      aria-labelledby={id}
+      aria-labelledby={`release-${version} ${id}`}
       className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16"
     >
       <h3
@@ -30,7 +30,7 @@ export function ReleasePart({
         {groupNotesByFamily(part.notes).map((group) => (
           <section
             key={group.name}
-            aria-label={`${part.heading}: ${group.name}`}
+            aria-label={`${version} ${part.heading}: ${group.name}`}
             className="grid gap-3"
           >
             <h4 className="text-xl font-extrabold">
