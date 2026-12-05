@@ -1,4 +1,8 @@
-import type { AccessibilityRecords, Criterion } from "@/shared/package-facts";
+import {
+  type AccessibilityRecords,
+  type Criterion,
+  wcagCriterionNames,
+} from "@/shared/package-facts";
 
 export type AccessibilityRow = {
   criterion: Criterion;
@@ -6,10 +10,28 @@ export type AccessibilityRow = {
   keyboardTests: readonly string[];
 };
 
-function inWcagOrder(first: AccessibilityRow, second: AccessibilityRow) {
-  return first.criterion.id.localeCompare(second.criterion.id, "en", {
-    numeric: true,
-  });
+export const accessibilityLabels = {
+  automatic: "Tested automatically",
+  byHand: "Checked by hand",
+  screenReaders: "Screen readers",
+  untested: "Not yet tested",
+  scan: "Accessibility scan of every state",
+  keyboardTests: "Keyboard tests",
+  none: "Not yet tested.",
+  needsScreenReaderPass:
+    "This family is built without Base UI, so it needs a screen-reader pass.",
+  handColumns: ["Criterion", "Date", "Version", "Outcome"],
+  screenReaderColumns: [
+    "Screen reader",
+    "Browser",
+    "Date",
+    "Version",
+    "Outcome",
+  ],
+} as const;
+
+function byWcagOrder(first: Criterion, second: Criterion) {
+  return first.id.localeCompare(second.id, "en", { numeric: true });
 }
 
 export function accessibilityRows(records: AccessibilityRecords) {
@@ -29,12 +51,37 @@ export function accessibilityRows(records: AccessibilityRecords) {
     });
   }
 
-  return [...rows.values()].sort(inWcagOrder);
+  return [...rows.values()].sort((first, second) =>
+    byWcagOrder(first.criterion, second.criterion),
+  );
+}
+
+export function untestedCriteria(
+  rows: readonly AccessibilityRow[],
+  checkedByHand: readonly string[],
+) {
+  const covered = new Set([
+    ...rows.map((row) => row.criterion.id),
+    ...checkedByHand,
+  ]);
+
+  return [...wcagCriterionNames]
+    .filter(([id]) => !covered.has(id))
+    .map(([id, name]) => ({ id, name }))
+    .sort(byWcagOrder);
+}
+
+export function asSentence(testName: string) {
+  return `${testName.charAt(0).toUpperCase()}${testName.slice(1)}`;
 }
 
 export function checkedBy(row: AccessibilityRow) {
   return [
-    ...(row.scanned ? ["Accessibility scan of every state"] : []),
-    ...row.keyboardTests.map((test) => `Keyboard test: ${test}`),
+    ...(row.scanned ? [accessibilityLabels.scan] : []),
+    ...(row.keyboardTests.length > 0
+      ? [
+          `${accessibilityLabels.keyboardTests}: ${row.keyboardTests.map((test) => asSentence(test)).join("; ")}`,
+        ]
+      : []),
   ];
 }

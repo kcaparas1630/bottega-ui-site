@@ -1,10 +1,12 @@
 import { markdownOf, markdownTable } from "@/shared/rich-text";
+import { handChecksOf, readAccessibilityRecords } from "@/shared/package-facts";
+import { familyHref, familyOf, type FamilySlug } from "@/shared/site-map";
 import {
-  readAccessibilityRecords,
-  screenReaderChecksOf,
-} from "@/shared/package-facts";
-import { familyHref, familyOf } from "@/shared/site-map";
-import { accessibilityRows, checkedBy } from "./accessibility-rows";
+  accessibilityLabels as labels,
+  accessibilityRows,
+  checkedBy,
+  untestedCriteria,
+} from "./accessibility-rows";
 import type {
   ComponentProperties,
   FamilyContent,
@@ -32,13 +34,17 @@ function keyboardMarkdown(rows: readonly KeyRow[], origin: string) {
   );
 }
 
-function accessibilityMarkdown(slug: string) {
+function accessibilityMarkdown(slug: FamilySlug) {
   const rows = accessibilityRows(readAccessibilityRecords(slug));
-  const checks = screenReaderChecksOf(slug);
+  const hand = handChecksOf(slug);
+  const untested = untestedCriteria(
+    rows,
+    hand.criteria.map((check) => check.criterion),
+  );
 
   return [
     "## Accessibility",
-    "### Tested automatically",
+    `### ${labels.automatic}`,
     markdownTable(
       ["Criterion", "Checked by"],
       rows.map((row) => [
@@ -46,12 +52,25 @@ function accessibilityMarkdown(slug: string) {
         checkedBy(row).join("; "),
       ]),
     ),
-    "### Checked by hand",
-    checks.length === 0
-      ? "Not yet tested."
+    `### ${labels.byHand}`,
+    hand.criteria.length === 0
+      ? labels.none
       : markdownTable(
-          ["Screen reader", "Browser", "Date", "Version", "Outcome"],
-          checks.map((check) => [
+          [...labels.handColumns],
+          hand.criteria.map((check) => [
+            check.criterion,
+            check.date,
+            check.version,
+            check.outcome,
+          ]),
+        ),
+    `### ${labels.screenReaders}`,
+    hand.needsScreenReaderPass ? labels.needsScreenReaderPass : "",
+    hand.screenReaders.length === 0
+      ? labels.none
+      : markdownTable(
+          [...labels.screenReaderColumns],
+          hand.screenReaders.map((check) => [
             check.screenReader,
             check.browser,
             check.date,
@@ -59,6 +78,10 @@ function accessibilityMarkdown(slug: string) {
             check.outcome,
           ]),
         ),
+    `### ${labels.untested}`,
+    untested
+      .map((criterion) => `- ${criterion.id} ${criterion.name}`)
+      .join("\n"),
   ];
 }
 

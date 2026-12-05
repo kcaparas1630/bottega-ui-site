@@ -1,4 +1,4 @@
-import { readAccessibilityRecords } from "..";
+import { handChecksOf, readAccessibilityRecords } from "..";
 
 test("reads which criteria a family's scan and keyboard tests cover, by name", () => {
   expect(readAccessibilityRecords("switch")).toEqual({
@@ -21,4 +21,9 @@ test("stops the build when the installed package has no records for a family", (
   expect(() => readAccessibilityRecords("nonesuch")).toThrow(
     "The installed bottega-ui has no accessibility records for nonesuch.",
   );
+});
+
+test("says which families need a screen-reader pass because they are built without Base UI", () => {
+  expect(handChecksOf("stepper").needsScreenReaderPass).toBe(true);
+  expect(handChecksOf("switch").needsScreenReaderPass).toBe(false);
 });

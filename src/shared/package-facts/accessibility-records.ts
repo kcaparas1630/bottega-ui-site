@@ -28,7 +28,31 @@ function isStringList(value: unknown): value is string[] {
   );
 }
 
-function readRecord(file: string, key: string, name: string): unknown {
+function isScanRecord(
+  record: unknown,
+): record is { scannedCriteria: string[] } {
+  return (
+    typeof record === "object" &&
+    record !== null &&
+    "scannedCriteria" in record &&
+    isStringList(record.scannedCriteria)
+  );
+}
+
+function isKeyboardRecord(
+  record: unknown,
+): record is { keyboardCriteria: Record<string, string[]> } {
+  return (
+    typeof record === "object" &&
+    record !== null &&
+    "keyboardCriteria" in record &&
+    typeof record.keyboardCriteria === "object" &&
+    record.keyboardCriteria !== null &&
+    Object.values(record.keyboardCriteria).every((tests) => isStringList(tests))
+  );
+}
+
+function readRecord(file: string, name: string): unknown {
   const path = join(recordsFolder, file);
 
   if (!existsSync(path)) {
@@ -37,11 +61,7 @@ function readRecord(file: string, key: string, name: string): unknown {
     );
   }
 
-  const record: unknown = JSON.parse(readFileSync(path, "utf8"));
-
-  return typeof record === "object" && record !== null && key in record
-    ? Object.entries(record).find(([field]) => field === key)?.[1]
-    : undefined;
+  return JSON.parse(readFileSync(path, "utf8"));
 }
 
 function criterionOf(id: string): Criterion {
@@ -57,21 +77,20 @@ function criterionOf(id: string): Criterion {
 }
 
 export function readAccessibilityRecords(name: string): AccessibilityRecords {
-  const scanned = readRecord(`${name}.json`, "scannedCriteria", name);
-  const keyboard = readRecord(
-    `${name}.keyboard.json`,
-    "keyboardCriteria",
-    name,
-  );
+  const scan = readRecord(`${name}.json`, name);
+  const keyboard = readRecord(`${name}.keyboard.json`, name);
+
+  if (!isScanRecord(scan) || !isKeyboardRecord(keyboard)) {
+    throw new Error(
+      `The accessibility records for ${name} are not in the shape the site reads.`,
+    );
+  }
 
   return {
-    scanned: isStringList(scanned) ? scanned.map((id) => criterionOf(id)) : [],
-    keyboard:
-      typeof keyboard === "object" && keyboard !== null
-        ? Object.entries(keyboard).map(([id, tests]) => ({
-            criterion: criterionOf(id),
-            tests: isStringList(tests) ? tests : [],
-          }))
-        : [],
+    scanned: scan.scannedCriteria.map((id) => criterionOf(id)),
+    keyboard: Object.entries(keyboard.keyboardCriteria).map(([id, tests]) => ({
+      criterion: criterionOf(id),
+      tests,
+    })),
   };
 }

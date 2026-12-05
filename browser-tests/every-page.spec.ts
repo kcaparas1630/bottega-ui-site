@@ -136,6 +136,12 @@ for (const path of familyPages) {
     await expect(
       section.getByRole("heading", { name: "Checked by hand" }),
     ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Screen readers" }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Not yet tested" }),
+    ).toBeVisible();
     await expect(section.getByRole("table").first()).toContainText(
       "Accessibility scan of every state",
     );
@@ -144,6 +150,18 @@ for (const path of familyPages) {
     );
   });
 }
+
+test("a family built without Base UI says it needs a screen-reader pass", async ({
+  page,
+}) => {
+  await page.goto("/docs/stepper");
+
+  await expect(
+    page
+      .getByRole("region", { name: "Accessibility" })
+      .getByText("so it needs a screen-reader pass"),
+  ).toBeVisible();
+});
 
 test("a missing page answers 404 in the house look", async ({ page }) => {
   const response = await page.goto("/no-such-page");
