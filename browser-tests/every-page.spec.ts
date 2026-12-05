@@ -56,6 +56,23 @@ for (const path of pages) {
   });
 }
 
+for (const path of pages) {
+  test(`${path} describes itself to link previews`, async ({ page }) => {
+    await page.goto(path);
+    const content = (selector: string) =>
+      page.locator(`head ${selector}`).getAttribute("content");
+    const title = await content('meta[property="og:title"]');
+    const address = await content('meta[property="og:url"]');
+
+    expect(title).toBeTruthy();
+    expect(await content('meta[property="og:description"]')).toBeTruthy();
+    expect(await content('meta[property="og:site_name"]')).toBe("bottega-ui");
+    expect(new URL(address ?? "").pathname).toBe(path);
+    expect(await content('meta[name="twitter:card"]')).toBe("summary");
+    expect(await content('meta[name="twitter:title"]')).toBe(title);
+  });
+}
+
 test("a missing page answers 404 in the house look", async ({ page }) => {
   const response = await page.goto("/no-such-page");
 
