@@ -216,7 +216,7 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 
 ## Layout
 
-Full-bleed bands stacked vertically: ink stage, stone problem, ink promises, stone upgrade, one yellow drench for the receipts, stone limits, ink close and footer. No cards in a grid; sections are wide single columns or two-column splits.
+Full-bleed bands stacked vertically: ink stage, ink promises, stone upgrade, one yellow drench for the receipts, stone limits, ink close and footer. No cards in a grid; sections are wide single columns or two-column splits.
 
 Two gutters. The **stage gutter** (24px, 56px from md) aligns the top bar, the hero and the product window. The **reading gutter** (36px, 88px from md) indents the selling sections, the close and the footer, so copy sits inside the frame the stage draws.
 
