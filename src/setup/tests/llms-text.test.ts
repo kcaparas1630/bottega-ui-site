@@ -4,7 +4,7 @@ const text = llmsText("https://example.com");
 
 test("names the package, says what it is and where plain text lives", () => {
   expect(
-    text.startsWith("# bottega-ui\n\n> A small set of React components"),
+    text.startsWith("# bottega-ui\n\n> React components for Tailwind CSS v4."),
   ).toBe(true);
   expect(text).toContain("add .md to its address");
 });
