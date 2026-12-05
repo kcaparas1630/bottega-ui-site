@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
@@ -23,6 +23,10 @@ const pages = [
 ];
 
 const familyPages = pages.filter((path) => path.startsWith("/docs/"));
+
+function headContent(page: Page, selector: string) {
+  return page.locator(`head ${selector}`).getAttribute("content");
+}
 
 type AxeResults = { violations: { id: string }[] };
 
@@ -81,18 +85,21 @@ for (const path of pages) {
   }) => {
     await page.goto(path);
 
-    const content = (selector: string) =>
-      page.locator(`head ${selector}`).getAttribute("content");
-
-    const title = await content('meta[property="og:title"]');
-    const address = new URL((await content('meta[property="og:url"]')) ?? "");
+    const title = await headContent(page, 'meta[property="og:title"]');
+    const address = new URL(
+      (await headContent(page, 'meta[property="og:url"]')) ?? "",
+    );
 
     expect(title).toBeTruthy();
-    expect(await content('meta[property="og:description"]')).toBeTruthy();
-    expect(await content('meta[property="og:site_name"]')).toBe("bottega-ui");
+    expect(
+      await headContent(page, 'meta[property="og:description"]'),
+    ).toBeTruthy();
+    expect(await headContent(page, 'meta[property="og:site_name"]')).toBe(
+      "bottega-ui",
+    );
     expect(address.origin).toBe(new URL(baseURL ?? "").origin);
     expect(address.pathname).toBe(path);
-    expect(await content('meta[name="twitter:title"]')).toBe(title);
+    expect(await headContent(page, 'meta[name="twitter:title"]')).toBe(title);
   });
 }
 
@@ -103,19 +110,22 @@ for (const path of ["/", ...familyPages]) {
   }) => {
     await page.goto(path);
 
-    const content = (selector: string) =>
-      page.locator(`head ${selector}`).getAttribute("content");
-
     const image = await request.get(
-      (await content('meta[property="og:image"]')) ?? "",
+      (await headContent(page, 'meta[property="og:image"]')) ?? "",
     );
 
     expect(image.status()).toBe(200);
     expect(image.headers()["content-type"]).toBe("image/png");
-    expect(await content('meta[property="og:image:width"]')).toBe("1200");
-    expect(await content('meta[property="og:image:height"]')).toBe("630");
-    expect(await content('meta[property="og:image:alt"]')).toBeTruthy();
-    expect(await content('meta[name="twitter:card"]')).toBe(
+    expect(await headContent(page, 'meta[property="og:image:width"]')).toBe(
+      "1200",
+    );
+    expect(await headContent(page, 'meta[property="og:image:height"]')).toBe(
+      "630",
+    );
+    expect(
+      await headContent(page, 'meta[property="og:image:alt"]'),
+    ).toBeTruthy();
+    expect(await headContent(page, 'meta[name="twitter:card"]')).toBe(
       "summary_large_image",
     );
   });

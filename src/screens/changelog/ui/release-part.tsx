@@ -2,8 +2,12 @@ import { groupNotesByFamily } from "../model/group-notes";
 import type { ReleasePart as Part } from "../model/releases";
 import { ReleaseNote } from "./release-note";
 
+export function releaseId(version: string) {
+  return `release-${version}`;
+}
+
 function partId(version: string, heading: string) {
-  return `release-${version}-${heading.toLowerCase().replaceAll(" ", "-")}`;
+  return `${releaseId(version)}-${heading.toLowerCase().replaceAll(" ", "-")}`;
 }
 
 export function ReleasePart({
@@ -17,7 +21,7 @@ export function ReleasePart({
 
   return (
     <section
-      aria-labelledby={`release-${version} ${id}`}
+      aria-labelledby={`${releaseId(version)} ${id}`}
       className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16"
     >
       <h3

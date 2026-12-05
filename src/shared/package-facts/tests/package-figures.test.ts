@@ -1,4 +1,8 @@
-import { readPackageFigures, refuseFactsRecordedForAnotherVersion } from "..";
+import {
+  installedVersion,
+  readPackageFigures,
+  refuseFactsRecordedForAnotherVersion,
+} from "..";
 
 test("reports the figures recorded for the installed version", () => {
   expect(readPackageFigures()).toEqual({
@@ -16,12 +20,12 @@ test("stops the build when facts were recorded for another version", () => {
   expect(() => {
     refuseFactsRecordedForAnotherVersion("0.0.9", "The changelog");
   }).toThrow(
-    "The changelog was recorded for bottega-ui 0.0.9, but 0.1.2 is installed.",
+    `The changelog was recorded for bottega-ui 0.0.9, but ${installedVersion()} is installed.`,
   );
 });
 
 test("lets facts recorded for the installed version through", () => {
   expect(() => {
-    refuseFactsRecordedForAnotherVersion("0.1.2", "The changelog");
+    refuseFactsRecordedForAnotherVersion(installedVersion(), "The changelog");
   }).not.toThrow();
 });
