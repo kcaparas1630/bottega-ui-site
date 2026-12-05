@@ -83,3 +83,15 @@ for (const [width, height] of [
     });
   });
 }
+
+test("no generic-kit form appears outside the hero window", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const outsideHero = page.locator("main > :not(:first-child)");
+
+  for (const app of ["Ledgerly", "Notebase", "Shipwise"]) {
+    await expect(outsideHero.getByText(app, { exact: true })).toHaveCount(0);
+  }
+});
