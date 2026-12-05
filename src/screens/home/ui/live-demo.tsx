@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { useNear } from "@/shared/lazy-load";
 
-const loadDemos = () => import("./promise-demos");
+const loadDemos = () => import("./live-demos");
 
 const demos = {
   states: dynamic(() => loadDemos().then((demo) => demo.StatesDemo), {
@@ -18,7 +18,7 @@ const demos = {
   }),
 };
 
-export function PromiseDemo({
+export function LiveDemo({
   name,
   className,
 }: {

@@ -37,8 +37,8 @@ _Avoid_: Table of contents, TOC
 How the home page's checkout is drawn: default, as a typical kit draws it, or designed, with the package.
 _Avoid_: Theme, mode
 
-**Promise demo**:
-A live component beside one of the home page's three promises, loaded when it scrolls near.
+**Live demo**:
+A live component in the home page's live components window, under a short label, loaded when it scrolls near.
 _Avoid_: Specimen (that is a state on a family page)
 
 **Default example**:

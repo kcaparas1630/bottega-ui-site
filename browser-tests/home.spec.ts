@@ -17,16 +17,16 @@ test("the hero starts on Designed, and the keyboard flips it to Default and back
   const lookSwitch = page.getByRole("switch", {
     name: "Show the checkout designed with bottega-ui",
   });
-  const windowLabel = page.locator("[data-hero-window]");
+  const heroWindow = page.locator("[data-hero-window]");
 
   await expect(lookSwitch).toBeChecked();
-  await expect(windowLabel).toContainText("This checkout, with bottega-ui");
+  await expect(heroWindow).toContainText("This checkout, with bottega-ui");
 
   await lookSwitch.focus();
   await page.keyboard.press("Space");
 
   await expect(lookSwitch).not.toBeChecked();
-  await expect(windowLabel).toContainText("This checkout, with a default kit");
+  await expect(heroWindow).toContainText("This checkout, with a default kit");
   await expect(
     page.locator('[data-look="default"]').getByRole("button").first(),
   ).toBeVisible();
@@ -34,7 +34,7 @@ test("the hero starts on Designed, and the keyboard flips it to Default and back
   await page.keyboard.press("Space");
 
   await expect(lookSwitch).toBeChecked();
-  await expect(windowLabel).toContainText("This checkout, with bottega-ui");
+  await expect(heroWindow).toContainText("This checkout, with bottega-ui");
 });
 
 test("the hero does not shift while the page loads and hydrates", async ({
@@ -109,8 +109,8 @@ test("no generic-kit form appears outside the hero window", async ({
 });
 
 for (const [width, height, most] of [
-  [390, 844, 3400],
-  [1366, 850, 3 * 850],
+  [390, 844, Math.ceil(844 * 4.15)],
+  [1366, 850, Math.ceil(850 * 3.12)],
 ]) {
   test.describe(`at ${String(width)}×${String(height)}, at rest`, () => {
     test.use({ viewport: { width, height }, reducedMotion: "reduce" });

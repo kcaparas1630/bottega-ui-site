@@ -1,6 +1,5 @@
 import { readReceipts } from "../model/receipts";
 import { ReceiptFigure } from "./receipt-figure";
-import { sectionHeading } from "./type-scale";
 
 const testsOnGitHub =
   "https://github.com/kcaparas1630/bottega-ui/tree/main/packages/ui/src/primitives";
@@ -18,7 +17,11 @@ export function ReceiptsSection({
     >
       <div className="grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <div className="grid content-start gap-5">
-          <h2 data-reveal-item id="receipts" className={sectionHeading}>
+          <h2
+            data-reveal-item
+            id="receipts"
+            className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
+          >
             The numbers for version {receipts.version}
           </h2>
           <p data-reveal-item className="text-lg leading-relaxed font-bold">
@@ -41,7 +44,7 @@ export function ReceiptsSection({
               className="grid content-start gap-3 border-t-2 border-sign-ink pt-5"
             >
               <dt className="grid gap-2">
-                <span className="text-[clamp(3rem,5.5vw,5rem)] leading-[0.85] font-extrabold tracking-[-0.04em] tabular-nums">
+                <span className="text-[clamp(4rem,7vw,6rem)] leading-[0.85] font-extrabold tracking-[-0.04em] tabular-nums">
                   <ReceiptFigure figure={row.figure} />
                 </span>
                 <span className="text-lg leading-snug font-extrabold">

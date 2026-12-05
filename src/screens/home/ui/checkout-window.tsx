@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { firstOrder, type Order } from "../model/checkout-order";
 import { useLookSwap } from "../model/use-look-swap";
 import { DesignedCheckout } from "./designed-checkout";
-import { WindowDots } from "./window-dots";
+import { ProductWindow } from "@/shared/ui";
 
 export const loadDefaultCheckout = () => import("./default-checkout");
 
@@ -24,19 +24,15 @@ export function CheckoutWindow({
   useLookSwap(stage, designed ? "designed" : "default");
 
   return (
-    <div
+    <ProductWindow
       data-hero-window
-      className="relative overflow-hidden rounded-[10px] border-2 border-sign-ink bg-panel-white text-sign-ink"
+      className="relative"
+      caption={
+        designed
+          ? "This checkout, with bottega-ui"
+          : "This checkout, with a default kit"
+      }
     >
-      <div className="flex h-10 items-center justify-between border-b-2 border-disabled-fill px-4">
-        <WindowDots />
-        <span className="text-sm font-bold text-timetable-grey">
-          {designed
-            ? "This checkout, with bottega-ui"
-            : "This checkout, with a default kit"}
-        </span>
-      </div>
-
       <div ref={stage} className="grid px-6 py-7 md:px-10 md:py-8">
         <div
           data-look="designed"
@@ -55,6 +51,6 @@ export function CheckoutWindow({
           </div>
         )}
       </div>
-    </div>
+    </ProductWindow>
   );
 }
