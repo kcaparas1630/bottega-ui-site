@@ -14,21 +14,13 @@ export function ReceiptsSection({
     <section
       data-sweep
       aria-labelledby="receipts"
-      className="bg-line-yellow px-9 py-14 md:px-[88px] md:py-16"
+      className="bg-line-yellow px-9 py-12 md:px-[88px] md:py-14"
     >
-      <div className="grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+      <div className="grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <div className="grid content-start gap-5">
           <h2 data-reveal-item id="receipts" className={sectionHeading}>
-            Receipts, not reviews.
+            The numbers for version {receipts.version}
           </h2>
-          <p
-            data-reveal-item
-            className="text-xl leading-relaxed font-medium text-sign-ink/80"
-          >
-            No testimonials, no logos. These are the numbers for version{" "}
-            {receipts.version}, from the package&apos;s own checks, and anyone
-            can run them.
-          </p>
           <p data-reveal-item className="text-lg leading-relaxed font-bold">
             It is installed from npm, so one update brings a fix to every app
             that uses it.
@@ -41,7 +33,7 @@ export function ReceiptsSection({
           </a>
         </div>
 
-        <dl className="grid grid-cols-2 gap-x-5 gap-y-8 lg:gap-x-8">
+        <dl className="grid grid-cols-2 gap-x-5 gap-y-6 lg:gap-x-8">
           {receipts.rows.map((row) => (
             <div
               data-reveal-item

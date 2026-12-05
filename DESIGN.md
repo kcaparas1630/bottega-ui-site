@@ -220,7 +220,7 @@ Full-bleed bands stacked vertically: the ink stage with the product window on th
 
 Two gutters. The **stage gutter** (24px, 56px from md) aligns the top bar, the hero and the product window. The **reading gutter** (36px, 88px from md) indents the selling sections, the close and the footer, so copy sits inside the frame the stage draws.
 
-The home page is short on purpose: 56px to 80px of vertical padding per band, so the whole page fits in about three to four phone screens. Reading copy is held to about 34rem to 44rem.
+The home page is short on purpose: 48px to 64px of vertical padding per band, so the whole page fits in about three to four phone screens. Reading copy is held to about 34rem to 44rem.
 
 The hero is a two-column grid from lg: claim, subline, description and actions on the left; the Switch spanning both rows on the right, vertically centred. Below lg the Switch stacks under the claim at nearly full width. The promises alternate text and demo sides from lg.
 

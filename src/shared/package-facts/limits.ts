@@ -1,16 +1,15 @@
 export const limits = [
   {
     title: "No dark theme yet",
-    detail:
-      "The house language has one theme today; a dark one has not been designed.",
+    detail: "There is one theme. A dark one has not been designed.",
   },
   {
     title: "No dialog, popover or tooltip yet",
     detail:
-      "Overlays and navigation come in the next release: dialog, popover, tooltip, tabs, menu and more.",
+      "Dialog, popover, tooltip, tabs, menu and the other overlay and navigation components are planned for the next release.",
   },
   {
     title: "React and Tailwind CSS v4 only",
-    detail: "It assumes both and nothing more about your app.",
+    detail: "Your app needs both. The package assumes nothing else about it.",
   },
 ] as const;

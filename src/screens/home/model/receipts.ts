@@ -8,18 +8,18 @@ export function readReceipts() {
     rows: [
       {
         figure: figures.tests,
-        title: "tests, passing",
-        detail: `Keyboard, focus and every state: ${String(figures.browserTests)} of them driven in a real browser.`,
+        title: "tests passing",
+        detail: `${String(figures.browserTests)} of them in a real browser.`,
       },
       {
         figure: figures.screenshotStates,
-        title: "screenshot states, matching",
+        title: "states matched by screenshot",
         detail: "Compared pixel for pixel on every change.",
       },
       {
         figure: figures.accessibilityViolations,
-        title: "accessibility violations",
-        detail: "axe scans every state of every component, in every test run.",
+        title: "violations found by axe",
+        detail: "It scans every state on every test run.",
       },
       {
         figure: figures.components,

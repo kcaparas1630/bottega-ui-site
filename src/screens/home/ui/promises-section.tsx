@@ -4,7 +4,7 @@ import { WindowDots } from "./window-dots";
 
 export function PromisesSection() {
   return (
-    <section className="bg-sign-ink px-9 py-14 md:px-[88px] md:py-16">
+    <section className="bg-sign-ink px-9 py-12 md:px-[88px] md:py-14">
       <div
         data-reveal-item
         className="overflow-hidden rounded-[10px] border-2 border-sign-ink bg-panel-white text-sign-ink"
@@ -24,7 +24,7 @@ export function PromisesSection() {
           {promises.map(({ heading, demo, slot }) => (
             <article
               key={heading}
-              className="grid w-[84%] shrink-0 snap-start content-start gap-5 border-r-2 border-disabled-fill p-6 last:border-r-0 sm:w-[60%] md:p-8 lg:w-auto"
+              className="grid w-[84%] shrink-0 snap-start content-start gap-5 border-r-2 border-disabled-fill p-6 last:border-r-0 sm:w-[60%] lg:w-auto"
             >
               <h2 className="text-xl leading-tight font-extrabold">
                 {heading}
