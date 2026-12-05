@@ -4,7 +4,7 @@ import { componentCount } from "@/shared/site-map";
 export function ClosingSection() {
   return (
     <section aria-labelledby="close" className="bg-sign-ink text-panel-white">
-      <div className="grid gap-10 px-6 pt-16 pb-14 md:px-14 md:pt-20">
+      <div className="grid gap-10 px-9 pt-16 pb-14 md:px-[88px] md:pt-20">
         <h2
           data-split-lines
           id="close"

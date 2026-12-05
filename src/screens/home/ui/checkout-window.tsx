@@ -5,20 +5,11 @@ import { useRef, useState } from "react";
 import { firstOrder, type Order } from "../model/checkout-order";
 import { useLookSwap } from "../model/use-look-swap";
 import { DesignedCheckout } from "./designed-checkout";
+import { WindowDots } from "./window-dots";
 
 export const loadDefaultCheckout = () => import("./default-checkout");
 
 const DefaultCheckout = dynamic(loadDefaultCheckout, { ssr: false });
-
-function WindowDots() {
-  return (
-    <span className="flex gap-2" aria-hidden="true">
-      <span className="size-3 rounded-full bg-disabled-fill" />
-      <span className="size-3 rounded-full bg-disabled-fill" />
-      <span className="size-3 rounded-full bg-disabled-fill" />
-    </span>
-  );
-}
 
 export function CheckoutWindow({
   designed,

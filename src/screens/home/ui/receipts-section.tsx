@@ -14,7 +14,7 @@ export function ReceiptsSection({
     <section
       data-sweep
       aria-labelledby="receipts"
-      className="bg-line-yellow px-6 py-14 md:px-14 md:py-16"
+      className="bg-line-yellow px-9 py-14 md:px-[88px] md:py-16"
     >
       <div className="grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <div className="grid content-start gap-5">

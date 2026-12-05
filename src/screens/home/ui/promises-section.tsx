@@ -1,35 +1,39 @@
 import { promises } from "../model/home-content";
 import { PromiseDemo } from "./promise-demo";
+import { WindowDots } from "./window-dots";
 
 export function PromisesSection() {
   return (
     <section
       aria-label="Live components"
-      className="bg-sign-ink px-6 py-14 text-panel-white md:px-14 md:py-16"
+      className="bg-sign-ink px-9 py-14 md:px-[88px] md:py-16"
     >
       <div
-        tabIndex={0}
-        aria-label="Swipe for more"
-        className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 pb-3 md:scroll-px-14 focus-visible:focus-ring md:-mx-14 md:px-14 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-10 lg:overflow-visible lg:px-0 lg:pb-0"
+        data-reveal-item
+        className="overflow-hidden rounded-[10px] border-2 border-sign-ink bg-panel-white text-sign-ink"
       >
-        {promises.map(({ heading, body, demo, slot }) => (
-          <article
-            key={heading}
-            data-reveal-item
-            className="grid w-[84%] shrink-0 snap-start content-start gap-5 border-t-2 border-panel-white/25 pt-6 sm:w-[60%] lg:w-auto"
-          >
-            <h2 className="text-2xl leading-tight font-extrabold">{heading}</h2>
-            <p className="text-base leading-relaxed font-medium text-panel-white/70">
-              {body}
-            </p>
-            <div className="rounded-panel bg-panel-white p-6 text-sign-ink">
+        <div className="flex h-10 items-center justify-between border-b-2 border-disabled-fill px-4">
+          <WindowDots />
+          <span className="text-sm font-bold text-timetable-grey">
+            Live bottega-ui components
+          </span>
+        </div>
+        <div className="flex snap-x snap-mandatory overflow-x-auto lg:grid lg:grid-cols-3 lg:overflow-visible">
+          {promises.map(({ heading, demo, slot }) => (
+            <article
+              key={heading}
+              className="grid w-[84%] shrink-0 snap-start content-start gap-5 border-r-2 border-disabled-fill p-6 last:border-r-0 sm:w-[60%] md:p-8 lg:w-auto"
+            >
+              <h2 className="text-xl leading-tight font-extrabold">
+                {heading}
+              </h2>
               <PromiseDemo
                 name={demo}
                 className={`grid content-center ${slot}`}
               />
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

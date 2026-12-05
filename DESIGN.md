@@ -216,11 +216,11 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 
 ## Layout
 
-Full-bleed bands stacked vertically: ink stage, ink promises, stone upgrade, one yellow drench for the receipts, stone limits, ink close and footer. No cards in a grid; sections are wide single columns or two-column splits.
+Full-bleed bands stacked vertically: the ink stage with the product window on the seam, an ink band holding one product window of live components (three columns on wide screens, a snapping swipe row on phones), one yellow drench for the receipts, and the ink close holding the limits, running into the footer. No cards in a grid; sections are wide single columns or two-column splits, and several live components share one product window rather than a panel each.
 
 Two gutters. The **stage gutter** (24px, 56px from md) aligns the top bar, the hero and the product window. The **reading gutter** (36px, 88px from md) indents the selling sections, the close and the footer, so copy sits inside the frame the stage draws.
 
-Sections are generous: 96px to 160px of vertical padding, with the largest gaps (128px to 160px) before a new argument. Reading copy is held to about 34rem to 44rem.
+The home page is short on purpose: 56px to 80px of vertical padding per band, so the whole page fits in about three to four phone screens. Reading copy is held to about 34rem to 44rem.
 
 The hero is a two-column grid from lg: claim, subline, description and actions on the left; the Switch spanning both rows on the right, vertically centred. Below lg the Switch stacks under the claim at nearly full width. The promises alternate text and demo sides from lg.
 
