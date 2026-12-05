@@ -6,6 +6,7 @@ Read these before writing code. They are the only prose in this repo; everything
 - [PRODUCT.md](PRODUCT.md): who the site is for and what it must keep true.
 - [DESIGN.md](DESIGN.md): the site's design language. Impeccable owns it and `.impeccable/`; run Impeccable for any change to how the site looks or moves.
 - [docs/adr/](docs/adr/): decisions already made and what was rejected. Do not work against one; propose a new one.
+- [docs/principles/catalogue-site.md](docs/principles/catalogue-site.md): rules a reviewer checks. Read it before adding or changing anything under `app/` or `src/`.
 
 ## Commands
 
