@@ -22,6 +22,8 @@ const pages = [
   "/changelog",
 ];
 
+const familyPages = pages.filter((path) => path.startsWith("/docs/"));
+
 type AxeResults = { violations: { id: string }[] };
 
 declare global {
@@ -74,8 +76,32 @@ for (const path of pages) {
     expect(await content('meta[property="og:site_name"]')).toBe("bottega-ui");
     expect(address.origin).toBe(new URL(baseURL ?? "").origin);
     expect(address.pathname).toBe(path);
-    expect(await content('meta[name="twitter:card"]')).toBe("summary");
     expect(await content('meta[name="twitter:title"]')).toBe(title);
+  });
+}
+
+for (const path of ["/", ...familyPages]) {
+  test(`${path} shows its social card in link previews`, async ({
+    page,
+    request,
+  }) => {
+    await page.goto(path);
+
+    const content = (selector: string) =>
+      page.locator(`head ${selector}`).getAttribute("content");
+
+    const image = await request.get(
+      (await content('meta[property="og:image"]')) ?? "",
+    );
+
+    expect(image.status()).toBe(200);
+    expect(image.headers()["content-type"]).toBe("image/png");
+    expect(await content('meta[property="og:image:width"]')).toBe("1200");
+    expect(await content('meta[property="og:image:height"]')).toBe("630");
+    expect(await content('meta[property="og:image:alt"]')).toBeTruthy();
+    expect(await content('meta[name="twitter:card"]')).toBe(
+      "summary_large_image",
+    );
   });
 }
 
@@ -86,8 +112,16 @@ test("a missing page answers 404 in the house look", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "This page is off the line.",
   );
-  await expect(page.locator('head meta[property^="og:"]')).toHaveCount(0);
-  await expect(page.locator('head meta[name^="twitter:"]')).toHaveCount(0);
+  await expect(page.locator('head meta[property="og:url"]')).toHaveCount(0);
+  await expect(page.locator('head meta[property="og:image"]')).toHaveCount(0);
+  await expect(page.locator('head meta[property="og:title"]')).toHaveAttribute(
+    "content",
+    "Page not found · bottega-ui",
+  );
+  await expect(page.locator('head meta[name="twitter:card"]')).toHaveAttribute(
+    "content",
+    "summary",
+  );
 });
 
 const documentationPages = pages.filter((path) => path.startsWith("/docs"));

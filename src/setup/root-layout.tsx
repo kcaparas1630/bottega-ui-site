@@ -13,6 +13,7 @@ export const rootMetadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     path: "/",
+    hasSocialCard: true,
   }),
 };
 
