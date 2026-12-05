@@ -4,10 +4,7 @@ import { WindowDots } from "./window-dots";
 
 export function PromisesSection() {
   return (
-    <section
-      aria-label="Live components"
-      className="bg-sign-ink px-9 py-14 md:px-[88px] md:py-16"
-    >
+    <section className="bg-sign-ink px-9 py-14 md:px-[88px] md:py-16">
       <div
         data-reveal-item
         className="overflow-hidden rounded-[10px] border-2 border-sign-ink bg-panel-white text-sign-ink"
@@ -18,7 +15,12 @@ export function PromisesSection() {
             Live bottega-ui components
           </span>
         </div>
-        <div className="flex snap-x snap-mandatory overflow-x-auto lg:grid lg:grid-cols-3 lg:overflow-visible">
+        <div
+          role="region"
+          aria-label="Live components"
+          tabIndex={0}
+          className="flex snap-x snap-mandatory overflow-x-auto focus-visible:focus-ring lg:grid lg:grid-cols-3 lg:overflow-visible"
+        >
           {promises.map(({ heading, demo, slot }) => (
             <article
               key={heading}
