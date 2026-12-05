@@ -165,7 +165,7 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 
 - **Sign Ink**: the stage. Top bar, hero, close and footer grounds; all text on light grounds; every border on light grounds.
 - **Stone Ground**: the page ground for reading sections.
-- **Panel White**: demo panels, the product window, the sticker, and primary text on ink.
+- **Panel White**: the product window, the sticker, and primary text on ink.
 - **Timetable Grey**: lead and body copy on stone; the product window's caption; the sticker's second line.
 - **Ahead Grey**: the giant Switch's line when off.
 - **Disabled Fill**: the product window's chrome rule and its three window dots.
@@ -194,6 +194,7 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 - **Display Billboard** (800, clamp(3.5rem, 7.4vw, 6rem), 0.88): the hero claim, once per page, on one line from desktop widths. 6rem is the ceiling, so the claim stays a headline rather than a picture of one.
 - **Display Close** (800, clamp(3rem, 6.5vw, 5.5rem), 0.9): the closing question on ink.
 - **Headline** (800, clamp(2.5rem, 5vw, 4.5rem), 0.92): section headlines, a clear step below the claim.
+- **Display Numeral** (800, clamp(4rem, 7vw, 6rem), 0.85, tabular figures): the receipt figures on the yellow drench.
 - **Subline** (700, clamp(1.375rem, 2.2vw, 1.875rem)): the tagline's second line, white at 70%.
 - **Title** (800, 1.5rem, -0.02em): step and item titles.
 - **Lead** (500, 1.25rem, 1.625): a section's one explanatory paragraph, max about 38rem.
@@ -211,9 +212,9 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 
 Full-bleed bands stacked vertically: the ink stage with the product window on the seam, a stone band holding one product window of live components (three columns on wide screens, a snapping swipe row on phones), one yellow drench for the receipts, and the ink close holding the limits, running into the footer. No cards in a grid; sections are wide single columns or two-column splits, and several live components share one product window rather than a panel each.
 
-Two gutters. The **stage gutter** (24px, 56px from md) aligns the top bar, the hero and the product window. The **reading gutter** (36px, 88px from md) indents the selling sections, the close and the footer, so copy sits inside the frame the stage draws.
+Two gutters. The **stage gutter** (24px, 56px from md) aligns the top bar, the hero and the product windows, including the live components window, so the two windows on the page share their edges. The **reading gutter** (36px, 88px from md) indents the selling sections, the close and the footer, so copy sits inside the frame the stage draws.
 
-The home page is short on purpose: 48px to 64px of vertical padding per band, so the whole page fits in about three to four phone screens. Reading copy is held to about 34rem to 44rem.
+The home page is short on purpose: 48px to 64px of vertical padding per band, so the whole page fits in about four phone screens and three desktop screens. Reading copy is held to about 34rem to 44rem.
 
 The hero is a two-column grid from lg: claim, subline, description and actions on the left; the Switch spanning both rows on the right, vertically centred. Below lg the Switch stacks under the claim at nearly full width.
 
@@ -269,7 +270,7 @@ A white frame with a 2px ink border and 10px corners, a 40px chrome row with thr
 
 ### Live components window
 
-The product window's frame and chrome row, on Stone Ground, holding the home page's live demos: three columns divided by 2px Disabled Fill rules on wide screens, a row that snaps to each demo on phones, each demo under a short label.
+The product window's frame and chrome row, on Stone Ground, holding the home page's live demos: three columns divided by 2px Disabled Fill rules on wide screens, a row that snaps to each demo on phones, each demo under a short label with 24px of padding.
 
 ### Step rule
 

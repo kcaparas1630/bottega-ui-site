@@ -15,7 +15,11 @@ export function SwitchHero({ version }: { version: string }) {
       setDefaultLoaded(true);
     });
 
-  useLoadWhenIdle(() => void loadDefault());
+  const loadDefaultInBackground = () => {
+    void loadDefault();
+  };
+
+  useLoadWhenIdle(loadDefaultInBackground);
 
   const flip = (toDesigned: boolean) => {
     if (toDesigned || defaultLoaded) {
@@ -62,7 +66,7 @@ export function SwitchHero({ version }: { version: string }) {
             version={version}
             designed={designed}
             onFlip={flip}
-            onInterest={() => void loadDefault()}
+            onInterest={loadDefaultInBackground}
           />
         </div>
       </section>

@@ -109,8 +109,8 @@ test("no generic-kit form appears outside the hero window", async ({
 });
 
 for (const [width, height, most] of [
-  [390, 844, 3500],
-  [1366, 850, 2650],
+  [390, 844, Math.ceil(844 * 4.15)],
+  [1366, 850, Math.ceil(850 * 3.12)],
 ]) {
   test.describe(`at ${String(width)}×${String(height)}, at rest`, () => {
     test.use({ viewport: { width, height }, reducedMotion: "reduce" });

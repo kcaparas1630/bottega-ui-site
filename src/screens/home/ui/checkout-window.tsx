@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { firstOrder, type Order } from "../model/checkout-order";
 import { useLookSwap } from "../model/use-look-swap";
 import { DesignedCheckout } from "./designed-checkout";
-import { ProductWindow } from "./product-window";
+import { ProductWindow } from "@/shared/ui";
 
 export const loadDefaultCheckout = () => import("./default-checkout");
 

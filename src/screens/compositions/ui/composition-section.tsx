@@ -1,18 +1,6 @@
 import { type Composition, compositionsSource } from "../model/compositions";
+import { ProductWindow } from "@/shared/ui";
 import { CompositionSlot } from "./composition-slot";
-
-function WindowBar({ caption }: { caption: string }) {
-  return (
-    <div className="flex h-10 items-center justify-between border-b-2 border-disabled-fill px-4">
-      <span className="flex gap-2" aria-hidden="true">
-        <span className="size-3 rounded-full bg-disabled-fill" />
-        <span className="size-3 rounded-full bg-disabled-fill" />
-        <span className="size-3 rounded-full bg-disabled-fill" />
-      </span>
-      <span className="text-sm font-bold text-timetable-grey">{caption}</span>
-    </div>
-  );
-}
 
 export function CompositionSection({
   composition,
@@ -30,12 +18,11 @@ export function CompositionSection({
         </h2>
       </div>
 
-      <div className="overflow-hidden rounded-[10px] border-2 border-sign-ink bg-panel-white text-sign-ink">
-        <WindowBar caption={composition.caption} />
+      <ProductWindow caption={composition.caption}>
         <div className={`px-6 py-8 md:px-10 md:py-10 ${composition.reserve}`}>
           <CompositionSlot name={composition.name} />
         </div>
-      </div>
+      </ProductWindow>
 
       <div className="md:px-8">
         <div className="grid max-w-[40rem] content-start gap-4 text-lg leading-relaxed font-medium text-timetable-grey">

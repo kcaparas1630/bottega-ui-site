@@ -1,10 +1,10 @@
 import { liveDemos } from "../model/home-content";
 import { LiveDemo } from "./live-demo";
-import { ProductWindow } from "./product-window";
+import { ProductWindow } from "@/shared/ui";
 
 export function LiveComponentsSection() {
   return (
-    <section className="px-6 py-12 md:px-14 md:py-14">
+    <section className="bg-stone-ground px-6 py-12 md:px-14 md:py-14">
       <ProductWindow data-reveal-item caption="Live bottega-ui components">
         <div
           role="region"
