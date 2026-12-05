@@ -1,0 +1,91 @@
+.default-panel {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(
+      ellipse 85% 45% at 50% 0%,
+      rgb(99 102 241 / 0.16),
+      transparent 70%
+    ),
+    linear-gradient(to right, rgb(24 24 27 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(24 24 27 / 0.045) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    44px 44px,
+    44px 44px;
+}
+
+[data-example] {
+  --duration-stagger: 40ms;
+  --duration-quick: 150ms;
+  --duration-medium: 350ms;
+  --duration-very-slow: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --distance-medium: 12px;
+  --blur-medium: 3px;
+}
+
+[data-example][data-armed] [data-piece] {
+  opacity: 0;
+  transform: translateY(var(--distance-medium));
+  filter: blur(var(--blur-medium));
+}
+
+[data-example][data-armed][data-play] [data-piece] {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition:
+    opacity var(--duration-very-slow) var(--ease-smooth-out),
+    transform var(--duration-very-slow) var(--ease-smooth-out),
+    filter var(--duration-very-slow) var(--ease-smooth-out);
+  transition-delay: calc(var(--i, 0) * var(--duration-stagger));
+}
+
+.ex-fill {
+  width: var(--w);
+}
+
+[data-example][data-armed] .ex-fill {
+  width: 0;
+}
+
+[data-example][data-armed][data-play] .ex-fill {
+  width: var(--w);
+  transition: width var(--fill) var(--ease-smooth-out) var(--wait);
+}
+
+.ex-check path {
+  stroke-dasharray: 11;
+}
+
+[data-example][data-armed] .ex-check {
+  border-color: #d4d4d8;
+  background-color: #ffffff;
+}
+
+[data-example][data-armed] .ex-check path {
+  stroke-dashoffset: 11;
+}
+
+[data-example][data-armed][data-play] .ex-check {
+  border-color: #2563eb;
+  background-color: #2563eb;
+  transition:
+    background-color var(--duration-quick) var(--ease-smooth-out) var(--wait),
+    border-color var(--duration-quick) var(--ease-smooth-out) var(--wait);
+}
+
+[data-example][data-armed][data-play] .ex-check path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--duration-medium) var(--ease-smooth-out)
+    var(--wait);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-example] [data-piece],
+  [data-example] .ex-fill,
+  [data-example] .ex-check,
+  [data-example] .ex-check path {
+    transition: none !important;
+  }
+}

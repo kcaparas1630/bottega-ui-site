@@ -1,0 +1,96 @@
+import type { Metadata } from "next";
+
+const familyBySlug = {
+  button: {
+    name: "Button",
+    components: ["Button"],
+    detail: "Quiet, primary and destructive, with a loading state.",
+  },
+  field: {
+    name: "Field",
+    components: ["Field", "TextInput"],
+    detail: "A label, its control, help and an error.",
+  },
+  textarea: {
+    name: "Textarea",
+    components: ["Textarea"],
+    detail: "An answer over several lines, with a character count.",
+  },
+  select: {
+    name: "Select",
+    components: ["Select"],
+    detail: "One option from a fixed list.",
+  },
+  checkbox: {
+    name: "Checkbox",
+    components: ["Checkbox", "CheckboxGroup"],
+    detail: "Including select all and the mixed state.",
+  },
+  "radio-group": {
+    name: "Radio group",
+    components: ["RadioGroup", "Radio"],
+    detail: "One choice, with the arrow keys.",
+  },
+  switch: {
+    name: "Switch",
+    components: ["Switch"],
+    detail: "A setting that takes effect at once.",
+  },
+  stepper: {
+    name: "Stepper",
+    components: ["Stepper"],
+    detail: "Progress through the steps of a task.",
+  },
+  list: {
+    name: "List",
+    components: ["List", "ListRow"],
+    detail: "Rows of information, never cards.",
+  },
+  carousel: {
+    name: "Carousel",
+    components: ["Carousel", "CarouselSlide"],
+    detail: "Slides that scroll and snap, reachable by keyboard.",
+  },
+} as const;
+
+export type FamilySlug = keyof typeof familyBySlug;
+
+export type Family = (typeof familyBySlug)[FamilySlug] & { slug: FamilySlug };
+
+function isFamilySlug(name: string): name is FamilySlug {
+  return name in familyBySlug;
+}
+
+export const families: readonly Family[] = Object.keys(familyBySlug)
+  .filter(isFamilySlug)
+  .map((slug) => ({ ...familyBySlug[slug], slug }));
+
+export function familyOf(slug: FamilySlug): Family {
+  return { ...familyBySlug[slug], slug };
+}
+
+export function familyHref(slug: FamilySlug) {
+  return `/docs/${slug}`;
+}
+
+const andList = new Intl.ListFormat("en-GB", { type: "conjunction" });
+
+export function componentsOf(family: Family) {
+  return andList.format(family.components);
+}
+
+export function familyMetadata(slug: FamilySlug): Metadata {
+  const family = familyOf(slug);
+
+  return {
+    title: `${family.name} · bottega-ui`,
+    description: `${componentsOf(family)}: every state, live. ${family.detail}`,
+  };
+}
+
+export const componentCount = families.reduce(
+  (count, family) => count + family.components.length,
+  0,
+);
+
+export const familyCount = families.length;

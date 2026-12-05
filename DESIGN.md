@@ -13,7 +13,7 @@ colors:
   on-ink-secondary: "rgba(255, 255, 255, 0.7)"
   on-ink-link: "rgba(255, 255, 255, 0.75)"
   on-ink-outline: "rgba(255, 255, 255, 0.4)"
-  on-ink-off: "rgba(255, 255, 255, 0.35)"
+  on-ink-off: "rgba(255, 255, 255, 0.6)"
   on-ink-rule: "rgba(255, 255, 255, 0.15)"
   on-yellow-body: "rgba(23, 23, 21, 0.8)"
 typography:
@@ -84,16 +84,16 @@ spacing:
   nav-height: "72px"
   control-height: "48px"
 components:
-  start-building:
+  get-started:
     backgroundColor: "{colors.line-yellow}"
     textColor: "{colors.sign-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     padding: "0 22px"
     height: "48px"
-  start-building-hover:
+  get-started-hover:
     backgroundColor: "{colors.yellow-deep}"
-  start-building-active:
+  get-started-active:
     backgroundColor: "{colors.sign-ink}"
     textColor: "{colors.panel-white}"
   copy-command-stone:
@@ -165,7 +165,7 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 
 ### Primary
 
-- **Line Yellow**: the giant Switch's lit line, the drenched receipts section, and the Start building action. Hover deepens to **Yellow Deep**.
+- **Line Yellow**: the giant Switch's lit line, the drenched receipts section, and the Get started action. Hover deepens to **Yellow Deep**.
 
 ### Neutral
 
@@ -175,7 +175,7 @@ The package palette, used in larger fields: ink and yellow become grounds, not o
 - **Timetable Grey**: lead and body copy on stone; the product window's caption; the sticker's second line.
 - **Ahead Grey**: the giant Switch's line when off.
 - **Disabled Fill**: the product window's chrome rule and its three window dots.
-- **On-ink tones**: secondary copy on ink is white at 70%, links at 75%, outlines at 40%, the unselected Default or Designed word at 35%, and the footer rule at 15%. Body copy on the yellow drench is ink at 80%. Body copy beside the promise demos on ink is white at 70%.
+- **On-ink tones**: secondary copy on ink is white at 70%, links at 75%, outlines at 40%, the unselected Default or Designed word at 60% (80% on hover), and the footer rule at 15%. Body copy on the yellow drench is ink at 80%. Body copy beside the promise demos on ink is white at 70%.
 
 ### Named Rules
 
@@ -228,13 +228,14 @@ The hero is a two-column grid from lg: claim, subline, description and actions o
 
 ## Elevation & Depth
 
-Flat, as the package requires. Depth on the site comes from three devices only: tonal grounds (ink against stone against yellow), 2px ink borders, and the seam the product window crosses. No shadows, no blurs, no gradients.
+Flat, as the package requires. Depth on the site comes from three devices: tonal grounds (ink against stone against yellow), 2px ink borders, and the seam the product window crosses. The one shadow is on the phone's floating menu button. No blurs or gradients outside the quotations listed under Don't.
 
 ### Shadow Vocabulary
 
 - **Sticker keyline** (`box-shadow: 0 0 0 3px #ffffff`): a solid white ring outside the sticker's ink border so it reads cleanly over the yellow line. It is a second border, not elevation.
 - **Focus ring on light** (`0 0 0 3px #ffffff, 0 0 0 6px #171715`): the package's ring, applied to plain links.
 - **Focus ring on ink** (`0 0 0 4px #171715, 0 0 0 8px #ffffff`): the inverted ring for the giant Switch.
+- **Floating menu button** (`0 6px 18px rgb(23 23 21 / 0.3)`): the one true shadow, on the phone's floating menu button, so it reads above whatever content passes under it.
 
 ## Shapes
 
@@ -244,7 +245,7 @@ The package's tight radii throughout: tag 3px, control 4px, panel 6px. The one l
 
 The components themselves are `bottega-ui` and follow the package's DESIGN.md. The site's own pieces:
 
-### Start building (the forward action)
+### Get started (the forward action)
 
 - **Shape:** control radius (4px), 48px tall, 22px side padding, 2px ink border.
 - **Default:** Line Yellow ground, ink label at 700, a stroked arrow that departs 3px on hover.
@@ -258,11 +259,12 @@ The components themselves are `bottega-ui` and follow the package's DESIGN.md. T
 ### Navigation
 
 - **Top bar:** 72px Sign Ink bar; wordmark left at 800, destinations centred at 15px bold in white at 75% rising to full white on hover, GitHub right as a 2px outlined tag.
-- **Mobile:** a `bottega-ui` Button opens a white panel under the bar with 48px rows that turn stone on hover.
+- **Below lg:** the menu is a sheet. On a phone a round ink button floats at the bottom right, steps aside while the page scrolls down, and opens a sheet that rises from the bottom and closes when dragged down. On a tablet a panel icon in the top bar opens a sheet that slides in from the left. The sheet searches every page and groups them by site, docs, components and links that leave the site.
+- **Docs, from lg:** a sticky sidebar lists Getting started and every family; the current page takes the panel-white fill. Family pages carry an outline of their sections, a rail beside them from xl and a fold-out under the title below it, marking the section being read. Each docs page ends with previous and next tiles.
 
 ### The giant Switch (signature)
 
-The package's Switch, scaled from one variable: the line is about a quarter of the viewport wide on desktop (clamp(14rem, 26vw, 24rem)), beside the subline, and 13rem on phones, 0.52 of that tall, with the thumb at 0.44 travelling 0.48. Off is Ahead Grey, on is Line Yellow, with no border on ink. Its thumb travels with the package's own timing. Beneath it, "Default" and "Designed" swap between full white and 35% white, with a one-line hint.
+The package's Switch, scaled from one variable: the line is about a quarter of the viewport wide on desktop (clamp(14rem, 26vw, 24rem)), beside the subline, and 11rem on phones, 0.52 of that tall, with the thumb at 0.44 travelling 0.48. Off is Ahead Grey, on is Line Yellow, with no border on ink. Its thumb stays white and slides at one steady speed (300ms, linear), set firmly because the package speeds transitions up while a switch is pressed and a tap counts as a press. Beneath it, "Default" and "Designed" swap between full white and 60% white, with a one-line hint.
 
 ### The sticker
 
@@ -270,7 +272,7 @@ One per page, on the corner of the hero object: Panel White, 3px ink border, pan
 
 ### The product window
 
-A white frame with a 2px ink border and 10px corners, a 40px chrome row with three Disabled Fill dots and a right-aligned caption naming what is inside, then the content at 40px padding. It holds live components, never a picture of them. Content swaps fade up 8px over the package's arrive timing (260ms, settle curve), instant under reduced motion.
+A white frame with a 2px ink border and 10px corners, a 40px chrome row with three Disabled Fill dots and a right-aligned caption naming what is inside, then the content at 40px padding. It holds live components, never a picture of them. On a flip the outgoing look's pieces rise 32px and fade out in turn, then the incoming look's pieces rise 56px into place, one after another; both looks share one grid cell so the window never changes height. Under reduced motion the looks simply swap.
 
 ### Demo panel
 
@@ -302,4 +304,4 @@ Continues the ink close with no break: a 15% white rule, the wordmark at display
 - **Don't** separate surfaces with shadows, blurs or gradients; use ground, border and seam.
 - **Don't** restyle a `bottega-ui` component to suit the stage beyond scaling it through its class slots, as the hero does with the Switch.
 - **Don't** put a kicker or eyebrow above a headline, or set anything under 14px.
-- **Don't** treat the default checkout's values (Arial, 13px grey labels, a bright blue button, soft drop shadows) as part of this system. They are a deliberate quotation of a generic kit, used only as the foil the Switch flips away from, and in the problem section's three look-alike apps, which quote the same kit.
+- **Don't** treat the default checkout's values (Arial, 13px grey labels, a bright blue button, soft drop shadows) as part of this system. They are a deliberate quotation of a generic kit, used only as the foil the Switch flips away from, and in the problem section's three look-alike apps, which quote the same kit. The About page's default half (the Outfit face, a gradient headline, glass cards on a soft glow over a faint grid) is the same kind of quotation, ended by the line.

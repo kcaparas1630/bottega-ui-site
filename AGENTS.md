@@ -1,3 +1,27 @@
+# bottega-ui site
+
+Read these before writing code. They are the only prose in this repo; everything else is in the code, the tests and the tool configs.
+
+- [GLOSSARY.md](GLOSSARY.md): what the site's words mean. Use them exactly.
+- [PRODUCT.md](PRODUCT.md): who the site is for and what it must keep true.
+- [DESIGN.md](DESIGN.md): the site's design language. Impeccable owns it and `.impeccable/`; run Impeccable for any change to how the site looks or moves.
+- [docs/adr/](docs/adr/): decisions already made and what was rejected. Do not work against one; propose a new one.
+
+## Commands
+
+- `bun install`
+- `bun run dev`
+- `bun run fix`: format and apply lint fixes. Run it before `bun run check`.
+- `bun run check`: everything a pull request must pass: format, lint, types, import boundaries, unit tests and the build.
+- `bun run test`: Vitest. `bunx vitest run <path>` for one file.
+- `bun run test:browser`: every page in a real browser, on a phone and a desktop, with an accessibility scan. It builds and serves the site on port 4340.
+
+## How work moves
+
+- Work comes from a GitHub issue. Plans and specs are never written to files.
+- Agents open pull requests and never merge them.
+- The site uses the package the way a host app does: through `bottega-ui` and its entry points only.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

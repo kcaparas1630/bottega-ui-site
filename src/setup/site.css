@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "bottega-ui/styles.css";
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-stone-ground);
+  color: var(--color-sign-ink);
+  font-family: var(--font-house);
+  scrollbar-color: var(--color-sign-ink) var(--color-stone-ground);
+}
+
+::selection {
+  background: var(--color-line-yellow);
+  color: var(--color-sign-ink);
+}
+
+@layer base {
+  :focus-visible {
+    outline: none;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+}
+
+a:focus-visible {
+  border-radius: var(--radius-control);
+  box-shadow:
+    0 0 0 3px var(--color-panel-white),
+    0 0 0 6px var(--color-sign-ink);
+}
