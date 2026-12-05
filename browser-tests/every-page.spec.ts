@@ -121,6 +121,30 @@ for (const path of ["/", ...familyPages]) {
   });
 }
 
+for (const path of familyPages) {
+  test(`${path} shows what was tested automatically and by hand`, async ({
+    page,
+    request,
+  }) => {
+    await page.goto(path);
+
+    const section = page.getByRole("region", { name: "Accessibility" });
+
+    await expect(
+      section.getByRole("heading", { name: "Tested automatically" }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Checked by hand" }),
+    ).toBeVisible();
+    await expect(section.getByRole("table").first()).toContainText(
+      "Accessibility scan of every state",
+    );
+    expect(await (await request.get(`${path}.md`)).text()).toContain(
+      "## Accessibility",
+    );
+  });
+}
+
 test("a missing page answers 404 in the house look", async ({ page }) => {
   const response = await page.goto("/no-such-page");
 

@@ -87,6 +87,20 @@ test("writes a family page as Markdown, from the same content as the page", () =
       "| --- | --- |",
       "| Space, Enter | Switches it. |",
       "",
+      "## Accessibility",
+      "",
+      "### Tested automatically",
+      "",
+      "| Criterion | Checked by |",
+      "| --- | --- |",
+      "| 1.4.3 Contrast (Minimum) | Accessibility scan of every state |",
+      "| 2.1.1 Keyboard | Keyboard test: a switch is named by its label, and Space or Enter switches it at once |",
+      "| 4.1.2 Name, Role, Value | Accessibility scan of every state |",
+      "",
+      "### Checked by hand",
+      "",
+      "Not yet tested.",
+      "",
     ].join("\n"),
   );
 });
@@ -102,5 +116,20 @@ test("leaves out a note or a keyboard table a family does not have", () => {
   );
 
   expect(markdown).toContain("### Switch\n\n| Name");
-  expect(markdown.endsWith("## Keyboard\n\nNo keys.\n")).toBe(true);
+  expect(markdown).toContain("## Keyboard\n\nNo keys.\n\n## Accessibility");
+});
+
+test("ends with what was tested automatically and by hand", () => {
+  const markdown = familyMarkdown(content, "https://example.com");
+
+  expect(markdown).toContain("## Accessibility");
+  expect(markdown).toContain("### Tested automatically");
+  expect(markdown).toContain(
+    "| 2.1.1 Keyboard | Keyboard test: a switch is named by its label, and Space or Enter switches it at once |",
+  );
+  expect(markdown).toContain(
+    "| 1.4.3 Contrast (Minimum) | Accessibility scan of every state |",
+  );
+  expect(markdown).toContain("### Checked by hand");
+  expect(markdown).toContain("Not yet tested.");
 });

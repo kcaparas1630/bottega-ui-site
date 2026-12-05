@@ -1,5 +1,10 @@
 import { markdownOf, markdownTable } from "@/shared/rich-text";
+import {
+  readAccessibilityRecords,
+  screenReaderChecksOf,
+} from "@/shared/package-facts";
 import { familyHref, familyOf } from "@/shared/site-map";
+import { accessibilityRows, checkedBy } from "./accessibility-rows";
 import type {
   ComponentProperties,
   FamilyContent,
@@ -27,6 +32,36 @@ function keyboardMarkdown(rows: readonly KeyRow[], origin: string) {
   );
 }
 
+function accessibilityMarkdown(slug: string) {
+  const rows = accessibilityRows(readAccessibilityRecords(slug));
+  const checks = screenReaderChecksOf(slug);
+
+  return [
+    "## Accessibility",
+    "### Tested automatically",
+    markdownTable(
+      ["Criterion", "Checked by"],
+      rows.map((row) => [
+        `${row.criterion.id} ${row.criterion.name}`,
+        checkedBy(row).join("; "),
+      ]),
+    ),
+    "### Checked by hand",
+    checks.length === 0
+      ? "Not yet tested."
+      : markdownTable(
+          ["Screen reader", "Browser", "Date", "Version", "Outcome"],
+          checks.map((check) => [
+            check.screenReader,
+            check.browser,
+            check.date,
+            check.version,
+            check.outcome,
+          ]),
+        ),
+  ];
+}
+
 export function familyMarkdown(content: FamilyContent, origin: string) {
   const { usage, keyboard } = content;
   const href = familyHref(content.slug);
@@ -45,6 +80,7 @@ export function familyMarkdown(content: FamilyContent, origin: string) {
     "## Keyboard",
     markdownOf(keyboard.prose, origin),
     keyboard.rows ? keyboardMarkdown(keyboard.rows, origin) : "",
+    ...accessibilityMarkdown(content.slug),
   ];
 
   return `${blocks.filter((block) => block !== "").join("\n\n")}\n`;

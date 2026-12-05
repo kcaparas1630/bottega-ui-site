@@ -17,6 +17,30 @@ export type Release = { version: string; parts: readonly ReleasePart[] };
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.2",
+    parts: [
+      {
+        heading: "Patch changes",
+        notes: [
+          {
+            commit: "db054dc",
+            family: everythingElse,
+            summary:
+              "Ship each family's scan record, the WCAG criteria its accessibility scan covers, as `dist/accessibility/<name>.json`, named after its test file.",
+            details: [],
+          },
+          {
+            commit: "b12a00c",
+            family: everythingElse,
+            summary:
+              "Ship each family's keyboard record beside its scan record: the WCAG criteria its keyboard tests check, with the tests that check each one, as `dist/accessibility/<name>.keyboard.json`.",
+            details: [],
+          },
+        ],
+      },
+    ],
+  },
+  {
     version: "0.1.1",
     parts: [
       {
