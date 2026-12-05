@@ -56,6 +56,17 @@ for (const path of pages) {
   });
 }
 
+for (const path of pages) {
+  test(`${path} says accessibility is tested, never proven`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const text = await page.locator("body").textContent();
+
+    expect(text?.toLowerCase()).not.toContain("proven");
+  });
+}
+
 test("a missing page answers 404 in the house look", async ({ page }) => {
   const response = await page.goto("/no-such-page");
 
