@@ -6,8 +6,8 @@ import {
 
 test("reports the figures recorded for the installed version", () => {
   expect(readPackageFigures()).toEqual({
-    version: "0.3.0",
-    tests: 606,
+    version: "0.4.0",
+    tests: 617,
     browserTests: 372,
     screenshotStates: 230,
     accessibilityViolations: 0,
