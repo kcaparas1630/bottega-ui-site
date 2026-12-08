@@ -12,7 +12,7 @@ export function PageSection({
   return (
     <section
       aria-labelledby={id}
-      className="grid gap-6 border-t-2 border-sign-ink pt-8"
+      className="grid grid-cols-[minmax(0,1fr)] gap-6 border-t-2 border-sign-ink pt-8"
     >
       <h2
         id={id}
