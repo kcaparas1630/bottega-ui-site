@@ -4,7 +4,7 @@ import { Button } from "bottega-ui";
 import { useState } from "react";
 import { useDialog } from "@/shared/ui";
 import {
-  type ColourToken,
+  type ColourField,
   houseSettings,
   type Settings,
 } from "../model/settings";
@@ -56,10 +56,10 @@ export function TokenEditor() {
     setSettings((now) => ({ ...now, ...update }));
   };
 
-  const changeColour = (token: ColourToken, value: string) => {
+  const changeColour = (field: ColourField, value: string) => {
     setSettings((now) => ({
       ...now,
-      colours: { ...now.colours, [token]: value },
+      colours: { ...now.colours, [field]: value },
     }));
   };
 
@@ -130,7 +130,7 @@ export function TokenEditor() {
           {controlTab === "colours" && (
             <ColourControls
               key={resets}
-              colours={settings.colours}
+              settings={settings}
               onChange={changeColour}
             />
           )}
@@ -144,10 +144,10 @@ export function TokenEditor() {
           )}
           {controlTab === "other" && (
             <CornerAndMotionControls
-              corner={settings.corner}
+              radius={settings.radius}
               motion={settings.motion}
-              onCornerChange={(corner) => {
-                change({ corner });
+              onRadiusChange={(radius) => {
+                change({ radius });
               }}
               onMotionChange={(motion) => {
                 change({ motion });

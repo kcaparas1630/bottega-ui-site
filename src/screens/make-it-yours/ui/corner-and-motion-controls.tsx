@@ -2,44 +2,48 @@
 
 import { Radio, RadioGroup } from "bottega-ui";
 import {
-  type Corner,
-  cornerOf,
-  corners,
   type Motion,
   motionOf,
   motions,
+  type Radius,
+  radii,
+  radiusOf,
 } from "../model/settings";
 
 export function CornerAndMotionControls({
-  corner,
+  radius,
   motion,
-  onCornerChange,
+  onRadiusChange,
   onMotionChange,
 }: {
-  corner: Corner;
+  radius: Radius;
   motion: Motion;
-  onCornerChange: (corner: Corner) => void;
+  onRadiusChange: (radius: Radius) => void;
   onMotionChange: (motion: Motion) => void;
 }) {
   return (
     <div className="grid gap-8 pt-5">
       <RadioGroup
         legend="Corners"
-        help="Buttons, inputs, checkboxes. Round parts stay round."
-        value={corner}
+        help="border.radius: buttons, inputs and checkboxes, with panels and tags in step. Round parts stay round."
+        value={String(radius)}
         onValueChange={(value) => {
-          const chosen = cornerOf(value);
+          const chosen = radiusOf(value);
 
-          if (chosen) onCornerChange(chosen.value);
+          if (chosen) onRadiusChange(chosen.value);
         }}
       >
-        {corners.map((each) => (
-          <Radio key={each.value} value={each.value} label={each.label} />
+        {radii.map((each) => (
+          <Radio
+            key={each.value}
+            value={String(each.value)}
+            label={each.label}
+          />
         ))}
       </RadioGroup>
       <RadioGroup
         legend="Motion"
-        help="If your system asks for reduced motion, the components already keep still."
+        help="motion: whichever is chosen, if your system asks for reduced motion the components already keep still."
         value={motion}
         onValueChange={(value) => {
           const chosen = motionOf(value);
