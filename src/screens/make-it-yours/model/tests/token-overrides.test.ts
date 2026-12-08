@@ -93,12 +93,25 @@ test("the preview takes the same variables as the copied CSS", () => {
 test("the house colours all pass, and pale text fails on every background", () => {
   const house = contrastChecks(houseSettings);
 
-  expect(Object.values(house).every((verdict) => verdict.passes)).toBe(true);
+  expect(house.labelOnPrimary.passes).toBe(true);
+  expect(house.labelOnError.passes).toBe(true);
+  for (const check of [
+    house.text,
+    house.mutedText,
+    house.border,
+    house.error,
+  ]) {
+    expect(check.panel.passes && check.page.passes).toBe(true);
+  }
 
   const pale = contrastChecks(withColour("text.colour", "#dddddd"));
 
-  expect(pale.textOnPanel).toEqual({ ratio: "1.3:1", passes: false });
-  expect(pale.textOnPage.passes).toBe(false);
+  expect(pale.text.panel).toEqual({
+    ratio: "1.3:1",
+    passes: false,
+    minimum: "4.5:1",
+  });
+  expect(pale.text.page.passes).toBe(false);
 });
 
 test("checks the label the package puts on the primary fill", () => {
@@ -107,8 +120,22 @@ test("checks the label the package puts on the primary fill", () => {
   expect(checks.labelOnPrimary.passes).toBe(false);
 });
 
-test("checks muted text on the panel", () => {
-  const checks = contrastChecks(withColour("text.mutedColour", "#bbbbbb"));
+test("checks muted text on both backgrounds", () => {
+  const checks = contrastChecks(withColour("text.mutedColour", "#8a8a84"));
 
-  expect(checks.mutedOnPanel.passes).toBe(false);
+  expect(checks.mutedText.panel.passes).toBe(false);
+  expect(checks.mutedText.page.passes).toBe(false);
+});
+
+test("holds a border to the 3:1 a graphic needs, not the 4.5:1 of text", () => {
+  const checks = contrastChecks(withColour("border.colour", "#8c8c8c"));
+
+  expect(checks.border.panel).toMatchObject({ passes: true, minimum: "3:1" });
+  expect(checks.border.page.passes).toBe(false);
+});
+
+test("checks the error colour as text on both backgrounds", () => {
+  const checks = contrastChecks(withColour("colours.error", "#ff6b6b"));
+
+  expect(checks.error.panel.passes).toBe(false);
 });

@@ -43,7 +43,7 @@ export function CornerAndMotionControls({
       </RadioGroup>
       <RadioGroup
         legend="Motion"
-        help="motion: whichever is chosen, if your system asks for reduced motion the components already keep still."
+        help="motion: how far and how fast the components move. If your system asks for less motion, they keep still whichever you pick."
         value={motion}
         onValueChange={(value) => {
           const chosen = motionOf(value);

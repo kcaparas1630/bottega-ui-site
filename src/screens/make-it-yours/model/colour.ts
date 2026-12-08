@@ -45,12 +45,17 @@ function contrast(one: string, two: string) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-export function contrastVerdict(foreground: string, background: string) {
+export function contrastVerdict(
+  foreground: string,
+  background: string,
+  minimum = textContrastMinimum,
+) {
   const value = contrast(foreground, background);
 
   return {
     ratio: `${(Math.floor(value * 10) / 10).toFixed(1)}:1`,
-    passes: value >= textContrastMinimum,
+    passes: value >= minimum,
+    minimum: `${String(minimum)}:1`,
   };
 }
 

@@ -16,9 +16,11 @@ test("writes contrast rounded down and says whether text passes", () => {
   expect(contrastVerdict("#000000", "#ffffff")).toEqual({
     ratio: "21.0:1",
     passes: true,
+    minimum: "4.5:1",
   });
   expect(contrastVerdict("#777777", "#ffffff")).toEqual({
     ratio: "4.4:1",
     passes: false,
+    minimum: "4.5:1",
   });
 });
