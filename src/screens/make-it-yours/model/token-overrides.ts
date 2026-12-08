@@ -277,41 +277,50 @@ function fixElsewhere(
   return undefined;
 }
 
+function ownFix(
+  settings: Settings,
+  field: ColourField,
+  fixes: ReadonlyMap<ColourField, Nearest>,
+) {
+  const nearest =
+    fixes.get(field) ??
+    nearestReadable(
+      settings,
+      field,
+      (result) => !refusedFields(result).has(field),
+    );
+
+  if (!nearest) return undefined;
+
+  return {
+    under: true,
+    text: `Text is hard to read with this colour. Try ${nearest.colour}, the nearest ${nearest.word} colour that reads.`,
+    suggestion: {
+      field,
+      colour: nearest.colour,
+      action: `Use ${nearest.colour}`,
+    },
+  };
+}
+
 function refusedNote(
   settings: Settings,
   field: string,
   fixes: ReadonlyMap<ColourField, Nearest>,
 ): ColourNote {
   const named = isColourField(field) ? field : undefined;
-  const nearest = named
-    ? (fixes.get(named) ??
-      nearestReadable(
-        settings,
-        named,
-        (result) => !refusedFields(result).has(named),
-      ))
-    : undefined;
-  const own =
-    named && nearest
-      ? {
-          under: true,
-          text: `Text is hard to read with this colour. Try ${nearest.colour}, the nearest ${nearest.word} colour that reads.`,
-          suggestion: {
-            field: named,
-            colour: nearest.colour,
-            action: `Use ${nearest.colour}`,
-          },
-        }
-      : undefined;
   const changedHere = named ? isChanged(settings, named) : false;
-  const other = changedHere ? undefined : fixElsewhere(settings, field, fixes);
+  const fallback = {
+    under: true,
+    text: "Text is hard to read with this colour. Reset puts back colours that read.",
+  };
+
+  if (changedHere && named) return ownFix(settings, named, fixes) ?? fallback;
 
   return (
-    other ??
-    own ?? {
-      under: true,
-      text: "Text is hard to read with this colour. Reset puts back colours that read.",
-    }
+    fixElsewhere(settings, field, fixes) ??
+    (named ? ownFix(settings, named, fixes) : undefined) ??
+    fallback
   );
 }
 

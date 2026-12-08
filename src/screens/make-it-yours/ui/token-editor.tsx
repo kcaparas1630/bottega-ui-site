@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "bottega-ui";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useDialog } from "@/shared/ui";
 import {
   type ColourField,
@@ -25,9 +25,32 @@ import { CornerAndMotionControls } from "./corner-and-motion-controls";
 import { Tabs } from "./tabs";
 import { TypeControls } from "./type-controls";
 
-function refusedMessage(summary: RefusalSummary, onColours: boolean) {
+const settleDelay = 150;
+
+function useSettled<Value>(value: Value) {
+  const [settled, setSettled] = useState(value);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setSettled(value);
+    }, settleDelay);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [value]);
+
+  return settled;
+}
+
+function refusedMessage(
+  summary: RefusalSummary | undefined,
+  onColours: boolean,
+) {
   const opening =
     "Some text would be hard to read with these colours, so the preview keeps your last readable colours.";
+
+  if (!summary) return opening;
 
   if (summary.oneFix) return `${opening} One change fixes all of it.`;
 
@@ -72,8 +95,9 @@ export function TokenEditor() {
   const codeDialog = useDialog();
   const result: ThemeResult = themeResult(settings);
   const refused = !result.accepted;
-  const notes = colourNotes(settings);
-  const summary = refusalSummary(notes);
+  const noteSettings = useSettled(settings);
+  const notes = useMemo(() => colourNotes(noteSettings), [noteSettings]);
+  const summary = noteSettings === settings ? refusalSummary(notes) : undefined;
   const changed = refused || shown.length > 0;
 
   const apply = (next: Settings) => {
@@ -170,7 +194,7 @@ export function TokenEditor() {
             >
               {refused && refusedMessage(summary, controlTab === "colours")}
             </p>
-            {refused && summary.oneFix && (
+            {refused && summary?.oneFix && (
               <Button
                 onClick={() => {
                   if (summary.oneFix) {
