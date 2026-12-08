@@ -196,13 +196,24 @@ export function KeysDemo() {
         setPressed(null);
       }}
     >
-      <KeyboardDemo />
-      <div aria-hidden="true" className="flex flex-wrap gap-2.5">
+      <div className="proto-keys-field">
+        <KeyboardDemo />
+      </div>
+      <div aria-hidden="true" className="proto-keys-row flex flex-wrap gap-2.5">
         {keys.map(({ key, cap }) => (
           <span
             key={key}
             data-down={pressed === key ? "" : undefined}
             className="proto-keycap"
+            onPointerDown={() => {
+              setPressed(key);
+            }}
+            onPointerUp={() => {
+              setPressed(null);
+            }}
+            onPointerLeave={() => {
+              setPressed(null);
+            }}
           >
             {cap}
           </span>
@@ -243,5 +254,60 @@ export function ErrorDemo() {
         Check it
       </Button>
     </form>
+  );
+}
+
+// PROTOTYPE round 2: each state named by the checkbox that is in it.
+const stateValues = ["checked", "unchecked", "disabled"];
+
+export function StateNamesDemo() {
+  return (
+    <CheckboxGroup
+      legend="Press them."
+      allValues={stateValues}
+      defaultValue={["checked"]}
+    >
+      <Checkbox selectsAll label="Mixed" />
+      <Checkbox value="checked" label="Checked" />
+      <Checkbox value="unchecked" label="Unchecked" />
+      <Checkbox value="disabled" label="Disabled" disabled />
+    </CheckboxGroup>
+  );
+}
+
+// PROTOTYPE round 2: the package's motion grammar on its own stepper,
+// playing while on screen; a tap moves it on. Never under reduced motion.
+const grammar = ["Depart", "Travel", "Arrive"];
+
+export function GrammarDemo() {
+  const [current, setCurrent] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false;
+    const seen = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
+    if (box.current) seen.observe(box.current);
+    const timer = window.setInterval(() => {
+      if (visible) setCurrent((step) => (step + 1) % grammar.length);
+    }, 1500);
+
+    return () => {
+      seen.disconnect();
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={box}
+      onClick={() => {
+        setCurrent((step) => (step + 1) % grammar.length);
+      }}
+    >
+      <Stepper steps={grammar} current={current} label="How a move is timed" />
+    </div>
   );
 }

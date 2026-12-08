@@ -25,6 +25,12 @@ const demos = {
   error: dynamic(() => loadDemos().then((demo) => demo.ErrorDemo), {
     ssr: false,
   }),
+  stateNames: dynamic(() => loadDemos().then((demo) => demo.StateNamesDemo), {
+    ssr: false,
+  }),
+  grammar: dynamic(() => loadDemos().then((demo) => demo.GrammarDemo), {
+    ssr: false,
+  }),
   forward: dynamic(() => loadDemos().then((demo) => demo.ForwardDemo), {
     ssr: false,
   }),

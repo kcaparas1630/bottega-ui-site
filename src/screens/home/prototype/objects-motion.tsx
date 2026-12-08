@@ -286,7 +286,7 @@ export function ObjectsMotion() {
       { threshold: 0.2 },
     );
     document
-      .querySelectorAll('[data-proto="D"] .t-stagger, [data-proto="D"] [data-reel]')
+      .querySelectorAll('[data-proto] .t-stagger, [data-proto] [data-reel]')
       .forEach((el) => {
         seen.observe(el);
       });

@@ -116,3 +116,98 @@
 @media (min-width: 1024px) {
   .proto-object { zoom: 1.75; }
 }
+
+/* ---- Round 2 ---- */
+
+/* E: the giant word drifts sideways as its poster crosses the screen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .proto-drift {
+      animation: proto-drift linear both;
+      animation-timeline: view();
+    }
+    .proto-drift--back { animation-name: proto-drift-back; }
+  }
+}
+@keyframes proto-drift {
+  from { transform: translateX(14%); }
+  to { transform: translateX(-14%); }
+}
+@keyframes proto-drift-back {
+  from { transform: translateX(-14%); }
+  to { transform: translateX(14%); }
+}
+
+.proto-zoom-md { zoom: 1.15; }
+@media (min-width: 1024px) { .proto-zoom-md { zoom: 1.5; } }
+
+/* F: the component at billboard scale. */
+.proto-giant-check { zoom: 2.3; }
+.proto-giant-step { zoom: 1.15; }
+.proto-giant-field { zoom: 1.35; }
+@media (min-width: 768px) {
+  .proto-giant-check { zoom: 3.4; }
+  .proto-giant-step { zoom: 2.2; }
+  .proto-giant-field { zoom: 2; }
+}
+@media (min-width: 1280px) {
+  .proto-giant-check { zoom: 4.6; }
+  .proto-giant-step { zoom: 3.3; }
+  .proto-giant-field { zoom: 2.6; }
+}
+
+.proto-giant-keys .proto-keycap {
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border-width: 3px;
+  box-shadow: 0 clamp(6px, 1.2vw, 16px) 0 0 #f2b90c;
+  font-size: clamp(0.8rem, 3.4vw, 4rem);
+  padding-inline: 0;
+  border-color: #f2b90c;
+}
+.proto-giant-keys .proto-keycap[data-down] {
+  transform: translateY(clamp(6px, 1.2vw, 16px));
+  box-shadow: 0 0 0 0 #f2b90c;
+}
+.proto-giant-keys .proto-keys-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.6vw, 1.5rem);
+}
+.proto-giant-keys .proto-keys-field {
+  max-width: 28rem;
+  padding: 1.5rem;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+/* G: the pinned stage. Panels cross-fade with the transitions.dev
+   panel-reveal values (400ms in, blur 2px, smooth-out). */
+.proto-stage-panel {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(2px);
+  pointer-events: none;
+  transition:
+    opacity 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.proto-stage-panel[data-active] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+  transition-duration: 400ms;
+}
+.proto-stage-word {
+  transition:
+    color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .proto-stage-panel, .proto-stage-word { transition: none; }
+}
