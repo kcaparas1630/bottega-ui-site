@@ -21,7 +21,7 @@ export function Specimen({
   const Heading = level === 4 ? "h4" : "h3";
 
   return (
-    <li className="grid gap-5 border-t-2 border-disabled-fill py-8">
+    <li className="grid grid-cols-[minmax(0,1fr)] gap-5 border-t-2 border-disabled-fill py-8">
       <div className="grid max-w-[62ch] gap-1">
         <Heading
           id={stateId(name)}

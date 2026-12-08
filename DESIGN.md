@@ -254,7 +254,7 @@ The components themselves are `bottega-ui` and follow the package's DESIGN.md. T
 
 - **Top bar:** 72px Sign Ink bar; wordmark left at 800, destinations centred at 15px bold in white at 75% rising to full white on hover, GitHub right as a 2px outlined tag.
 - **Below lg:** the menu is a sheet. On a phone a round ink button floats at the bottom right, steps aside while the page scrolls down, and opens a sheet that rises from the bottom and closes when dragged down. On a tablet a panel icon in the top bar opens a sheet that slides in from the left. The sheet searches every page and groups them by site, docs, components and links that leave the site.
-- **Docs, from lg:** a sticky sidebar lists Getting started and every family; the current page takes the panel-white fill. Family pages carry an outline of their sections, a rail beside them from xl and a fold-out under the title below it, marking the section being read. Each docs page ends with previous and next tiles.
+- **Docs, from lg:** a sticky sidebar lists Getting started and every family; the current page takes the panel-white fill. Family pages carry an outline of their sections that marks the section being read: a rail beside them from 2xl (1536px), and a fold-out under the title below it. The rail waits for 2xl because at xl it would narrow the column under 40rem, the width at which the package's Table takes its table layout. Each docs page ends with previous and next tiles.
 
 ### The giant Switch (signature)
 
