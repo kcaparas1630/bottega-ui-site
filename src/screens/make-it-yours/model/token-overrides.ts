@@ -1,77 +1,94 @@
 import type { CSSProperties } from "react";
-import { type Theme, themeVariables } from "bottega-ui/tokens";
-import { contrastVerdict } from "./colour";
+import { contrastVerdict, deeper } from "./colour";
 import {
-  type ColourField,
-  fontFamilies,
-  houseSettings,
+  type Colours,
+  houseColours,
+  type Motion,
   type Settings,
+  typefaceOf,
 } from "./settings";
 
-function changedColour(settings: Settings, field: ColourField) {
-  const value = settings.colours[field].toLowerCase();
+type Token = `--${string}`;
 
-  return value === houseSettings.colours[field] ? undefined : value;
-}
+type TokenValue = [Token, string];
 
-function isNamed(part: object) {
-  return Object.keys(part).length > 0;
-}
+const motionTokens: Record<Motion, readonly TokenValue[]> = {
+  house: [],
+  calmer: [
+    ["--motion-depart", "100ms"],
+    ["--motion-quick", "200ms"],
+    ["--motion-travel", "720ms"],
+    ["--motion-arrive", "360ms"],
+    ["--motion-return", "360ms"],
+    ["--motion-shake", "360ms"],
+    ["--motion-arrive-from", "0.92"],
+    ["--motion-arrow-depart", "2px"],
+    ["--motion-shake-reach", "3px"],
+    ["--motion-shake-settle", "2px"],
+    ["--ease-arrive", "cubic-bezier(0.22, 1, 0.36, 1)"],
+  ],
+  off: [
+    ["--motion-depart", "0ms"],
+    ["--motion-quick", "0ms"],
+    ["--motion-travel", "0ms"],
+    ["--motion-arrive", "0ms"],
+    ["--motion-return", "0ms"],
+    ["--motion-shake", "0ms"],
+    ["--motion-arrive-from", "1"],
+    ["--motion-arrow-depart", "0px"],
+    ["--motion-shake-reach", "0px"],
+    ["--motion-shake-settle", "0px"],
+  ],
+};
 
-export function themeOf(settings: Settings): Theme {
-  const colour = (field: ColourField) => changedColour(settings, field);
-  const text: NonNullable<Theme["text"]> = {};
-  const background: NonNullable<Theme["background"]> = {};
-  const border: NonNullable<Theme["border"]> = {};
-  const colours: NonNullable<Theme["colours"]> = {};
-  const theme: Theme = {};
+const tokensDerivedOnRoot: Record<Token, string> = {
+  "--motion-arrive-delay": "calc(var(--motion-travel) * 0.78)",
+  "--animate-stop-arrive":
+    "stop-arrive var(--motion-arrive) var(--ease-arrive) both",
+  "--animate-mark-arrive":
+    "mark-arrive var(--motion-arrive) var(--ease-arrive) both",
+  "--animate-field-shake": "field-shake var(--motion-shake) linear",
+};
 
-  const textColour = colour("text.colour");
-  const mutedColour = colour("text.mutedColour");
-  const page = colour("background.page");
-  const panel = colour("background.panel");
-  const edge = colour("border.colour");
-  const primary = colour("colours.primary");
-  const error = colour("colours.error");
+const plainColourTokens = [
+  "--color-sign-ink",
+  "--color-stone-ground",
+  "--color-panel-white",
+] as const;
 
-  if (textColour) text.colour = textColour;
-  if (mutedColour) text.mutedColour = mutedColour;
-  if (settings.typeface !== houseSettings.typeface) {
-    text.fontFamily = settings.typeface;
-  }
+function changedColours(colours: Colours): TokenValue[] {
+  const changed: TokenValue[] = [];
+  const forward = colours["--color-line-yellow"].toLowerCase();
 
-  if (page) background.page = page;
-  if (panel) background.panel = panel;
-  if (edge) border.colour = edge;
-  if (settings.radius !== houseSettings.radius) border.radius = settings.radius;
-  if (primary) colours.primary = primary;
-  if (error) colours.error = error;
-
-  if (isNamed(text)) theme.text = text;
-  if (isNamed(background)) theme.background = background;
-  if (isNamed(border)) theme.border = border;
-  if (isNamed(colours)) theme.colours = colours;
-  if (settings.motion !== houseSettings.motion) theme.motion = settings.motion;
-
-  return theme;
-}
-
-function themeTokens(settings: Settings) {
-  const result = themeVariables(themeOf(settings), { fontFamilies });
-
-  if (!result.accepted) {
-    throw new Error(
-      `The token editor made a Theme the package refused: ${result.refusals
-        .map((refusal) => `${refusal.field} ${refusal.reason}`)
-        .join("; ")}`,
+  if (forward !== houseColours["--color-line-yellow"]) {
+    changed.push(
+      ["--color-line-yellow", forward],
+      ["--color-yellow-deep", deeper(forward)],
     );
   }
 
-  return result.variables;
+  for (const token of plainColourTokens) {
+    const value = colours[token].toLowerCase();
+
+    if (value !== houseColours[token]) changed.push([token, value]);
+  }
+
+  return changed;
 }
 
-export function changedTokens(settings: Settings) {
-  return Object.entries(themeTokens(settings));
+export function changedTokens(settings: Settings): TokenValue[] {
+  const changed = changedColours(settings.colours);
+  const typeface = typefaceOf(settings.typeface);
+
+  if (settings.typeface !== "house" && typeface) {
+    changed.push(["--font-house", typeface.stack]);
+  }
+
+  if (settings.corner !== "4px") {
+    changed.push(["--radius-control", settings.corner]);
+  }
+
+  return [...changed, ...motionTokens[settings.motion]];
 }
 
 export function overrideCss(settings: Settings) {
@@ -98,34 +115,18 @@ export function overrideCss(settings: Settings) {
 }
 
 export function previewProperties(settings: Settings): CSSProperties {
-  return themeTokens(settings);
+  return {
+    ...tokensDerivedOnRoot,
+    ...Object.fromEntries(changedTokens(settings)),
+  };
 }
 
-const graphicContrastMinimum = 3;
-
-export function contrastChecks(settings: Settings) {
-  const tokens = themeTokens(settings);
-  const { colours } = settings;
-  const text = colours["text.colour"];
-  const panel = colours["background.panel"];
-  const page = colours["background.page"];
-  const onBoth = (colour: string, minimum?: number) => ({
-    panel: contrastVerdict(colour, panel, minimum),
-    page: contrastVerdict(colour, page, minimum),
-  });
+export function contrastChecks(colours: Colours) {
+  const ink = colours["--color-sign-ink"];
 
   return {
-    labelOnPrimary: contrastVerdict(
-      tokens["--color-on-yellow"] ?? text,
-      colours["colours.primary"],
-    ),
-    labelOnError: contrastVerdict(
-      tokens["--color-on-red"] ?? panel,
-      colours["colours.error"],
-    ),
-    text: onBoth(text),
-    mutedText: onBoth(colours["text.mutedColour"]),
-    border: onBoth(colours["border.colour"], graphicContrastMinimum),
-    error: onBoth(colours["colours.error"]),
+    labelOnForward: contrastVerdict(ink, colours["--color-line-yellow"]),
+    inkOnSurface: contrastVerdict(ink, colours["--color-panel-white"]),
+    inkOnGround: contrastVerdict(ink, colours["--color-stone-ground"]),
   };
 }

@@ -38,7 +38,7 @@ export const sitePages: readonly Page[] = [
     group: "site",
     searchWords: ["tokens", "theme"],
     description:
-      "Change the Theme of bottega-ui, its colours, type, corners and motion, watch every component restyle, and copy the CSS.",
+      "Change the colours, type, corners and motion of bottega-ui, watch every component restyle, and copy the CSS.",
   },
   {
     href: "/changelog",

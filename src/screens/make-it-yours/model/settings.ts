@@ -1,22 +1,16 @@
-export type ColourField =
-  | "text.colour"
-  | "text.mutedColour"
-  | "background.page"
-  | "background.panel"
-  | "border.colour"
-  | "colours.primary"
-  | "colours.error";
+export type ColourToken =
+  | "--color-line-yellow"
+  | "--color-sign-ink"
+  | "--color-stone-ground"
+  | "--color-panel-white";
 
-export type Colours = Record<ColourField, string>;
+export type Colours = Record<ColourToken, string>;
 
 export const houseColours: Colours = {
-  "text.colour": "#171715",
-  "text.mutedColour": "#55554e",
-  "background.page": "#ecece6",
-  "background.panel": "#ffffff",
-  "border.colour": "#171715",
-  "colours.primary": "#f2b90c",
-  "colours.error": "#b01e14",
+  "--color-line-yellow": "#f2b90c",
+  "--color-sign-ink": "#171715",
+  "--color-stone-ground": "#ecece6",
+  "--color-panel-white": "#ffffff",
 };
 
 export const typefaces = [
@@ -39,21 +33,19 @@ export const typefaces = [
 
 export type Typeface = (typeof typefaces)[number]["value"];
 
-export const fontFamilies: Readonly<Record<string, string>> =
-  Object.fromEntries(typefaces.map((face) => [face.value, face.stack]));
-
-export const radii = [
-  { value: 0, label: "Square, 0px" },
-  { value: 4, label: "House, 4px" },
-  { value: 8, label: "Softer, 8px" },
-  { value: 12, label: "Round, 12px" },
+export const corners = [
+  { value: "0px", label: "Square, 0px" },
+  { value: "4px", label: "House, 4px" },
+  { value: "8px", label: "Softer, 8px" },
+  { value: "12px", label: "Round, 12px" },
 ] as const;
 
-export type Radius = (typeof radii)[number]["value"];
+export type Corner = (typeof corners)[number]["value"];
 
 export const motions = [
-  { value: "default", label: "Default", help: "Depart, travel, arrive" },
-  { value: "reduced", label: "Reduced", help: "Slower, and no overshoot" },
+  { value: "house", label: "House", help: "Depart, travel, arrive" },
+  { value: "calmer", label: "Calmer", help: "Slower, and no overshoot" },
+  { value: "off", label: "Off", help: "Every change is instant" },
 ] as const;
 
 export type Motion = (typeof motions)[number]["value"];
@@ -61,23 +53,23 @@ export type Motion = (typeof motions)[number]["value"];
 export type Settings = {
   colours: Colours;
   typeface: Typeface;
-  radius: Radius;
+  corner: Corner;
   motion: Motion;
 };
 
 export const houseSettings: Settings = {
   colours: houseColours,
   typeface: "house",
-  radius: 4,
-  motion: "default",
+  corner: "4px",
+  motion: "house",
 };
 
 export function typefaceOf(value: string) {
   return typefaces.find((typeface) => typeface.value === value);
 }
 
-export function radiusOf(value: string) {
-  return radii.find((radius) => String(radius.value) === value);
+export function cornerOf(value: string) {
+  return corners.find((corner) => corner.value === value);
 }
 
 export function motionOf(value: string) {

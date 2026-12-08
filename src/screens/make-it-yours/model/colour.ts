@@ -1,5 +1,6 @@
 const hexDigits = "0123456789abcdef";
 const hexLength = 7;
+const hoverShade = 0.875;
 const textContrastMinimum = 4.5;
 
 function isHex(value: string) {
@@ -25,6 +26,18 @@ function channels(hex: string) {
   );
 }
 
+function toHex(values: number[]) {
+  const digits = values.map((value) =>
+    Math.round(value).toString(16).padStart(2, "0"),
+  );
+
+  return `#${digits.join("")}`;
+}
+
+export function deeper(hex: string) {
+  return toHex(channels(hex).map((value) => value * hoverShade));
+}
+
 function linear(channel: number) {
   const share = channel / 255;
 
@@ -45,17 +58,12 @@ function contrast(one: string, two: string) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-export function contrastVerdict(
-  foreground: string,
-  background: string,
-  minimum = textContrastMinimum,
-) {
+export function contrastVerdict(foreground: string, background: string) {
   const value = contrast(foreground, background);
 
   return {
     ratio: `${(Math.floor(value * 10) / 10).toFixed(1)}:1`,
-    passes: value >= minimum,
-    minimum: `${String(minimum)}:1`,
+    passes: value >= textContrastMinimum,
   };
 }
 

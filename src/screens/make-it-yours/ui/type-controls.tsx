@@ -14,7 +14,7 @@ export function TypeControls({
     <div className="pt-5">
       <RadioGroup
         legend="Typeface"
-        help="text.fontFamily: every component reads one family"
+        help="Every component reads one family"
         value={typeface}
         onValueChange={(value) => {
           const chosen = typefaceOf(value);

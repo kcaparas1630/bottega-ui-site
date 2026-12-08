@@ -9,12 +9,12 @@ const covers = [
   {
     title: "What tokens change",
     detail:
-      "The text, muted text, border, page, panel, primary and error colours, the typeface, the corners, and how fast and how far things move. The CSS is what themeVariables from bottega-ui/tokens gives for these choices, the hover shades and labels it works out included. Every component reads them, so one block of CSS reaches every component in your app, and upgrades keep working.",
+      "The forward colour, ink, surface and ground, the typeface, the corners of square controls, and how fast and how far things move. Every component reads them, so one line of CSS reaches every button, field and stepper in your app, and upgrades keep working.",
   },
   {
     title: "What they leave alone",
     detail:
-      "Layout, sizes and spacing, the 2px border width, and round parts such as the switch and radio marks.",
+      "Layout, sizes and spacing, the 2px border width, the greys for help text and disabled states, the red for errors, and round parts such as the switch and radio marks.",
   },
   {
     title: "When to eject instead",

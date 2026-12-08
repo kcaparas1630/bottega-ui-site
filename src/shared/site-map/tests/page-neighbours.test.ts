@@ -15,5 +15,5 @@ test("leads from one family to the next in reading order", () => {
 });
 
 test("ends the docs at the last family, with nothing after it", () => {
-  expect(labelsAround("/docs/toast")).toEqual(["Menu", undefined]);
+  expect(labelsAround("/docs/code-block")).toEqual(["Table", undefined]);
 });
