@@ -15,7 +15,7 @@ test("finds a family by a component it documents", () => {
 });
 
 test("finds a family by the part of a joined component name", () => {
-  expect(labels("row")).toEqual(["List", "Table"]);
+  expect(labels("row")).toEqual(["List"]);
 });
 
 test("lists every page, outside links included, before anything is typed", () => {
@@ -31,7 +31,6 @@ test("lists every page, outside links included, before anything is typed", () =>
     "Field",
     "Textarea",
     "Select",
-    "Combobox",
     "Checkbox",
     "Radio group",
     "Switch",
@@ -44,12 +43,6 @@ test("lists every page, outside links included, before anything is typed", () =>
     "Tooltip",
     "Menu",
     "Toast",
-    "Tabs",
-    "Breadcrumbs",
-    "Pager",
-    "Accordion",
-    "Table",
-    "Code block",
     "GitHub",
     "npm",
   ]);

@@ -11,8 +11,8 @@ test("reports the figures recorded for the installed version", () => {
     browserTests: 372,
     screenshotStates: 230,
     accessibilityViolations: 0,
-    components: 39,
-    families: 23,
+    components: 27,
+    families: 16,
   });
 });
 

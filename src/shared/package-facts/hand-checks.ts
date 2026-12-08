@@ -26,8 +26,6 @@ const builtWithoutBaseUi: ReadonlySet<FamilySlug> = new Set([
   "stepper",
   "carousel",
   "list",
-  "table",
-  "code-block",
 ]);
 
 export function handChecksOf(slug: FamilySlug) {

@@ -4,14 +4,16 @@ import { Button } from "bottega-ui";
 import { useState } from "react";
 import { useDialog } from "@/shared/ui";
 import {
-  type ColourToken,
+  type ColourField,
   houseSettings,
   type Settings,
 } from "../model/settings";
 import {
-  changedTokens,
+  colourNotes,
   overrideCss,
-  previewProperties,
+  type ThemeResult,
+  themeResult,
+  type TokenValue,
 } from "../model/token-overrides";
 import { CheckoutPreview } from "./checkout-preview";
 import { CodeDialog } from "./code-dialog";
@@ -45,26 +47,33 @@ const smallButton = "min-h-11 px-4 py-1 text-sm";
 
 export function TokenEditor() {
   const [settings, setSettings] = useState<Settings>(houseSettings);
+  const [shown, setShown] = useState<readonly TokenValue[]>([]);
   const [resets, setResets] = useState(0);
   const [view, setView] = useState<View>("controls");
   const [controlTab, setControlTab] = useState<ControlTab>("colours");
   const [previewTab, setPreviewTab] = useState<PreviewTab>("components");
   const codeDialog = useDialog();
-  const changed = changedTokens(settings).length > 0;
+  const result: ThemeResult = themeResult(settings);
+  const refused = !result.accepted;
+  const changed = refused || shown.length > 0;
 
-  const change = (update: Partial<Settings>) => {
-    setSettings((now) => ({ ...now, ...update }));
+  const apply = (next: Settings) => {
+    const nextResult = themeResult(next);
+
+    setSettings(next);
+    if (nextResult.accepted) setShown(Object.entries(nextResult.variables));
   };
 
-  const changeColour = (token: ColourToken, value: string) => {
-    setSettings((now) => ({
-      ...now,
-      colours: { ...now.colours, [token]: value },
-    }));
+  const change = (update: Partial<Settings>) => {
+    apply({ ...settings, ...update });
+  };
+
+  const changeColour = (field: ColourField, value: string) => {
+    apply({ ...settings, colours: { ...settings.colours, [field]: value } });
   };
 
   const reset = () => {
-    setSettings(houseSettings);
+    apply(houseSettings);
     setResets((count) => count + 1);
   };
 
@@ -102,6 +111,7 @@ export function TokenEditor() {
             <Button
               variant="primary"
               className={smallButton}
+              disabled={refused}
               onClick={codeDialog.open}
             >
               Get the CSS
@@ -124,13 +134,25 @@ export function TokenEditor() {
           role="tabpanel"
           className="min-h-0 flex-1 px-5 pb-28 sm:pb-10 lg:overflow-y-auto"
         >
+          <p
+            role="status"
+            className={
+              refused
+                ? "mt-4 border-l-4 border-signal-red pl-3 text-sm leading-snug font-bold text-signal-red"
+                : "sr-only"
+            }
+          >
+            {refused &&
+              "Some text would be hard to read with these colours. Each colour marked below says what to change. The preview keeps your last readable colours."}
+          </p>
           <p className="pt-4 text-sm font-bold text-timetable-grey lg:hidden">
             Only the preview restyles. Your changes show on the Preview tab.
           </p>
           {controlTab === "colours" && (
             <ColourControls
               key={resets}
-              colours={settings.colours}
+              settings={settings}
+              notes={colourNotes(settings)}
               onChange={changeColour}
             />
           )}
@@ -144,10 +166,10 @@ export function TokenEditor() {
           )}
           {controlTab === "other" && (
             <CornerAndMotionControls
-              corner={settings.corner}
+              radius={settings.radius}
               motion={settings.motion}
-              onCornerChange={(corner) => {
-                change({ corner });
+              onRadiusChange={(radius) => {
+                change({ radius });
               }}
               onMotionChange={(motion) => {
                 change({ motion });
@@ -179,7 +201,7 @@ export function TokenEditor() {
           role="tabpanel"
           aria-label="Preview"
           data-token-scope=""
-          style={previewProperties(settings)}
+          style={Object.fromEntries(shown)}
           className="min-h-0 flex-1 bg-stone-ground p-4 pb-28 font-house text-sign-ink sm:pb-4 md:p-8 lg:overflow-y-auto"
         >
           <h2 className="sr-only">
@@ -195,7 +217,7 @@ export function TokenEditor() {
 
       <CodeDialog
         element={codeDialog.element}
-        css={overrideCss(settings)}
+        css={overrideCss(shown)}
         onClose={codeDialog.close}
       />
     </div>
