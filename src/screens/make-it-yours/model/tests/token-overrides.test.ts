@@ -1,10 +1,10 @@
 import { houseSettings, type Settings } from "../settings";
 import {
   changedTokens,
-  contrastChecks,
+  colourNotes,
   overrideCss,
-  previewProperties,
   themeOf,
+  themeResult,
 } from "../token-overrides";
 
 function withColour(field: keyof Settings["colours"], value: string) {
@@ -17,7 +17,7 @@ function withColour(field: keyof Settings["colours"], value: string) {
 test("the house settings make an empty Theme and change nothing", () => {
   expect(themeOf(houseSettings)).toEqual({});
   expect(changedTokens(houseSettings)).toEqual([]);
-  expect(overrideCss(houseSettings)).toBe(
+  expect(overrideCss(changedTokens(houseSettings))).toBe(
     [
       '@import "tailwindcss";',
       '@import "bottega-ui/styles.css";',
@@ -56,7 +56,7 @@ test("the package works out the hover shade and the label of a new primary colou
 test("writes the package's variables into :root", () => {
   const settings: Settings = { ...houseSettings, radius: 8, typeface: "serif" };
 
-  expect(overrideCss(settings)).toBe(
+  expect(overrideCss(changedTokens(settings))).toBe(
     [
       '@import "tailwindcss";',
       '@import "bottega-ui/styles.css";',
@@ -82,60 +82,32 @@ test("reduced motion slows the components and restates what the stylesheet works
   );
 });
 
-test("the preview takes the same variables as the copied CSS", () => {
-  const settings = withColour("border.colour", "#2563eb");
+test("the house settings pass with nothing to fix", () => {
+  const result = themeResult(houseSettings);
 
-  expect(previewProperties(settings)).toEqual(
-    Object.fromEntries(changedTokens(settings)),
-  );
+  expect(result.outcome).toBe("passed");
+  expect(colourNotes(result)).toEqual({});
 });
 
-test("the house colours all pass, and pale text fails on every background", () => {
-  const house = contrastChecks(houseSettings);
+test("says on its row how the package moved a colour a little short", () => {
+  const result = themeResult(withColour("text.mutedColour", "#777777"));
 
-  expect(house.labelOnPrimary.passes).toBe(true);
-  expect(house.labelOnError.passes).toBe(true);
-  for (const check of [
-    house.text,
-    house.mutedText,
-    house.border,
-    house.error,
-  ]) {
-    expect(check.panel.passes && check.page.passes).toBe(true);
-  }
-
-  const pale = contrastChecks(withColour("text.colour", "#dddddd"));
-
-  expect(pale.text.panel).toEqual({
-    ratio: "1.3:1",
-    passes: false,
-    minimum: "4.5:1",
+  expect(result.outcome).toBe("fixed");
+  expect(colourNotes(result)["text.mutedColour"]).toEqual({
+    under: false,
+    text: "The package moves it from #777777 to #696969, to reach the 4.5:1 words need.",
   });
-  expect(pale.text.page.passes).toBe(false);
 });
 
-test("checks the label the package puts on the primary fill", () => {
-  const checks = contrastChecks(withColour("colours.primary", "#777777"));
+test("gives each refusal to the row of the colour it names", () => {
+  const result = themeResult(withColour("text.mutedColour", "#aaaaaa"));
 
-  expect(checks.labelOnPrimary.passes).toBe(false);
-});
-
-test("checks muted text on both backgrounds", () => {
-  const checks = contrastChecks(withColour("text.mutedColour", "#8a8a84"));
-
-  expect(checks.mutedText.panel.passes).toBe(false);
-  expect(checks.mutedText.page.passes).toBe(false);
-});
-
-test("holds a border to the 3:1 a graphic needs, not the 4.5:1 of text", () => {
-  const checks = contrastChecks(withColour("border.colour", "#8c8c8c"));
-
-  expect(checks.border.panel).toMatchObject({ passes: true, minimum: "3:1" });
-  expect(checks.border.page.passes).toBe(false);
-});
-
-test("checks the error colour as text on both backgrounds", () => {
-  const checks = contrastChecks(withColour("colours.error", "#ff6b6b"));
-
-  expect(checks.error.panel.passes).toBe(false);
+  expect(result.outcome).toBe("refused");
+  expect(colourNotes(result)["text.mutedColour"]).toEqual({
+    under: true,
+    text: [
+      "text.mutedColour #aaaaaa reads at 1.95:1 on background.page #ecece6, and words need 4.5:1.",
+      "text.mutedColour #aaaaaa reads at 2.32:1 on background.panel #ffffff, and words need 4.5:1.",
+    ].join(" "),
+  });
 });

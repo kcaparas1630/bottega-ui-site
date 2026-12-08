@@ -1,6 +1,4 @@
-import type { CSSProperties } from "react";
 import { type Theme, themeVariables } from "bottega-ui/tokens";
-import { contrastVerdict } from "./colour";
 import {
   type ColourField,
   fontFamilies,
@@ -56,26 +54,23 @@ export function themeOf(settings: Settings): Theme {
   return theme;
 }
 
-function themeTokens(settings: Settings) {
-  const result = themeVariables(themeOf(settings), { fontFamilies });
+export type ThemeResult = ReturnType<typeof themeVariables>;
 
-  if (!result.accepted) {
-    throw new Error(
-      `The token editor made a Theme the package refused: ${result.refusals
-        .map((refusal) => `${refusal.field} ${refusal.reason}`)
-        .join("; ")}`,
-    );
-  }
+export type TokenValue = [string, string];
 
-  return result.variables;
+export type ColourNote = { text: string; under: boolean };
+
+export function themeResult(settings: Settings): ThemeResult {
+  return themeVariables(themeOf(settings), { fontFamilies });
 }
 
-export function changedTokens(settings: Settings) {
-  return Object.entries(themeTokens(settings));
+export function changedTokens(settings: Settings): TokenValue[] {
+  const result = themeResult(settings);
+
+  return result.accepted ? Object.entries(result.variables) : [];
 }
 
-export function overrideCss(settings: Settings) {
-  const changed = changedTokens(settings);
+export function overrideCss(changed: readonly TokenValue[]) {
   const imports = [
     `@import "tailwindcss";`,
     `@import "bottega-ui/styles.css";`,
@@ -97,35 +92,33 @@ export function overrideCss(settings: Settings) {
   ].join("\n");
 }
 
-export function previewProperties(settings: Settings): CSSProperties {
-  return themeTokens(settings);
+function sentence(reason: string) {
+  return reason.endsWith(".") ? reason : `${reason}.`;
 }
 
-const graphicContrastMinimum = 3;
+export function colourNotes(result: ThemeResult) {
+  const notes: Partial<Record<string, ColourNote>> = {};
 
-export function contrastChecks(settings: Settings) {
-  const tokens = themeTokens(settings);
-  const { colours } = settings;
-  const text = colours["text.colour"];
-  const panel = colours["background.panel"];
-  const page = colours["background.page"];
-  const onBoth = (colour: string, minimum?: number) => ({
-    panel: contrastVerdict(colour, panel, minimum),
-    page: contrastVerdict(colour, page, minimum),
-  });
+  if (!result.accepted) {
+    for (const refusal of result.refusals) {
+      const earlier = notes[refusal.field]?.text;
+      const text = sentence(refusal.reason);
 
-  return {
-    labelOnPrimary: contrastVerdict(
-      tokens["--color-on-yellow"] ?? text,
-      colours["colours.primary"],
-    ),
-    labelOnError: contrastVerdict(
-      tokens["--color-on-red"] ?? panel,
-      colours["colours.error"],
-    ),
-    text: onBoth(text),
-    mutedText: onBoth(colours["text.mutedColour"]),
-    border: onBoth(colours["border.colour"], graphicContrastMinimum),
-    error: onBoth(colours["colours.error"]),
-  };
+      notes[refusal.field] = {
+        under: true,
+        text: earlier ? `${earlier} ${text}` : text,
+      };
+    }
+
+    return notes;
+  }
+
+  for (const fix of result.fixes) {
+    notes[fix.field] = {
+      under: false,
+      text: `The package moves it from ${fix.from} to ${fix.to}, to reach the 4.5:1 words need.`,
+    };
+  }
+
+  return notes;
 }

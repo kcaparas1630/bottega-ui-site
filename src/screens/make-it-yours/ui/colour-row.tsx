@@ -2,8 +2,7 @@
 
 import { useId, useState } from "react";
 import { parseHex } from "../model/colour";
-
-export type ColourNote = { text: string; under: boolean };
+import type { ColourNote } from "../model/token-overrides";
 
 export function ColourRow({
   label,
