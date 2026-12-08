@@ -31,7 +31,7 @@ export const breadcrumbsFamily: FamilyContent = {
       <p>
         Below 40rem of their own width only the way back shows: an arrow and the
         parent page, the breadcrumb just before the current one. They follow the
-        width of the space they are placed in, not the screen&apos;s.
+        width of the space they are placed in.
       </p>
     </>
   ),

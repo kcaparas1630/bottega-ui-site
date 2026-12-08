@@ -47,8 +47,7 @@ export const tabsFamily: FamilyContent = {
     <>
       <p>
         Tabs show one panel at a time in the same place, under a row of labels,
-        such as Details, Sizing and Delivery on a product. The selected tab
-        carries the rule, a short ink stroke on the line under it.
+        such as Details, Sizing and Delivery on a product.
       </p>
       <p>
         You pass every tab in one list, each with its label and its panel, and
