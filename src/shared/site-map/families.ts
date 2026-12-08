@@ -83,6 +83,26 @@ const familyBySlug = {
     components: ["ToastProvider"],
     detail: "A short message about something that just happened.",
   },
+  tabs: {
+    name: "Tabs",
+    components: ["Tabs"],
+    detail: "Panels under a named row of tabs.",
+  },
+  breadcrumbs: {
+    name: "Breadcrumbs",
+    components: ["Breadcrumbs", "Breadcrumb"],
+    detail: "Where a page sits, as links to the pages above it.",
+  },
+  pager: {
+    name: "Pager",
+    components: ["Pager"],
+    detail: "The previous and next links at the foot of a page.",
+  },
+  accordion: {
+    name: "Accordion",
+    components: ["Accordion", "AccordionItem"],
+    detail: "Titles that each open a panel beneath them.",
+  },
 } as const;
 
 export type FamilySlug = keyof typeof familyBySlug;

@@ -102,3 +102,27 @@ export const toastCardAlt = familyCardAlt("toast");
 export function toastSocialCard() {
   return familySocialCard("toast");
 }
+
+export const tabsCardAlt = familyCardAlt("tabs");
+
+export function tabsSocialCard() {
+  return familySocialCard("tabs");
+}
+
+export const breadcrumbsCardAlt = familyCardAlt("breadcrumbs");
+
+export function breadcrumbsSocialCard() {
+  return familySocialCard("breadcrumbs");
+}
+
+export const pagerCardAlt = familyCardAlt("pager");
+
+export function pagerSocialCard() {
+  return familySocialCard("pager");
+}
+
+export const accordionCardAlt = familyCardAlt("accordion");
+
+export function accordionSocialCard() {
+  return familySocialCard("accordion");
+}

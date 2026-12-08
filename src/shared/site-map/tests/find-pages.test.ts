@@ -43,6 +43,10 @@ test("lists every page, outside links included, before anything is typed", () =>
     "Tooltip",
     "Menu",
     "Toast",
+    "Tabs",
+    "Breadcrumbs",
+    "Pager",
+    "Accordion",
     "GitHub",
     "npm",
   ]);

@@ -100,7 +100,7 @@ export const releases: readonly Release[] = [
         notes: [
           {
             commit: "98a7f67",
-            family: everythingElse,
+            family: "accordion",
             summary:
               'Add Accordion: `<Accordion>` holding `<AccordionItem value="arrival" title="When will my order arrive?">…</AccordionItem>` gives a stack of titles that each open a panel under themselves.',
             details: [
@@ -144,7 +144,7 @@ export const releases: readonly Release[] = [
           },
           {
             commit: "24ffa46",
-            family: everythingElse,
+            family: "tabs",
             summary:
               'Add Tabs: `<Tabs label="About the linen apron" tabs={[{ value: "details", label: "Details", panel: … }, …]} />` gives a named tab list whose arrow keys, Home and End move between tabs and select them, each panel named by its tab.',
             details: [
@@ -153,7 +153,7 @@ export const releases: readonly Release[] = [
           },
           {
             commit: "f0cce13",
-            family: everythingElse,
+            family: "breadcrumbs",
             summary:
               'Add Breadcrumbs: `<Breadcrumbs>` is a navigation landmark named "Breadcrumb" (or by `name`) holding an ordered list, and each `<Breadcrumb href="/orders">Orders</Breadcrumb>` in it is a link.',
             details: [
@@ -197,7 +197,7 @@ export const releases: readonly Release[] = [
           },
           {
             commit: "73f792a",
-            family: everythingElse,
+            family: "pager",
             summary:
               "Add Pager: the previous and next links at the foot of a page.",
             details: [
@@ -263,7 +263,7 @@ export const releases: readonly Release[] = [
         notes: [
           {
             commit: "973bb39",
-            family: everythingElse,
+            family: "accordion",
             summary:
               "An accordion's titles and panels are set 12px in from each edge, as a List row is, where they were 4px in.",
             details: [
@@ -272,14 +272,14 @@ export const releases: readonly Release[] = [
           },
           {
             commit: "5edc8a6",
-            family: everythingElse,
+            family: "accordion",
             summary:
               "An Accordion title held down turns a deeper grey instead of ink, so a full-width row no longer flashes black on every press.",
             details: [],
           },
           {
             commit: "e088037",
-            family: everythingElse,
+            family: "breadcrumbs",
             summary:
               "Breadcrumbs with no current page show their last link in a narrow container, where they showed nothing.",
             details: [
@@ -312,7 +312,7 @@ export const releases: readonly Release[] = [
           },
           {
             commit: "4cf6d58",
-            family: everythingElse,
+            family: "tabs",
             summary:
               "Tabs: Tab from a tab goes straight to the first link or field in its panel, and stops on the panel itself only when the panel has nothing focusable inside.",
             details: [],
