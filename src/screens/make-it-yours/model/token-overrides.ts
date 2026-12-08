@@ -196,7 +196,7 @@ function changedNotes(settings: Settings, refused: ReadonlySet<string>) {
     if (nearest) {
       notes[field] = {
         under: true,
-        text: `With this colour, text in the colours marked here is hard to read. Try ${nearest.colour}, the nearest ${nearest.word} colour that fixes it.`,
+        text: `This colour makes the marked text hard to read. Try ${nearest.colour}, the nearest ${nearest.word} colour that fixes it.`,
         suggestion: nearest.colour,
       };
     }
@@ -230,7 +230,7 @@ function refusedNote(
   if (pointsElsewhere && !(named && isChanged(settings, named))) {
     return {
       under: true,
-      text: "Text is hard to read with this colour and one you changed. The row of the colour you changed says what to try.",
+      text: "Hard to read with a colour you changed. Its row has a fix.",
     };
   }
 

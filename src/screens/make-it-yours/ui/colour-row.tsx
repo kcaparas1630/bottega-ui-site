@@ -98,11 +98,15 @@ export function ColourRow({
           </p>
           {note.suggestion && (
             <Button
-              className="min-h-11 px-4 py-1 text-sm"
               onClick={() => {
                 if (note.suggestion) pick(note.suggestion);
               }}
             >
+              <span
+                aria-hidden="true"
+                className="size-4 shrink-0 rounded-tag border-2 border-sign-ink"
+                style={{ backgroundColor: note.suggestion }}
+              />
               Use {note.suggestion}
             </Button>
           )}

@@ -121,10 +121,10 @@ test("a changed colour that makes other text unreadable gets one that fixes it",
   const note = notes["background.panel"];
 
   expect(notes["text.colour"]?.text).toBe(
-    "Text is hard to read with this colour and one you changed. The row of the colour you changed says what to try.",
+    "Hard to read with a colour you changed. Its row has a fix.",
   );
   expect(note?.text).toMatch(
-    /^With this colour, text in the colours marked here is hard to read\. Try #[0-9a-f]{6}, the nearest lighter colour that fixes it\.$/,
+    /^This colour makes the marked text hard to read\. Try #[0-9a-f]{6}, the nearest lighter colour that fixes it\.$/,
   );
   expect(
     themeResult(withColour("background.panel", note?.suggestion ?? ""))
