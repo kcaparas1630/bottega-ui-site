@@ -109,7 +109,7 @@ export const releases: readonly Release[] = [
           },
           {
             commit: "8bdbbca",
-            family: everythingElse,
+            family: "code-block",
             summary:
               "Add CodeBlock and the `bottega-ui/highlight` entry point.",
             details: [
@@ -135,7 +135,7 @@ export const releases: readonly Release[] = [
           },
           {
             commit: "87b351d",
-            family: everythingElse,
+            family: "table",
             summary:
               'Add Table: `<Table caption="Your orders" columns={columns}>` with `TableBody`, `TableRow` and `TableFooter`.',
             details: [
@@ -180,7 +180,7 @@ export const releases: readonly Release[] = [
           },
           {
             commit: "cb3e4bd",
-            family: everythingElse,
+            family: "combobox",
             summary:
               "Add Combobox: a field you type into to find one choice in a long list.",
             details: [

@@ -126,3 +126,21 @@ export const accordionCardAlt = familyCardAlt("accordion");
 export function accordionSocialCard() {
   return familySocialCard("accordion");
 }
+
+export const tableCardAlt = familyCardAlt("table");
+
+export function tableSocialCard() {
+  return familySocialCard("table");
+}
+
+export const codeBlockCardAlt = familyCardAlt("code-block");
+
+export function codeBlockSocialCard() {
+  return familySocialCard("code-block");
+}
+
+export const comboboxCardAlt = familyCardAlt("combobox");
+
+export function comboboxSocialCard() {
+  return familySocialCard("combobox");
+}
