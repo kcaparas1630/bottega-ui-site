@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "bottega-ui";
 import { useId, useState } from "react";
 import { parseHex } from "../model/colour";
 import type { ColourNote } from "../model/token-overrides";
@@ -78,16 +79,34 @@ export function ColourRow({
         </p>
       )}
       {note && (
-        <p
-          id={`${id}-note`}
+        <div
           className={
             note.under
-              ? "border-l-4 border-signal-red pl-3 text-sm leading-snug font-bold text-signal-red"
-              : "text-sm leading-snug text-timetable-grey"
+              ? "grid justify-items-start gap-2 border-l-4 border-signal-red pl-3"
+              : "grid justify-items-start gap-2"
           }
         >
-          {note.text}
-        </p>
+          <p
+            id={`${id}-note`}
+            className={
+              note.under
+                ? "text-sm leading-snug font-bold text-signal-red"
+                : "text-sm leading-snug text-timetable-grey"
+            }
+          >
+            {note.text}
+          </p>
+          {note.suggestion && (
+            <Button
+              className="min-h-11 px-4 py-1 text-sm"
+              onClick={() => {
+                if (note.suggestion) pick(note.suggestion);
+              }}
+            >
+              Use {note.suggestion}
+            </Button>
+          )}
+        </div>
       )}
     </div>
   );

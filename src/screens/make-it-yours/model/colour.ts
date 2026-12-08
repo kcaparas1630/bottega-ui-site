@@ -17,3 +17,23 @@ export function parseHex(typed: string): string | null {
 
   return isHex(hex) ? hex : null;
 }
+
+function channelsOf(hex: string) {
+  return [1, 3, 5].map((start) =>
+    Number.parseInt(hex.slice(start, start + 2), 16),
+  );
+}
+
+export function mixHex(hex: string, toward: string, amount: number) {
+  const target = channelsOf(toward);
+
+  return `#${channelsOf(hex)
+    .map((channel, index) => {
+      const mixed = Math.round(
+        channel + ((target[index] ?? channel) - channel) * amount,
+      );
+
+      return mixed.toString(16).padStart(2, "0");
+    })
+    .join("")}`;
+}

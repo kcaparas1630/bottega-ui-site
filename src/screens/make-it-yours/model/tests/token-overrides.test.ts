@@ -86,28 +86,60 @@ test("the house settings pass with nothing to fix", () => {
   const result = themeResult(houseSettings);
 
   expect(result.outcome).toBe("passed");
-  expect(colourNotes(result)).toEqual({});
+  expect(colourNotes(houseSettings)).toEqual({});
 });
 
-test("says on its row how the package moved a colour a little short", () => {
-  const result = themeResult(withColour("text.mutedColour", "#777777"));
+test("says in plain words where a colour a little short was moved", () => {
+  const settings = withColour("text.mutedColour", "#777777");
 
-  expect(result.outcome).toBe("fixed");
-  expect(colourNotes(result)["text.mutedColour"]).toEqual({
+  expect(themeResult(settings).outcome).toBe("fixed");
+  expect(colourNotes(settings)["text.mutedColour"]).toEqual({
     under: false,
-    text: "The package moves it from #777777 to #696969, to reach the 4.5:1 words need.",
+    text: "#777777 makes text a little hard to read, so the preview and the CSS use #696969, a little darker.",
   });
 });
 
-test("gives each refusal to the row of the colour it names", () => {
-  const result = themeResult(withColour("text.mutedColour", "#aaaaaa"));
+test("a colour that cannot be read gets a darker one that can", () => {
+  const settings = withColour("text.mutedColour", "#aaaaaa");
+  const note = colourNotes(settings)["text.mutedColour"];
 
-  expect(result.outcome).toBe("refused");
-  expect(colourNotes(result)["text.mutedColour"]).toEqual({
-    under: true,
-    text: [
-      "text.mutedColour #aaaaaa reads at 1.95:1 on background.page #ecece6, and words need 4.5:1.",
-      "text.mutedColour #aaaaaa reads at 2.32:1 on background.panel #ffffff, and words need 4.5:1.",
-    ].join(" "),
-  });
+  expect(themeResult(settings).outcome).toBe("refused");
+  expect(note?.under).toBe(true);
+  expect(note?.text).toMatch(
+    /^Text is hard to read with this colour\. Try #[0-9a-f]{6}, the nearest darker colour that reads\.$/,
+  );
+  expect(note?.suggestion).toMatch(/^#[0-9a-f]{6}$/);
+
+  const fixed = withColour("text.mutedColour", note?.suggestion ?? "");
+
+  expect(themeResult(fixed).accepted).toBe(true);
+});
+
+test("a changed colour that makes other text unreadable gets one that fixes it", () => {
+  const settings = withColour("background.panel", "#555555");
+  const notes = colourNotes(settings);
+  const note = notes["background.panel"];
+
+  expect(notes["text.colour"]?.text).toBe(
+    "Text is hard to read with this colour and one you changed. The row of the colour you changed says what to try.",
+  );
+  expect(note?.text).toMatch(
+    /^With this colour, text in the colours marked here is hard to read\. Try #[0-9a-f]{6}, the nearest lighter colour that fixes it\.$/,
+  );
+  expect(
+    themeResult(withColour("background.panel", note?.suggestion ?? ""))
+      .accepted,
+  ).toBe(true);
+});
+
+test("no note says a contrast ratio", () => {
+  for (const [field, value] of [
+    ["text.mutedColour", "#777777"],
+    ["text.mutedColour", "#aaaaaa"],
+    ["background.panel", "#555555"],
+  ] as const) {
+    for (const note of Object.values(colourNotes(withColour(field, value)))) {
+      expect(note?.text).not.toMatch(/:1/);
+    }
+  }
 });

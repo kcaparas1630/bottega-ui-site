@@ -1,4 +1,5 @@
 import { type Theme, themeVariables } from "bottega-ui/tokens";
+import { mixHex } from "./colour";
 import {
   type ColourField,
   fontFamilies,
@@ -58,7 +59,11 @@ export type ThemeResult = ReturnType<typeof themeVariables>;
 
 export type TokenValue = [string, string];
 
-export type ColourNote = { text: string; under: boolean };
+export type ColourNote = {
+  text: string;
+  under: boolean;
+  suggestion?: string;
+};
 
 export function themeResult(settings: Settings): ThemeResult {
   return themeVariables(themeOf(settings), { fontFamilies });
@@ -92,31 +97,169 @@ export function overrideCss(changed: readonly TokenValue[]) {
   ].join("\n");
 }
 
-function sentence(reason: string) {
-  return reason.endsWith(".") ? reason : `${reason}.`;
+const searchSteps = 7;
+
+const towards = [
+  { colour: "#000000", word: "darker" },
+  { colour: "#ffffff", word: "lighter" },
+] as const;
+
+type Toward = (typeof towards)[number];
+
+function refusedFields(result: ThemeResult) {
+  return new Set(
+    result.accepted ? [] : result.refusals.map(({ field }) => field),
+  );
 }
 
-export function colourNotes(result: ThemeResult) {
+function withColour(settings: Settings, field: ColourField, value: string) {
+  return { ...settings, colours: { ...settings.colours, [field]: value } };
+}
+
+function isColourField(field: string): field is ColourField {
+  return Object.hasOwn(houseSettings.colours, field);
+}
+
+function isChanged(settings: Settings, field: ColourField) {
+  return settings.colours[field] !== houseSettings.colours[field];
+}
+
+const colourFields = Object.keys(houseSettings.colours).filter(isColourField);
+
+type Reads = (result: ThemeResult) => boolean;
+
+function closestToward(
+  settings: Settings,
+  field: ColourField,
+  toward: Toward,
+  reads: Reads,
+) {
+  const value = settings.colours[field];
+  const resultAt = (amount: number) =>
+    themeResult(
+      withColour(settings, field, mixHex(value, toward.colour, amount)),
+    );
+
+  if (!reads(resultAt(1))) return undefined;
+
+  let far = 1;
+  let near = 0;
+
+  for (let step = 0; step < searchSteps; step += 1) {
+    const middle = (far + near) / 2;
+
+    if (reads(resultAt(middle))) far = middle;
+    else near = middle;
+  }
+
+  const colour = mixHex(value, toward.colour, far);
+  const result = resultAt(far);
+  const fix = result.accepted
+    ? result.fixes.find((each) => each.field === field)
+    : undefined;
+
+  return { amount: far, colour: fix?.to ?? colour, word: toward.word };
+}
+
+function nearestReadable(settings: Settings, field: ColourField, reads: Reads) {
+  const found = towards
+    .map((toward) => closestToward(settings, field, toward, reads))
+    .filter((each) => each !== undefined)
+    .sort((one, other) => one.amount - other.amount);
+
+  return found.at(0);
+}
+
+function isDarker(from: string, to: string) {
+  const sum = (hex: string) =>
+    [1, 3, 5].reduce(
+      (total, start) =>
+        total + Number.parseInt(hex.slice(start, start + 2), 16),
+      0,
+    );
+
+  return sum(to) < sum(from);
+}
+
+function changedNotes(settings: Settings, refused: ReadonlySet<string>) {
   const notes: Partial<Record<string, ColourNote>> = {};
 
-  if (!result.accepted) {
-    for (const refusal of result.refusals) {
-      const earlier = notes[refusal.field]?.text;
-      const text = sentence(refusal.reason);
+  for (const field of colourFields) {
+    if (refused.has(field) || !isChanged(settings, field)) continue;
 
-      notes[refusal.field] = {
+    const nearest = nearestReadable(
+      settings,
+      field,
+      (result) => result.accepted,
+    );
+
+    if (nearest) {
+      notes[field] = {
         under: true,
-        text: earlier ? `${earlier} ${text}` : text,
+        text: `With this colour, text in the colours marked here is hard to read. Try ${nearest.colour}, the nearest ${nearest.word} colour that fixes it.`,
+        suggestion: nearest.colour,
       };
     }
-
-    return notes;
   }
+
+  return notes;
+}
+
+function refusedNote(
+  settings: Settings,
+  field: string,
+  pointsElsewhere: boolean,
+): ColourNote {
+  const named = isColourField(field) ? field : undefined;
+  const nearest = named
+    ? nearestReadable(
+        settings,
+        named,
+        (result) => !refusedFields(result).has(named),
+      )
+    : undefined;
+
+  if (nearest) {
+    return {
+      under: true,
+      text: `Text is hard to read with this colour. Try ${nearest.colour}, the nearest ${nearest.word} colour that reads.`,
+      suggestion: nearest.colour,
+    };
+  }
+
+  if (pointsElsewhere && !(named && isChanged(settings, named))) {
+    return {
+      under: true,
+      text: "Text is hard to read with this colour and one you changed. The row of the colour you changed says what to try.",
+    };
+  }
+
+  return { under: true, text: "Text is hard to read with this colour." };
+}
+
+function refusedNotes(settings: Settings, refused: ReadonlySet<string>) {
+  const changed = changedNotes(settings, refused);
+  const pointsElsewhere = Object.keys(changed).length > 0;
+  const notes: Partial<Record<string, ColourNote>> = { ...changed };
+
+  for (const field of refused) {
+    notes[field] = refusedNote(settings, field, pointsElsewhere);
+  }
+
+  return notes;
+}
+
+export function colourNotes(settings: Settings) {
+  const result = themeResult(settings);
+
+  if (!result.accepted) return refusedNotes(settings, refusedFields(result));
+
+  const notes: Partial<Record<string, ColourNote>> = {};
 
   for (const fix of result.fixes) {
     notes[fix.field] = {
       under: false,
-      text: `The package moves it from ${fix.from} to ${fix.to}, to reach the 4.5:1 words need.`,
+      text: `${fix.from} makes text a little hard to read, so the preview and the CSS use ${fix.to}, a little ${isDarker(fix.from, fix.to) ? "darker" : "lighter"}.`,
     };
   }
 

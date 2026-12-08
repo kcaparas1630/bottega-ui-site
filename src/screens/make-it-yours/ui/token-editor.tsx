@@ -143,7 +143,7 @@ export function TokenEditor() {
             }
           >
             {refused &&
-              "The package refuses this Theme: the colours marked below do not read. The preview keeps the last Theme it accepted."}
+              "Some text would be hard to read with these colours. Each colour marked below says what to change. The preview keeps your last readable colours."}
           </p>
           <p className="pt-4 text-sm font-bold text-timetable-grey lg:hidden">
             Only the preview restyles. Your changes show on the Preview tab.
@@ -152,7 +152,7 @@ export function TokenEditor() {
             <ColourControls
               key={resets}
               settings={settings}
-              notes={colourNotes(result)}
+              notes={colourNotes(settings)}
               onChange={changeColour}
             />
           )}
