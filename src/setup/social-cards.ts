@@ -66,3 +66,39 @@ export const textareaCardAlt = familyCardAlt("textarea");
 export function textareaSocialCard() {
   return familySocialCard("textarea");
 }
+
+export const dialogCardAlt = familyCardAlt("dialog");
+
+export function dialogSocialCard() {
+  return familySocialCard("dialog");
+}
+
+export const sheetCardAlt = familyCardAlt("sheet");
+
+export function sheetSocialCard() {
+  return familySocialCard("sheet");
+}
+
+export const popoverCardAlt = familyCardAlt("popover");
+
+export function popoverSocialCard() {
+  return familySocialCard("popover");
+}
+
+export const tooltipCardAlt = familyCardAlt("tooltip");
+
+export function tooltipSocialCard() {
+  return familySocialCard("tooltip");
+}
+
+export const menuCardAlt = familyCardAlt("menu");
+
+export function menuSocialCard() {
+  return familySocialCard("menu");
+}
+
+export const toastCardAlt = familyCardAlt("toast");
+
+export function toastSocialCard() {
+  return familySocialCard("toast");
+}

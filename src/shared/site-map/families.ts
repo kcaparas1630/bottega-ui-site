@@ -52,6 +52,37 @@ const familyBySlug = {
     components: ["Carousel", "CarouselSlide"],
     detail: "Slides that scroll and snap, reachable by keyboard.",
   },
+  dialog: {
+    name: "Dialog",
+    components: ["Dialog", "Confirm", "DialogClose"],
+    detail:
+      "A panel in the middle of the screen, and a question before a destructive action.",
+  },
+  sheet: {
+    name: "Sheet",
+    components: ["Sheet"],
+    detail: "A panel that opens over the page from an edge.",
+  },
+  popover: {
+    name: "Popover",
+    components: ["Popover", "PopoverClose"],
+    detail: "A panel that opens from any button and holds anything.",
+  },
+  tooltip: {
+    name: "Tooltip",
+    components: ["Tooltip"],
+    detail: "A question mark that opens a short note.",
+  },
+  menu: {
+    name: "Menu",
+    components: ["Menu", "MenuItem", "MenuSeparator", "MenuGroup"],
+    detail: "A list of actions that opens from a button.",
+  },
+  toast: {
+    name: "Toast",
+    components: ["ToastProvider"],
+    detail: "A short message about something that just happened.",
+  },
 } as const;
 
 export type FamilySlug = keyof typeof familyBySlug;

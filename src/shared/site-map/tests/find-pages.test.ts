@@ -37,6 +37,12 @@ test("lists every page, outside links included, before anything is typed", () =>
     "Stepper",
     "List",
     "Carousel",
+    "Dialog",
+    "Sheet",
+    "Popover",
+    "Tooltip",
+    "Menu",
+    "Toast",
     "GitHub",
     "npm",
   ]);
