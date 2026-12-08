@@ -16,6 +16,15 @@ const demos = {
   keyboard: dynamic(() => loadDemos().then((demo) => demo.KeyboardDemo), {
     ssr: false,
   }),
+  autoMotion: dynamic(() => loadDemos().then((demo) => demo.AutoMotionDemo), {
+    ssr: false,
+  }),
+  keys: dynamic(() => loadDemos().then((demo) => demo.KeysDemo), {
+    ssr: false,
+  }),
+  error: dynamic(() => loadDemos().then((demo) => demo.ErrorDemo), {
+    ssr: false,
+  }),
   forward: dynamic(() => loadDemos().then((demo) => demo.ForwardDemo), {
     ssr: false,
   }),

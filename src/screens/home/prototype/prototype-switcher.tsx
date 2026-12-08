@@ -9,6 +9,7 @@ const variants = [
   { key: "A", name: "The line" },
   { key: "B", name: "Yellow run" },
   { key: "C", name: "Line map" },
+  { key: "D", name: "Objects" },
 ] as const;
 
 type Key = (typeof variants)[number]["key"];
@@ -16,11 +17,11 @@ type Key = (typeof variants)[number]["key"];
 function fromUrl(): Key {
   const wanted = new URLSearchParams(window.location.search).get("variant");
 
-  return variants.find((variant) => variant.key === wanted)?.key ?? "A";
+  return variants.find((variant) => variant.key === wanted)?.key ?? "D";
 }
 
 export function PrototypeSwitcher() {
-  const [current, setCurrent] = useState<Key>("A");
+  const [current, setCurrent] = useState<Key>("D");
 
   useEffect(() => {
     setCurrent(fromUrl());
@@ -56,10 +57,11 @@ export function PrototypeSwitcher() {
   return (
     <>
       <style>{`
-        html:not([data-proto-active]) [data-proto]:not([data-proto="A"]),
+        html:not([data-proto-active]) [data-proto]:not([data-proto="D"]),
         html[data-proto-active="A"] [data-proto]:not([data-proto="A"]),
         html[data-proto-active="B"] [data-proto]:not([data-proto="B"]),
-        html[data-proto-active="C"] [data-proto]:not([data-proto="C"]) { display: none; }
+        html[data-proto-active="C"] [data-proto]:not([data-proto="C"]),
+        html[data-proto-active="D"] [data-proto]:not([data-proto="D"]) { display: none; }
       `}</style>
       <div
         data-prototype-bar

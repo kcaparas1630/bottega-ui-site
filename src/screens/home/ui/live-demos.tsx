@@ -7,8 +7,9 @@ import {
   Combobox,
   Field,
   Stepper,
+  TextInput,
 } from "bottega-ui";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePretendWork } from "@/shared/pretend-work";
 
 const extras = ["wrap", "card", "note"];
@@ -110,5 +111,137 @@ export function KeyboardDemo() {
         noMatches='No country matches "{query}"'
       />
     </Field>
+  );
+}
+
+// PROTOTYPE: variant D. The stepper plays itself while on screen, until
+// someone takes over; never under reduced motion.
+export function AutoMotionDemo() {
+  const [current, setCurrent] = useState(0);
+  const [taken, setTaken] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (taken || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false;
+    const seen = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
+    if (box.current) seen.observe(box.current);
+    const timer = window.setInterval(() => {
+      if (visible) setCurrent((step) => (step + 1) % steps.length);
+    }, 1600);
+
+    return () => {
+      seen.disconnect();
+      window.clearInterval(timer);
+    };
+  }, [taken]);
+
+  const onLastStep = current === steps.length - 1;
+
+  return (
+    <div
+      ref={box}
+      className="grid gap-6"
+      onPointerDown={() => {
+        setTaken(true);
+      }}
+      onKeyDown={() => {
+        setTaken(true);
+      }}
+    >
+      <Stepper steps={steps} current={current} label="Checkout progress" />
+      <div className="flex gap-3">
+        <Button
+          onClick={() => {
+            setCurrent(Math.max(0, current - 1));
+          }}
+        >
+          Back
+        </Button>
+        <Button
+          variant="primary"
+          forward={!onLastStep}
+          onClick={() => {
+            setCurrent(onLastStep ? 0 : current + 1);
+          }}
+        >
+          {onLastStep ? "Start again" : "Next step"}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+const keys = [
+  { key: "ArrowUp", cap: "↑" },
+  { key: "ArrowDown", cap: "↓" },
+  { key: "Enter", cap: "Enter" },
+  { key: "Escape", cap: "Esc" },
+  { key: "Tab", cap: "Tab" },
+];
+
+// PROTOTYPE: variant D. The combobox with the keys lit as they are pressed.
+export function KeysDemo() {
+  const [pressed, setPressed] = useState<string | null>(null);
+
+  return (
+    <div
+      className="grid gap-8"
+      onKeyDownCapture={(event) => {
+        setPressed(event.key);
+      }}
+      onKeyUpCapture={() => {
+        setPressed(null);
+      }}
+    >
+      <KeyboardDemo />
+      <div aria-hidden="true" className="flex flex-wrap gap-2.5">
+        {keys.map(({ key, cap }) => (
+          <span
+            key={key}
+            data-down={pressed === key ? "" : undefined}
+            className="proto-keycap"
+          >
+            {cap}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// PROTOTYPE: variant D. A field whose error is shown and announced.
+export function ErrorDemo() {
+  const [email, setEmail] = useState("maria@example");
+  const [error, setError] = useState<string | undefined>();
+
+  return (
+    <form
+      noValidate
+      className="grid gap-5"
+      onSubmit={(event) => {
+        event.preventDefault();
+        setError(
+          /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)
+            ? undefined
+            : "Enter an email address, like name@example.com.",
+        );
+      }}
+    >
+      <Field label="Email" help="For the delivery updates" error={error}>
+        <TextInput
+          type="email"
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value);
+          }}
+        />
+      </Field>
+      <Button type="submit" variant="primary" className="w-fit">
+        Check it
+      </Button>
+    </form>
   );
 }
