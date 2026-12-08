@@ -13,6 +13,9 @@ const demos = {
   motion: dynamic(() => loadDemos().then((demo) => demo.MotionDemo), {
     ssr: false,
   }),
+  keyboard: dynamic(() => loadDemos().then((demo) => demo.KeyboardDemo), {
+    ssr: false,
+  }),
   forward: dynamic(() => loadDemos().then((demo) => demo.ForwardDemo), {
     ssr: false,
   }),

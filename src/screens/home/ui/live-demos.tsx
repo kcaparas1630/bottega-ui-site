@@ -1,6 +1,13 @@
 "use client";
 
-import { Button, Checkbox, CheckboxGroup, Stepper } from "bottega-ui";
+import {
+  Button,
+  Checkbox,
+  CheckboxGroup,
+  Combobox,
+  Field,
+  Stepper,
+} from "bottega-ui";
 import { useRef, useState } from "react";
 import { usePretendWork } from "@/shared/pretend-work";
 
@@ -80,5 +87,28 @@ export function ForwardDemo() {
         and ignores a second press while it works.
       </p>
     </div>
+  );
+}
+
+// PROTOTYPE: the keyboard stop.
+const countries = [
+  { value: "es", label: "Spain" },
+  { value: "pl", label: "Poland" },
+  { value: "pt", label: "Portugal" },
+  { value: "sg", label: "Singapore" },
+  { value: "ie", label: "Ireland" },
+  { value: "cw", label: "Curaçao" },
+  { value: "ci", label: "Côte d’Ivoire" },
+];
+
+export function KeyboardDemo() {
+  return (
+    <Field label="Country" help="Where we ship your order">
+      <Combobox
+        placeholder="Search countries"
+        options={countries}
+        noMatches='No country matches "{query}"'
+      />
+    </Field>
   );
 }
