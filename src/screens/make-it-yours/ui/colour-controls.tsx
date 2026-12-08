@@ -1,10 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { ContrastVerdict } from "../model/colour";
-import type { Colours, ColourToken } from "../model/settings";
-import { contrastChecks } from "../model/token-overrides";
-import { type ColourNote, ColourRow } from "./colour-row";
+import {
+  type ColourField,
+  colourLabels,
+  type Settings,
+} from "../model/settings";
+import type { ColourNote } from "../model/token-overrides";
+import { ColourRow } from "./colour-row";
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -17,76 +20,93 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function labelNote(label: ContrastVerdict): ColourNote {
-  return {
-    under: !label.passes,
-    text: label.passes
-      ? `Ink labels on it: ${label.ratio}.`
-      : `Ink labels on it are ${label.ratio}, under the 4.5:1 text needs. Pick a lighter or darker colour, or change the ink.`,
-  };
-}
-
-function inkNote(verdict: ContrastVerdict, on: string): ColourNote | undefined {
-  if (verdict.passes) return undefined;
-
-  return {
-    under: true,
-    text: `Ink on the ${on} is ${verdict.ratio}, under the 4.5:1 text needs.`,
-  };
-}
+const rows: readonly {
+  group: string;
+  fields: readonly {
+    field: ColourField;
+    help: string;
+  }[];
+}[] = [
+  {
+    group: "Fills",
+    fields: [
+      {
+        field: "colours.primary",
+        help: "colours.primary: the one forward action, and progress",
+      },
+      {
+        field: "colours.error",
+        help: "colours.error: errors and destructive actions",
+      },
+    ],
+  },
+  {
+    group: "Text",
+    fields: [
+      {
+        field: "text.colour",
+        help: "text.colour: words and marks",
+      },
+      {
+        field: "text.mutedColour",
+        help: "text.mutedColour: help and quieter words",
+      },
+    ],
+  },
+  {
+    group: "Border",
+    fields: [
+      {
+        field: "border.colour",
+        help: "border.colour: borders, rules, checked fills, focus",
+      },
+    ],
+  },
+  {
+    group: "Backgrounds",
+    fields: [
+      {
+        field: "background.panel",
+        help: "background.panel: the fill inside every control",
+      },
+      {
+        field: "background.page",
+        help: "background.page: the page behind, and hover fills",
+      },
+    ],
+  },
+];
 
 export function ColourControls({
-  colours,
+  settings,
+  notes,
   onChange,
 }: {
-  colours: Colours;
-  onChange: (token: ColourToken, value: string) => void;
+  settings: Settings;
+  notes: Readonly<Partial<Record<string, ColourNote>>>;
+  onChange: (field: ColourField, value: string) => void;
 }) {
-  const checks = contrastChecks(colours);
-
   return (
     <>
-      <Group title="Forward">
-        <ColourRow
-          label="Forward colour"
-          help="The one forward action, and progress"
-          value={colours["--color-line-yellow"]}
-          onChange={(value) => {
-            onChange("--color-line-yellow", value);
-          }}
-          note={labelNote(checks.labelOnForward)}
-        />
-      </Group>
-      <Group title="Ink">
-        <ColourRow
-          label="Ink"
-          help="Text, borders, checked fills, focus"
-          value={colours["--color-sign-ink"]}
-          onChange={(value) => {
-            onChange("--color-sign-ink", value);
-          }}
-          note={inkNote(checks.inkOnSurface, "surface")}
-        />
-      </Group>
-      <Group title="Surfaces">
-        <ColourRow
-          label="Surface"
-          help="The fill inside every control"
-          value={colours["--color-panel-white"]}
-          onChange={(value) => {
-            onChange("--color-panel-white", value);
-          }}
-        />
-        <ColourRow
-          label="Ground"
-          help="The page behind, and hover fills"
-          value={colours["--color-stone-ground"]}
-          onChange={(value) => {
-            onChange("--color-stone-ground", value);
-          }}
-          note={inkNote(checks.inkOnGround, "ground")}
-        />
-      </Group>
+      {rows.map(({ group, fields }) => (
+        <Group key={group} title={group}>
+          {fields.map(({ field, help }) => (
+            <ColourRow
+              key={field}
+              label={colourLabels[field]}
+              help={help}
+              value={settings.colours[field]}
+              onChange={(value) => {
+                onChange(field, value);
+              }}
+              onUse={(suggestion) => {
+                onChange(suggestion.field, suggestion.colour);
+              }}
+              note={notes[field]}
+            />
+          ))}
+        </Group>
+      ))}
     </>
   );
 }

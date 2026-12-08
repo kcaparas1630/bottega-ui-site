@@ -1,4 +1,4 @@
-import { contrastVerdict, deeper, parseHex } from "../colour";
+import { mixHex, parseHex } from "../colour";
 
 test("reads a typed colour as lowercase #rrggbb, adding a missing #", () => {
   expect(parseHex("#F2B90C")).toBe("#f2b90c");
@@ -12,18 +12,8 @@ test("refuses what is not six hex digits", () => {
   expect(parseHex("")).toBeNull();
 });
 
-test("makes the hover shade an eighth deeper", () => {
-  expect(deeper("#f2b90c")).toBe("#d4a20b");
-  expect(deeper("#2563eb")).toBe("#2057ce");
-});
-
-test("writes contrast rounded down and says whether text passes", () => {
-  expect(contrastVerdict("#000000", "#ffffff")).toEqual({
-    ratio: "21.0:1",
-    passes: true,
-  });
-  expect(contrastVerdict("#777777", "#ffffff")).toEqual({
-    ratio: "4.4:1",
-    passes: false,
-  });
+test("mixes a colour part of the way toward another", () => {
+  expect(mixHex("#aaaaaa", "#000000", 0)).toBe("#aaaaaa");
+  expect(mixHex("#aaaaaa", "#000000", 0.5)).toBe("#555555");
+  expect(mixHex("#555555", "#ffffff", 1)).toBe("#ffffff");
 });
