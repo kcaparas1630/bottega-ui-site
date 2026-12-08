@@ -63,7 +63,9 @@ for (const path of pages) {
       return results.violations.map((violation) => violation.id);
     });
     const scrollsSideways = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth,
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth,
     );
 
     expect(errors).toEqual([]);

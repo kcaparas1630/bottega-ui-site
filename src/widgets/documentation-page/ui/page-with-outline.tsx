@@ -39,7 +39,7 @@ export function PageWithOutline({
       ref={page}
       className="xl:grid xl:grid-cols-[minmax(0,52rem)_13rem] xl:items-start xl:gap-10"
     >
-      <div className="grid max-w-[52rem] gap-16">
+      <div className="grid max-w-[52rem] grid-cols-[minmax(0,1fr)] gap-16">
         <header className="grid gap-6">
           {header}
           <div className="xl:hidden">
