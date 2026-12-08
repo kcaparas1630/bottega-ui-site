@@ -5,7 +5,7 @@ const familyBySlug = {
   button: {
     name: "Button",
     components: ["Button"],
-    detail: "Quiet, primary and destructive, with a loading state.",
+    detail: "Quiet, primary, destructive and link, with a loading state.",
   },
   field: {
     name: "Field",

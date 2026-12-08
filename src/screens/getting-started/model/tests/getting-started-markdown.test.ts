@@ -20,7 +20,7 @@ test("writes each step with its command or code", () => {
 test("lists every family with its plain-text page", () => {
   expect(markdown).toContain("## What is in version 0.1.0");
   expect(markdown).toContain(
-    "- [Button](https://example.com/docs/button.md): Quiet, primary and destructive, with a loading state.",
+    "- [Button](https://example.com/docs/button.md): Quiet, primary, destructive and link, with a loading state.",
   );
   expect(markdown).toContain(
     "- [Field and TextInput](https://example.com/docs/field.md):",
