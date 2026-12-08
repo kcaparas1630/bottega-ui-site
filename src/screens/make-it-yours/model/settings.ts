@@ -9,6 +9,16 @@ export type ColourField =
 
 export type Colours = Record<ColourField, string>;
 
+export const colourLabels: Readonly<Record<ColourField, string>> = {
+  "text.colour": "Text",
+  "text.mutedColour": "Muted text",
+  "background.page": "Page",
+  "background.panel": "Panel",
+  "border.colour": "Border",
+  "colours.primary": "Primary",
+  "colours.error": "Error",
+};
+
 export const houseColours: Colours = {
   "text.colour": "#171715",
   "text.mutedColour": "#55554e",

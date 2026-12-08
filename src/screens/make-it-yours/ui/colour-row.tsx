@@ -3,19 +3,21 @@
 import { Button } from "bottega-ui";
 import { useId, useState } from "react";
 import { parseHex } from "../model/colour";
-import type { ColourNote } from "../model/token-overrides";
+import type { ColourNote, Suggestion } from "../model/token-overrides";
 
 export function ColourRow({
   label,
   help,
   value,
   onChange,
+  onUse,
   note,
 }: {
   label: string;
   help: string;
   value: string;
   onChange: (value: string) => void;
+  onUse: (suggestion: Suggestion) => void;
   note?: ColourNote | undefined;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
@@ -99,15 +101,16 @@ export function ColourRow({
           {note.suggestion && (
             <Button
               onClick={() => {
-                if (note.suggestion) pick(note.suggestion);
+                setDraft(null);
+                if (note.suggestion) onUse(note.suggestion);
               }}
             >
               <span
                 aria-hidden="true"
                 className="size-4 shrink-0 rounded-tag border-2 border-sign-ink"
-                style={{ backgroundColor: note.suggestion }}
+                style={{ backgroundColor: note.suggestion.colour }}
               />
-              Use {note.suggestion}
+              {note.suggestion.action}
             </Button>
           )}
         </div>

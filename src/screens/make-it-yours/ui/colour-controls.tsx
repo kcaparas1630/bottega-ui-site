@@ -1,7 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { ColourField, Settings } from "../model/settings";
+import {
+  type ColourField,
+  colourLabels,
+  type Settings,
+} from "../model/settings";
 import type { ColourNote } from "../model/token-overrides";
 import { ColourRow } from "./colour-row";
 
@@ -20,7 +24,6 @@ const rows: readonly {
   group: string;
   fields: readonly {
     field: ColourField;
-    label: string;
     help: string;
   }[];
 }[] = [
@@ -29,12 +32,10 @@ const rows: readonly {
     fields: [
       {
         field: "colours.primary",
-        label: "Primary",
         help: "colours.primary: the one forward action, and progress",
       },
       {
         field: "colours.error",
-        label: "Error",
         help: "colours.error: errors and destructive actions",
       },
     ],
@@ -44,12 +45,10 @@ const rows: readonly {
     fields: [
       {
         field: "text.colour",
-        label: "Text",
         help: "text.colour: words and marks",
       },
       {
         field: "text.mutedColour",
-        label: "Muted text",
         help: "text.mutedColour: help and quieter words",
       },
     ],
@@ -59,7 +58,6 @@ const rows: readonly {
     fields: [
       {
         field: "border.colour",
-        label: "Border",
         help: "border.colour: borders, rules, checked fills, focus",
       },
     ],
@@ -69,12 +67,10 @@ const rows: readonly {
     fields: [
       {
         field: "background.panel",
-        label: "Panel",
         help: "background.panel: the fill inside every control",
       },
       {
         field: "background.page",
-        label: "Page",
         help: "background.page: the page behind, and hover fills",
       },
     ],
@@ -94,14 +90,17 @@ export function ColourControls({
     <>
       {rows.map(({ group, fields }) => (
         <Group key={group} title={group}>
-          {fields.map(({ field, label, help }) => (
+          {fields.map(({ field, help }) => (
             <ColourRow
               key={field}
-              label={label}
+              label={colourLabels[field]}
               help={help}
               value={settings.colours[field]}
               onChange={(value) => {
                 onChange(field, value);
+              }}
+              onUse={(suggestion) => {
+                onChange(suggestion.field, suggestion.colour);
               }}
               note={notes[field]}
             />

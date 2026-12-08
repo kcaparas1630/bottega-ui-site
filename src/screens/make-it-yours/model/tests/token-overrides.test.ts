@@ -108,9 +108,12 @@ test("a colour that cannot be read gets a darker one that can", () => {
   expect(note?.text).toMatch(
     /^Text is hard to read with this colour\. Try #[0-9a-f]{6}, the nearest darker colour that reads\.$/,
   );
-  expect(note?.suggestion).toMatch(/^#[0-9a-f]{6}$/);
+  expect(note?.suggestion?.field).toBe("text.mutedColour");
+  expect(note?.suggestion?.action).toBe(
+    `Use ${note?.suggestion?.colour ?? ""}`,
+  );
 
-  const fixed = withColour("text.mutedColour", note?.suggestion ?? "");
+  const fixed = withColour("text.mutedColour", note?.suggestion?.colour ?? "");
 
   expect(themeResult(fixed).accepted).toBe(true);
 });
@@ -121,13 +124,17 @@ test("a changed colour that makes other text unreadable gets one that fixes it",
   const note = notes["background.panel"];
 
   expect(notes["text.colour"]?.text).toBe(
-    "Hard to read with a colour you changed. Its row has a fix.",
+    `Hard to read with the Panel colour you changed. Try ${note?.suggestion?.colour ?? ""} for Panel, the nearest lighter colour that fixes it.`,
   );
+  expect(notes["text.colour"]?.suggestion).toEqual({
+    ...note?.suggestion,
+    action: `Set Panel to ${note?.suggestion?.colour ?? ""}`,
+  });
   expect(note?.text).toMatch(
     /^This colour makes the marked text hard to read\. Try #[0-9a-f]{6}, the nearest lighter colour that fixes it\.$/,
   );
   expect(
-    themeResult(withColour("background.panel", note?.suggestion ?? ""))
+    themeResult(withColour("background.panel", note?.suggestion?.colour ?? ""))
       .accepted,
   ).toBe(true);
 });
@@ -142,4 +149,61 @@ test("no note says a contrast ratio", () => {
       expect(note?.text).not.toMatch(/:1/);
     }
   }
+});
+
+const breakingSettings = [
+  ["text.mutedColour", "#aaaaaa"],
+  ["background.panel", "#555555"],
+  ["background.page", "#222222"],
+  ["colours.error", "#ffaaaa"],
+  ["text.colour", "#bbbbbb"],
+] as const;
+
+test.each(breakingSettings)(
+  "every row marked for %s %s offers a change that clears it",
+  (field, value) => {
+    const settings = withColour(field, value);
+    const notes = Object.entries(colourNotes(settings)).filter(
+      ([, note]) => note?.under,
+    );
+
+    expect(themeResult(settings).outcome).toBe("refused");
+    expect(notes.length).toBeGreaterThan(0);
+
+    for (const [marked, note] of notes) {
+      const suggestion = note?.suggestion;
+
+      expect(suggestion, marked).toBeDefined();
+      if (!suggestion) continue;
+
+      const after = themeResult({
+        ...settings,
+        colours: { ...settings.colours, [suggestion.field]: suggestion.colour },
+      });
+      const stillRefused = after.accepted
+        ? []
+        : after.refusals.map(({ field: refused }) => refused);
+
+      expect(stillRefused, marked).not.toContain(marked);
+    }
+  },
+);
+
+test("an untouched row suggests fixing the colour that was changed", () => {
+  const notes = colourNotes(withColour("text.colour", "#bbbbbb"));
+
+  expect(notes["colours.primary"]?.suggestion?.field).toBe("text.colour");
+  expect(notes["colours.primary"]?.suggestion?.action).toMatch(
+    /^Set Text to #[0-9a-f]{6}$/,
+  );
+});
+
+test("every row gives the same colour for the colour that was changed", () => {
+  const notes = colourNotes(withColour("text.colour", "#bbbbbb"));
+  const own = notes["text.colour"]?.suggestion;
+
+  expect(notes["colours.primary"]?.suggestion?.colour).toBe(own?.colour);
+  expect(
+    themeResult(withColour("text.colour", own?.colour ?? "")).accepted,
+  ).toBe(true);
 });
