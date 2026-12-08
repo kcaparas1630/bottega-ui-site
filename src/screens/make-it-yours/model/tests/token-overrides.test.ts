@@ -3,6 +3,7 @@ import {
   changedTokens,
   colourNotes,
   overrideCss,
+  refusalSummary,
   themeOf,
   themeResult,
 } from "../token-overrides";
@@ -206,4 +207,31 @@ test("every row gives the same colour for the colour that was changed", () => {
   expect(
     themeResult(withColour("text.colour", own?.colour ?? "")).accepted,
   ).toBe(true);
+});
+
+test("the summary offers one change when one change fixes every marked row", () => {
+  const notes = colourNotes(withColour("background.panel", "#555555"));
+  const summary = refusalSummary(notes);
+
+  expect(summary.marked).toBe(4);
+  expect(summary.oneFix?.field).toBe("background.panel");
+  expect(
+    themeResult(withColour("background.panel", summary.oneFix?.colour ?? ""))
+      .accepted,
+  ).toBe(true);
+});
+
+test("the summary counts the marked rows when their fixes differ", () => {
+  const settings = {
+    ...houseSettings,
+    colours: {
+      ...houseSettings.colours,
+      "text.mutedColour": "#aaaaaa",
+      "colours.error": "#ffaaaa",
+    },
+  };
+  const summary = refusalSummary(colourNotes(settings));
+
+  expect(summary.marked).toBeGreaterThan(1);
+  expect(summary.oneFix).toBeUndefined();
 });

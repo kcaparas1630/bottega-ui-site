@@ -11,6 +11,8 @@ import {
 import {
   colourNotes,
   overrideCss,
+  type RefusalSummary,
+  refusalSummary,
   type ThemeResult,
   themeResult,
   type TokenValue,
@@ -22,6 +24,21 @@ import { ComponentsPreview } from "./components-preview";
 import { CornerAndMotionControls } from "./corner-and-motion-controls";
 import { Tabs } from "./tabs";
 import { TypeControls } from "./type-controls";
+
+function refusedMessage(summary: RefusalSummary, onColours: boolean) {
+  const opening =
+    "Some text would be hard to read with these colours, so the preview keeps your last readable colours.";
+
+  if (summary.oneFix) return `${opening} One change fixes all of it.`;
+
+  const where = onColours ? "marked below" : "on the Colours tab";
+  const count =
+    summary.marked === 1
+      ? `1 colour ${where} needs a change.`
+      : `${String(summary.marked)} colours ${where} need a change.`;
+
+  return `${opening} ${count}`;
+}
 
 const views = [
   { id: "controls", label: "Controls" },
@@ -55,6 +72,8 @@ export function TokenEditor() {
   const codeDialog = useDialog();
   const result: ThemeResult = themeResult(settings);
   const refused = !result.accepted;
+  const notes = colourNotes(settings);
+  const summary = refusalSummary(notes);
   const changed = refused || shown.length > 0;
 
   const apply = (next: Settings) => {
@@ -134,17 +153,41 @@ export function TokenEditor() {
           role="tabpanel"
           className="min-h-0 flex-1 px-5 pb-28 sm:pb-10 lg:overflow-y-auto"
         >
-          <p
-            role="status"
+          <div
             className={
               refused
-                ? "mt-4 border-l-4 border-signal-red pl-3 text-sm leading-snug font-bold text-signal-red"
-                : "sr-only"
+                ? "mt-4 grid justify-items-start gap-2 border-l-4 border-signal-red pl-3"
+                : undefined
             }
           >
-            {refused &&
-              "Some text would be hard to read with these colours. Each colour marked below says what to change. The preview keeps your last readable colours."}
-          </p>
+            <p
+              role="status"
+              className={
+                refused
+                  ? "text-sm leading-snug font-bold text-signal-red"
+                  : "sr-only"
+              }
+            >
+              {refused && refusedMessage(summary, controlTab === "colours")}
+            </p>
+            {refused && summary.oneFix && (
+              <Button
+                onClick={() => {
+                  if (summary.oneFix) {
+                    changeColour(summary.oneFix.field, summary.oneFix.colour);
+                    setResets((count) => count + 1);
+                  }
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="size-4 shrink-0 rounded-tag border-2 border-sign-ink"
+                  style={{ backgroundColor: summary.oneFix.colour }}
+                />
+                {summary.oneFix.action}
+              </Button>
+            )}
+          </div>
           <p className="pt-4 text-sm font-bold text-timetable-grey lg:hidden">
             Only the preview restyles. Your changes show on the Preview tab.
           </p>
@@ -152,7 +195,7 @@ export function TokenEditor() {
             <ColourControls
               key={resets}
               settings={settings}
-              notes={colourNotes(settings)}
+              notes={notes}
               onChange={changeColour}
             />
           )}

@@ -354,3 +354,33 @@ export function colourNotes(settings: Settings) {
 
   return notes;
 }
+
+export type RefusalSummary = {
+  marked: number;
+  oneFix: Suggestion | undefined;
+};
+
+export function refusalSummary(
+  notes: Readonly<Partial<Record<string, ColourNote>>>,
+): RefusalSummary {
+  const marked = Object.values(notes).filter((note) => note?.under);
+  const fixes = new Map(
+    marked.flatMap((note) =>
+      note?.suggestion
+        ? [
+            [
+              `${note.suggestion.field} ${note.suggestion.colour}`,
+              note.suggestion,
+            ],
+          ]
+        : [],
+    ),
+  );
+  const everyRowHasOne = marked.every((note) => note?.suggestion);
+
+  return {
+    marked: marked.length,
+    oneFix:
+      everyRowHasOne && fixes.size === 1 ? [...fixes.values()][0] : undefined,
+  };
+}
