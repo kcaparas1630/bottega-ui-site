@@ -59,7 +59,7 @@ export const tableFamily: FamilyContent = {
         The first column names each row, and the last numeric column is its
         value. Below 40rem of its own width a table reads as a list, one item
         per row, and stays a table to a screen reader. It follows the width of
-        the space it is placed in, not the screen&apos;s.
+        the space it is placed in.
       </p>
     </>
   ),

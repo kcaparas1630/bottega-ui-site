@@ -51,7 +51,7 @@ export const codeBlockFamily: FamilyContent = {
         <p>
           Pass the code as <Code>code</Code> and its language as{" "}
           <Code>language</Code>. To colour it, install Shiki with{" "}
-          <Code>bun add shiki</Code>, call <Code>highlightCode</Code> on the
+          <Code>npm install shiki</Code>, call <Code>highlightCode</Code> on the
           server and pass what it returns as <Code>colouredLines</Code>, so no
           highlighter is sent to the browser.
         </p>
