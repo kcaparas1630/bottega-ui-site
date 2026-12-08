@@ -5,7 +5,7 @@ const familyBySlug = {
   button: {
     name: "Button",
     components: ["Button"],
-    detail: "Quiet, primary and destructive, with a loading state.",
+    detail: "Quiet, primary, destructive and link, with a loading state.",
   },
   field: {
     name: "Field",
@@ -21,6 +21,11 @@ const familyBySlug = {
     name: "Select",
     components: ["Select"],
     detail: "One option from a fixed list.",
+  },
+  combobox: {
+    name: "Combobox",
+    components: ["Combobox"],
+    detail: "One choice from a long list, found by typing.",
   },
   checkbox: {
     name: "Checkbox",
@@ -51,6 +56,67 @@ const familyBySlug = {
     name: "Carousel",
     components: ["Carousel", "CarouselSlide"],
     detail: "Slides that scroll and snap, reachable by keyboard.",
+  },
+  dialog: {
+    name: "Dialog",
+    components: ["Dialog", "Confirm", "DialogClose"],
+    detail:
+      "A panel in the middle of the screen, and a question before a destructive action.",
+  },
+  sheet: {
+    name: "Sheet",
+    components: ["Sheet"],
+    detail: "A panel that opens over the page from an edge.",
+  },
+  popover: {
+    name: "Popover",
+    components: ["Popover", "PopoverClose"],
+    detail: "A panel that opens from any button and holds anything.",
+  },
+  tooltip: {
+    name: "Tooltip",
+    components: ["Tooltip"],
+    detail: "A question mark that opens a short note.",
+  },
+  menu: {
+    name: "Menu",
+    components: ["Menu", "MenuItem", "MenuSeparator", "MenuGroup"],
+    detail: "A list of actions that opens from a button.",
+  },
+  toast: {
+    name: "Toast",
+    components: ["ToastProvider"],
+    detail: "A short message about something that just happened.",
+  },
+  tabs: {
+    name: "Tabs",
+    components: ["Tabs"],
+    detail: "Panels under a named row of tabs.",
+  },
+  breadcrumbs: {
+    name: "Breadcrumbs",
+    components: ["Breadcrumbs", "Breadcrumb"],
+    detail: "Where a page sits, as links to the pages above it.",
+  },
+  pager: {
+    name: "Pager",
+    components: ["Pager"],
+    detail: "The previous and next links at the foot of a page.",
+  },
+  accordion: {
+    name: "Accordion",
+    components: ["Accordion", "AccordionItem"],
+    detail: "Titles that each open a panel beneath them.",
+  },
+  table: {
+    name: "Table",
+    components: ["Table", "TableBody", "TableRow", "TableFooter"],
+    detail: "Rows and columns that read as a list when narrow.",
+  },
+  "code-block": {
+    name: "Code block",
+    components: ["CodeBlock"],
+    detail: "Code with its language, marked lines and a Copy button.",
   },
 } as const;
 

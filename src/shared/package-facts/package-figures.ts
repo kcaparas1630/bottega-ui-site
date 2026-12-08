@@ -2,10 +2,10 @@ import { componentCount, familyCount } from "@/shared/site-map";
 import { refuseFactsRecordedForAnotherVersion } from "./installed-version";
 
 const recorded = {
-  version: "0.1.2",
-  browserTests: 159,
-  hostTests: 68,
-  screenshotStates: 111,
+  version: "0.4.0",
+  browserTests: 372,
+  hostTests: 245,
+  screenshotStates: 230,
   accessibilityViolations: 0,
 } as const;
 

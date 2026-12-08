@@ -66,3 +66,81 @@ export const textareaCardAlt = familyCardAlt("textarea");
 export function textareaSocialCard() {
   return familySocialCard("textarea");
 }
+
+export const dialogCardAlt = familyCardAlt("dialog");
+
+export function dialogSocialCard() {
+  return familySocialCard("dialog");
+}
+
+export const sheetCardAlt = familyCardAlt("sheet");
+
+export function sheetSocialCard() {
+  return familySocialCard("sheet");
+}
+
+export const popoverCardAlt = familyCardAlt("popover");
+
+export function popoverSocialCard() {
+  return familySocialCard("popover");
+}
+
+export const tooltipCardAlt = familyCardAlt("tooltip");
+
+export function tooltipSocialCard() {
+  return familySocialCard("tooltip");
+}
+
+export const menuCardAlt = familyCardAlt("menu");
+
+export function menuSocialCard() {
+  return familySocialCard("menu");
+}
+
+export const toastCardAlt = familyCardAlt("toast");
+
+export function toastSocialCard() {
+  return familySocialCard("toast");
+}
+
+export const tabsCardAlt = familyCardAlt("tabs");
+
+export function tabsSocialCard() {
+  return familySocialCard("tabs");
+}
+
+export const breadcrumbsCardAlt = familyCardAlt("breadcrumbs");
+
+export function breadcrumbsSocialCard() {
+  return familySocialCard("breadcrumbs");
+}
+
+export const pagerCardAlt = familyCardAlt("pager");
+
+export function pagerSocialCard() {
+  return familySocialCard("pager");
+}
+
+export const accordionCardAlt = familyCardAlt("accordion");
+
+export function accordionSocialCard() {
+  return familySocialCard("accordion");
+}
+
+export const tableCardAlt = familyCardAlt("table");
+
+export function tableSocialCard() {
+  return familySocialCard("table");
+}
+
+export const codeBlockCardAlt = familyCardAlt("code-block");
+
+export function codeBlockSocialCard() {
+  return familySocialCard("code-block");
+}
+
+export const comboboxCardAlt = familyCardAlt("combobox");
+
+export function comboboxSocialCard() {
+  return familySocialCard("combobox");
+}

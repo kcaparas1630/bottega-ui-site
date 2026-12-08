@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "bottega-ui";
+import Link from "next/link";
 import { usePretendWork } from "@/shared/pretend-work";
 import { Specimen, Specimens } from "@/shared/specimen";
 
@@ -36,6 +37,22 @@ export function ButtonStates() {
         <Button variant="destructive">Delete this address</Button>
       </Specimen>
       <Specimen
+        name="Link"
+        note="Underlined ink text at the height of its words, for an action inside a sentence. Hover or press it and the underline thickens. It never carries the forward arrow."
+      >
+        <p className="text-base">
+          Didn&apos;t get the email? <Button variant="link">Resend code</Button>
+        </p>
+      </Specimen>
+      <Specimen
+        name="Rendered as a link"
+        note="Given a link in render, it is a real link that goes to another page, drawn as a button. It takes the forward arrow, and has no loading or disabled state."
+      >
+        <Button variant="primary" forward render={<Link href="/docs" />}>
+          Get started
+        </Button>
+      </Specimen>
+      <Specimen
         name="Forward"
         note="A primary button with forward set carries an arrow, which assistive technology does not read. Hover or hold it down and the arrow departs 3px."
       >
@@ -55,11 +72,14 @@ export function ButtonStates() {
           <Button variant="destructive" disabled>
             Delete
           </Button>
+          <Button variant="link" disabled>
+            Resend code
+          </Button>
         </div>
       </Specimen>
       <Specimen
         name="Loading"
-        note="Each variant keeps its resting fill and shows a mark travelling along its bottom. It keeps its name, is announced as busy and ignores presses. Under reduced motion the mark spans the button and fades in and out."
+        note="Each variant keeps its resting fill and shows a mark travelling along its bottom. It keeps its name, is announced as busy and ignores presses. On a link button the underline becomes the mark. Under reduced motion the mark is a third of the width, held in the middle of its faint groove, and fades in place."
       >
         <div className="flex flex-wrap gap-3">
           <Button loading>Saving</Button>
@@ -68,6 +88,9 @@ export function ButtonStates() {
           </Button>
           <Button variant="destructive" loading>
             Deleting
+          </Button>
+          <Button variant="link" loading>
+            Resending
           </Button>
         </div>
       </Specimen>

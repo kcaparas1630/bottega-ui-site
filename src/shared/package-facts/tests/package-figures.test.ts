@@ -6,13 +6,13 @@ import {
 
 test("reports the figures recorded for the installed version", () => {
   expect(readPackageFigures()).toEqual({
-    version: "0.1.2",
-    tests: 227,
-    browserTests: 159,
-    screenshotStates: 111,
+    version: "0.4.0",
+    tests: 617,
+    browserTests: 372,
+    screenshotStates: 230,
     accessibilityViolations: 0,
-    components: 15,
-    families: 10,
+    components: 39,
+    families: 23,
   });
 });
 

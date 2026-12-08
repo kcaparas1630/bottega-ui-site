@@ -17,6 +17,19 @@ const pages = [
   "/docs/stepper",
   "/docs/list",
   "/docs/carousel",
+  "/docs/dialog",
+  "/docs/sheet",
+  "/docs/popover",
+  "/docs/tooltip",
+  "/docs/menu",
+  "/docs/toast",
+  "/docs/tabs",
+  "/docs/breadcrumbs",
+  "/docs/pager",
+  "/docs/accordion",
+  "/docs/table",
+  "/docs/code-block",
+  "/docs/combobox",
   "/compositions",
   "/make-it-yours",
   "/changelog",
@@ -53,7 +66,9 @@ for (const path of pages) {
       return results.violations.map((violation) => violation.id);
     });
     const scrollsSideways = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth,
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth,
     );
 
     expect(errors).toEqual([]);

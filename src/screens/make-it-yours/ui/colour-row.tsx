@@ -1,21 +1,23 @@
 "use client";
 
+import { Button } from "bottega-ui";
 import { useId, useState } from "react";
 import { parseHex } from "../model/colour";
-
-export type ColourNote = { text: string; under: boolean };
+import type { ColourNote, Suggestion } from "../model/token-overrides";
 
 export function ColourRow({
   label,
   help,
   value,
   onChange,
+  onUse,
   note,
 }: {
   label: string;
   help: string;
   value: string;
   onChange: (value: string) => void;
+  onUse: (suggestion: Suggestion) => void;
   note?: ColourNote | undefined;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
@@ -79,16 +81,39 @@ export function ColourRow({
         </p>
       )}
       {note && (
-        <p
-          id={`${id}-note`}
+        <div
           className={
             note.under
-              ? "border-l-4 border-signal-red pl-3 text-sm leading-snug font-bold text-signal-red"
-              : "text-sm leading-snug text-timetable-grey"
+              ? "grid justify-items-start gap-2 border-l-4 border-signal-red pl-3"
+              : "grid justify-items-start gap-2"
           }
         >
-          {note.text}
-        </p>
+          <p
+            id={`${id}-note`}
+            className={
+              note.under
+                ? "text-sm leading-snug font-bold text-signal-red"
+                : "text-sm leading-snug text-timetable-grey"
+            }
+          >
+            {note.text}
+          </p>
+          {note.suggestion && (
+            <Button
+              onClick={() => {
+                setDraft(null);
+                if (note.suggestion) onUse(note.suggestion);
+              }}
+            >
+              <span
+                aria-hidden="true"
+                className="size-4 shrink-0 rounded-tag border-2 border-sign-ink"
+                style={{ backgroundColor: note.suggestion.colour }}
+              />
+              {note.suggestion.action}
+            </Button>
+          )}
+        </div>
       )}
     </div>
   );
