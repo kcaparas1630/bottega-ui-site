@@ -37,12 +37,12 @@ export function PageWithOutline({
   return (
     <div
       ref={page}
-      className="xl:grid xl:grid-cols-[minmax(0,52rem)_13rem] xl:items-start xl:gap-10"
+      className="2xl:grid 2xl:grid-cols-[minmax(0,52rem)_13rem] 2xl:items-start 2xl:gap-10"
     >
       <div className="grid max-w-[52rem] grid-cols-[minmax(0,1fr)] gap-16">
         <header className="grid gap-6">
           {header}
-          <div className="xl:hidden">
+          <div className="2xl:hidden">
             {listed && (
               <details className="group rounded-panel border-2 border-sign-ink bg-panel-white">
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 text-lg font-bold focus-visible:focus-ring [&::-webkit-details-marker]:hidden">
@@ -60,7 +60,7 @@ export function PageWithOutline({
         {children}
       </div>
 
-      <aside className="sticky top-8 hidden max-h-[calc(100svh-4rem)] overflow-y-auto xl:block">
+      <aside className="sticky top-8 hidden max-h-[calc(100svh-4rem)] overflow-y-auto 2xl:block">
         {listed && (
           <nav aria-label="On this page" className="grid gap-2">
             <p className="px-3 text-sm font-bold text-timetable-grey">
