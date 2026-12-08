@@ -101,11 +101,18 @@ export function previewProperties(settings: Settings): CSSProperties {
   return themeTokens(settings);
 }
 
+const graphicContrastMinimum = 3;
+
 export function contrastChecks(settings: Settings) {
   const tokens = themeTokens(settings);
   const { colours } = settings;
   const text = colours["text.colour"];
   const panel = colours["background.panel"];
+  const page = colours["background.page"];
+  const onBoth = (colour: string, minimum?: number) => ({
+    panel: contrastVerdict(colour, panel, minimum),
+    page: contrastVerdict(colour, page, minimum),
+  });
 
   return {
     labelOnPrimary: contrastVerdict(
@@ -116,8 +123,9 @@ export function contrastChecks(settings: Settings) {
       tokens["--color-on-red"] ?? panel,
       colours["colours.error"],
     ),
-    textOnPanel: contrastVerdict(text, panel),
-    textOnPage: contrastVerdict(text, colours["background.page"]),
-    mutedOnPanel: contrastVerdict(colours["text.mutedColour"], panel),
+    text: onBoth(text),
+    mutedText: onBoth(colours["text.mutedColour"]),
+    border: onBoth(colours["border.colour"], graphicContrastMinimum),
+    error: onBoth(colours["colours.error"]),
   };
 }

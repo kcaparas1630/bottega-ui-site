@@ -26,16 +26,18 @@ function labelNote(label: ContrastVerdict): ColourNote {
   };
 }
 
-function textNote(
-  verdict: ContrastVerdict,
-  what: string,
-  on: string,
-): ColourNote | undefined {
+type OnBoth = { panel: ContrastVerdict; page: ContrastVerdict };
+
+function bothNote(check: OnBoth, what: string): ColourNote | undefined {
+  const [on, verdict] = check.panel.passes
+    ? (["page", check.page] as const)
+    : (["panel", check.panel] as const);
+
   if (verdict.passes) return undefined;
 
   return {
     under: true,
-    text: `${what} on the ${on} is ${verdict.ratio}, under the 4.5:1 text needs.`,
+    text: `${what} on the ${on} is ${verdict.ratio}, under the ${verdict.minimum} it needs.`,
   };
 }
 
@@ -114,10 +116,12 @@ export function ColourControls({
   const checks = contrastChecks(settings);
   const notes: Partial<Record<ColourField, ColourNote | undefined>> = {
     "colours.primary": labelNote(checks.labelOnPrimary),
-    "colours.error": labelNote(checks.labelOnError),
-    "text.colour": textNote(checks.textOnPanel, "Text", "panel"),
-    "text.mutedColour": textNote(checks.mutedOnPanel, "Muted text", "panel"),
-    "background.page": textNote(checks.textOnPage, "Text", "page"),
+    "colours.error":
+      bothNote(checks.error, "An error message") ??
+      labelNote(checks.labelOnError),
+    "text.colour": bothNote(checks.text, "Text"),
+    "text.mutedColour": bothNote(checks.mutedText, "Muted text"),
+    "border.colour": bothNote(checks.border, "A border"),
   };
 
   return (
