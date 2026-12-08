@@ -1,6 +1,5 @@
 const hexDigits = "0123456789abcdef";
 const hexLength = 7;
-const hoverShade = 0.875;
 const textContrastMinimum = 4.5;
 
 function isHex(value: string) {
@@ -24,18 +23,6 @@ function channels(hex: string) {
   return [1, 3, 5].map((start) =>
     Number.parseInt(hex.slice(start, start + 2), 16),
   );
-}
-
-function toHex(values: number[]) {
-  const digits = values.map((value) =>
-    Math.round(value).toString(16).padStart(2, "0"),
-  );
-
-  return `#${digits.join("")}`;
-}
-
-export function deeper(hex: string) {
-  return toHex(channels(hex).map((value) => value * hoverShade));
 }
 
 function linear(channel: number) {
