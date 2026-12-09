@@ -21,10 +21,12 @@ const look = themeVariables(${JSON.stringify(night?.theme, null, 2)});`;
 const agentCode = `${llmsText(siteAddress).split("\n").slice(0, 14).join("\n")}\n…`;
 
 function Reason({
+  station,
   head,
   body,
   children,
 }: {
+  station: string;
   head: string;
   body: ReactNode;
   children: ReactNode;
@@ -35,10 +37,16 @@ function Reason({
       className="grid items-start gap-x-12 gap-y-6 border-t-2 border-sign-ink pt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
     >
       <div className="t-stagger grid gap-3">
-        <h3 className="t-stagger-line t-stagger-line--1 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight font-extrabold tracking-[-0.02em]">
+        <p
+          aria-hidden="true"
+          className="ws-station t-stagger-line t-stagger-line--1"
+        >
+          {station}
+        </p>
+        <h3 className="t-stagger-line t-stagger-line--2 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight font-extrabold tracking-[-0.02em]">
           {head}
         </h3>
-        <p className="t-stagger-line t-stagger-line--2 max-w-[30rem] text-lg leading-relaxed font-medium text-timetable-grey">
+        <p className="t-stagger-line t-stagger-line--3 max-w-[30rem] text-lg leading-relaxed font-medium text-timetable-grey">
           {body}
         </p>
       </div>
@@ -71,16 +79,18 @@ export function VariantShowcase() {
             data-split-lines
             className="max-w-[16ch] text-[clamp(2.5rem,6vw,5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]"
           >
-            Four looks, one package.
+            How the workshop works.
           </h2>
           <ol className="grid gap-14">
             <Reason
+              station="Materials"
               head="Themed by tokens"
               body="Colour, type, corners and motion. Set them once and every component follows. The package checks the contrast for you."
             >
               <CodeBlock code={themeCode} label="A whole look" />
             </Reason>
             <Reason
+              station="Inspection"
               head="Tested in a real browser"
               body="Arrow keys, focus and errors read aloud are checked on every change, in the browsers your visitors use."
             >
@@ -97,6 +107,7 @@ export function VariantShowcase() {
               </div>
             </Reason>
             <Reason
+              station="Repairs"
               head="Installed, then updated"
               body="It is a dependency. A fix reaches you with npm update, and your look stays where you put it."
             >
@@ -114,8 +125,9 @@ export function VariantShowcase() {
               </div>
             </Reason>
             <Reason
+              station="Apprentices"
               head="Readable by agents"
-              body="Every page is also plain Markdown, indexed in one llms.txt. Give it to your agent and it writes the code the docs show."
+              body="A workshop takes apprentices. Every page is also plain Markdown, indexed in one llms.txt, so your agent learns the parts before it uses them."
             >
               <CodeBlock code={agentCode} label="llms.txt, the first lines" />
             </Reason>

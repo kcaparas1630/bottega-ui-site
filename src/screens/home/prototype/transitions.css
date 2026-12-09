@@ -743,3 +743,281 @@
     animation: none;
   }
 }
+
+/* ================= Round 4: the workshop ================= */
+/* The bench: a pegboard of holes in whatever ink the look has. */
+.proto-show {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-sign-ink) 22%, transparent) 1.6px,
+    transparent 2.2px
+  );
+  background-size: 28px 28px;
+  background-position: 14px 14px;
+}
+
+/* The dictionary entry, typed. */
+.ws-definition {
+  max-width: 34rem;
+  font-family: var(--ws-typed), ui-monospace, monospace;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-sign-ink);
+}
+.ws-definition b {
+  font-weight: 700;
+  background: var(--color-line-yellow);
+  color: var(--color-on-yellow);
+  padding: 0 0.3em;
+}
+
+/* A paint pot on each look button: that look's own four colours. */
+.ws-pot {
+  display: inline-flex;
+  margin-right: 0.6rem;
+  vertical-align: -0.2em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ws-pot i {
+  display: block;
+  width: 0.55rem;
+  height: 1.05rem;
+}
+
+/* The job ticket. Workshop property: its paper and type never change. */
+.ws-hang {
+  --kraft: #e9d6a3;
+  --ws-ink: #171715;
+  position: relative;
+  justify-self: start;
+  width: min(100%, 22rem);
+  transform-origin: 50% -2.5rem;
+  animation: ws-swing 1500ms cubic-bezier(0.3, 0.6, 0.3, 1) 300ms both;
+}
+@media (min-width: 1280px) {
+  .ws-hang {
+    margin-top: 2.5rem;
+    width: 100%;
+    rotate: 2.5deg;
+  }
+}
+.ws-string {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 1.4rem);
+  width: 2px;
+  height: 3.9rem;
+  background: var(--color-sign-ink);
+  display: none;
+}
+@media (min-width: 1280px) {
+  .ws-string {
+    display: block;
+  }
+}
+.ws-ticket {
+  --cut: 26px;
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    0 100%,
+    0 var(--cut)
+  );
+  background: var(--ws-ink);
+  padding: 2px;
+}
+.ws-ticket-in {
+  clip-path: polygon(
+    calc(var(--cut) - 1px) 0,
+    calc(100% - var(--cut) + 1px) 0,
+    100% calc(var(--cut) - 1px),
+    100% 100%,
+    0 100%,
+    0 calc(var(--cut) - 1px)
+  );
+  position: relative;
+  background: var(--kraft);
+  color: var(--ws-ink);
+  padding: 2.6rem 1.1rem 1.25rem;
+  font-family: var(--ws-typed), ui-monospace, monospace;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.ws-hole {
+  position: absolute;
+  top: 0.8rem;
+  left: 50%;
+  width: 1rem;
+  height: 1rem;
+  margin-left: -0.5rem;
+  border: 2px solid var(--ws-ink);
+  border-radius: 50%;
+  background: var(--color-stone-ground);
+}
+.ws-ticket-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--ws-ink);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--ws-stencil), sans-serif;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.ws-row {
+  display: grid;
+  grid-template-columns: 5.4rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.32rem 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--ws-ink) 45%, transparent);
+}
+.ws-row dt {
+  font-weight: 700;
+}
+.ws-row:last-child {
+  border-bottom: 0;
+}
+.ws-paints {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.15rem 0.5rem;
+}
+.ws-paint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+}
+.ws-paint i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1.5px solid var(--ws-ink);
+  border-radius: 50%;
+  flex: none;
+}
+
+/* The inspection stamp thumps onto the ticket after each repaint. */
+.ws-stamp {
+  position: absolute;
+  right: -0.4rem;
+  bottom: -1.1rem;
+  width: 7.4rem;
+  rotate: -14deg;
+  fill: none;
+  stroke: #b01e14;
+  stroke-width: 3;
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+  animation: ws-thump 420ms cubic-bezier(0.2, 1.4, 0.4, 1) 1150ms both;
+}
+.ws-ticket-in {
+  overflow: visible;
+  padding-bottom: 4.4rem;
+}
+.ws-stamp text {
+  fill: #b01e14;
+  stroke: none;
+  font-family: var(--ws-stencil), sans-serif;
+}
+.ws-stamp-ring {
+  font-size: 9.6px;
+  letter-spacing: 0.06em;
+}
+.ws-stamp-big {
+  font-size: 22px;
+}
+.ws-stamp-small {
+  font-size: 12px;
+  font-family: var(--ws-typed), monospace;
+  font-weight: 700;
+}
+@keyframes ws-thump {
+  from {
+    opacity: 0;
+    scale: 2.2;
+  }
+  60% {
+    opacity: 0.95;
+  }
+}
+@keyframes ws-swing {
+  0% {
+    transform: rotate(9deg);
+  }
+  35% {
+    transform: rotate(-5deg);
+  }
+  65% {
+    transform: rotate(2.5deg);
+  }
+  85% {
+    transform: rotate(-1deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Station names, stencilled as on a crate. */
+.ws-station {
+  font-family: var(--ws-stencil), sans-serif;
+  font-size: clamp(2.5rem, 4.8vw, 4.5rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--color-sign-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-hang,
+  .ws-stamp {
+    animation: none;
+  }
+}
+.ws-ticket-head,
+.ws-station,
+.ws-stamp text {
+  font-weight: 800;
+}
+.ws-stamp-small {
+  font-weight: 700;
+}
+/* Workshop fit-and-finish. */
+.proto-show {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-sign-ink) 15%, transparent) 1.5px,
+    transparent 2.1px
+  );
+}
+@media (min-width: 1024px) {
+  .ws-definition {
+    justify-self: end;
+    align-self: end;
+    max-width: 26rem;
+    padding-bottom: 0.5rem;
+  }
+}
+.ws-row--stack {
+  grid-template-columns: 1fr;
+  gap: 0.2rem;
+}
+.ws-ticket-in {
+  padding-bottom: 5.2rem;
+}
+.ws-stamp {
+  right: 0.5rem;
+  bottom: 0.4rem;
+  width: 6.6rem;
+}
+@media (min-width: 1280px) {
+  .ws-hang {
+    margin-top: 2rem;
+  }
+}
+.ws-ticket-in { padding-bottom: 6.6rem; }

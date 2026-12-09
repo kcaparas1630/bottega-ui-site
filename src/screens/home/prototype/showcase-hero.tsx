@@ -9,6 +9,7 @@ import { Fraunces, JetBrains_Mono, Nunito } from "next/font/google";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { InstallActions } from "../ui/install-actions";
+import { JobTicket, materialsOf } from "./job-ticket";
 import { looks } from "./looks";
 import { BloomScene, HouseScene, MaisonScene, NightScene } from "./scenes";
 
@@ -73,7 +74,13 @@ const scenes = [HouseScene, NightScene, MaisonScene, BloomScene];
 const firstHold = 2600;
 const hold = 5200;
 
-export function ShowcaseHero({ version }: { version: string }) {
+export function ShowcaseHero({
+  version,
+  tests,
+}: {
+  version: string;
+  tests: number;
+}) {
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [resting, setResting] = useState(false);
@@ -218,10 +225,14 @@ export function ShowcaseHero({ version }: { version: string }) {
       <div className="mx-auto grid w-full max-w-[92rem] gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <h1
           id="claim"
-          className="proto-rise text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em] lg:col-span-2"
+          className="proto-rise text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em]"
         >
           <span>Looks like you made it.</span>
         </h1>
+        <p className="ws-definition proto-enter proto-enter--2">
+          <b>bottega</b>, noun, Italian. A workshop where a master's pieces are
+          made, and where apprentices learn by making them.
+        </p>
         <p className="proto-enter proto-enter--2 max-w-[40rem] text-lg leading-relaxed font-medium text-timetable-grey md:text-xl">
           One package of React components. Change a few tokens and the look is
           yours. The keyboard and the accessibility are already done.
@@ -245,7 +256,7 @@ export function ShowcaseHero({ version }: { version: string }) {
           <div className="grid gap-3">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <p id="look-label" className="text-base font-extrabold">
-                Same components, four looks
+                Same parts, four commissions
               </p>
               <div
                 ref={group}
@@ -275,6 +286,11 @@ export function ShowcaseHero({ version }: { version: string }) {
                       stop();
                     }}
                   >
+                    <span aria-hidden="true" className="ws-pot">
+                      {Object.values(materialsOf(index)).map((colour) => (
+                        <i key={colour} style={{ background: colour }} />
+                      ))}
+                    </span>
                     {option.name}
                   </button>
                 ))}
@@ -300,23 +316,26 @@ export function ShowcaseHero({ version }: { version: string }) {
                 </button>
               </div>
             </div>
-            <p className="text-base font-medium text-timetable-grey">
+            <p className="text-base font-medium text-timetable-grey xl:hidden">
               <SwapText
                 text={`${look.made} ${look.tokens === 0 ? "No tokens changed." : "Only the theme changed."}`}
               />
             </p>
 
-            <div className="proto-enter-frame proto-scene-frame rounded-panel border-2 border-ink-edge bg-panel-white p-5 md:p-8">
-              {scenes.map((Scene, index) => (
-                <div
-                  key={looks[index].key}
-                  className="proto-scene"
-                  data-on={index === at ? "" : undefined}
-                  inert={index !== at}
-                >
-                  <Scene />
-                </div>
-              ))}
+            <div className="grid items-start gap-x-8 gap-y-10 xl:grid-cols-[minmax(0,1fr)_17.5rem]">
+              <div className="proto-enter-frame proto-scene-frame rounded-panel border-2 border-ink-edge bg-panel-white p-5 md:p-8">
+                {scenes.map((Scene, index) => (
+                  <div
+                    key={looks[index].key}
+                    className="proto-scene"
+                    data-on={index === at ? "" : undefined}
+                    inert={index !== at}
+                  >
+                    <Scene />
+                  </div>
+                ))}
+              </div>
+              <JobTicket index={at} version={version} tests={tests} />
             </div>
           </div>
         </div>
