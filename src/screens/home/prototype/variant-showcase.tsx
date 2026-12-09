@@ -7,6 +7,7 @@ import { readPackageFigures } from "@/shared/package-facts";
 import { CodeBlock } from "@/shared/ui";
 import { llmsText } from "@/setup/llms-text";
 import { siteAddress } from "@/shared/site-map";
+import { ReceiptFigure } from "../ui/receipt-figure";
 import { looks } from "./looks";
 import { RoundTwoClose } from "./round-two-parts";
 
@@ -29,7 +30,10 @@ function Reason({
   children: ReactNode;
 }) {
   return (
-    <li className="grid items-start gap-x-12 gap-y-6 border-t-2 border-sign-ink pt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <li
+      data-reveal-item
+      className="grid items-start gap-x-12 gap-y-6 border-t-2 border-sign-ink pt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+    >
       <div className="t-stagger grid gap-3">
         <h3 className="t-stagger-line t-stagger-line--1 text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight font-extrabold tracking-[-0.02em]">
           {head}
@@ -47,9 +51,7 @@ function Figure({ value, label }: { value: number; label: string }) {
   return (
     <div className="grid gap-1 border-l-2 border-sign-ink pl-4">
       <span className="text-[clamp(2.5rem,5vw,4rem)] leading-none font-extrabold tracking-[-0.04em]">
-        <span className="t-reel" data-reel={value}>
-          {value}
-        </span>
+        <ReceiptFigure figure={value} />
       </span>
       <span className="text-base font-bold text-timetable-grey">{label}</span>
     </div>
@@ -65,7 +67,10 @@ export function VariantShowcase() {
     <>
       <section className="bg-stone-ground px-6 py-24 text-sign-ink md:px-14 md:py-32">
         <div className="mx-auto grid max-w-[92rem] gap-12">
-          <h2 className="max-w-[16ch] text-[clamp(2.5rem,6vw,5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]">
+          <h2
+            data-split-lines
+            className="max-w-[16ch] text-[clamp(2.5rem,6vw,5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]"
+          >
             Four looks, one package.
           </h2>
           <ol className="grid gap-14">

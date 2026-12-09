@@ -596,3 +596,150 @@
     animation: none;
   }
 }
+
+/* ---- Round 3: louder motion ---- */
+/* The change of look: the new look opens as a circle from its button. */
+.proto-show {
+  view-transition-name: proto-hero;
+}
+.proto-show[data-wiping] {
+  transition: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(proto-hero) {
+  animation: none;
+}
+::view-transition-old(proto-hero) {
+  animation: none;
+  z-index: 1;
+}
+::view-transition-new(proto-hero) {
+  z-index: 2;
+  animation: proto-wipe 900ms cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+@keyframes proto-wipe {
+  from {
+    clip-path: circle(0 at var(--wipe-x, 50%) var(--wipe-y, 50%));
+  }
+  to {
+    clip-path: circle(160vmax at var(--wipe-x, 50%) var(--wipe-y, 50%));
+  }
+}
+
+/* The pill lands with the package's arrive overshoot. */
+:root {
+  --tabs-dur: 420ms;
+  --tabs-ease: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+/* The claim rises out of a mask; the showcase lands after it. */
+.proto-rise {
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+.proto-rise > span {
+  display: block;
+  animation: proto-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes proto-rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+.proto-enter {
+  animation-duration: 700ms;
+}
+.proto-enter--2 {
+  animation-delay: 180ms;
+}
+.proto-enter--3 {
+  animation-delay: 260ms;
+}
+.proto-enter--4 {
+  animation-delay: 340ms;
+}
+@keyframes proto-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(var(--stagger-blur));
+  }
+}
+.proto-enter-frame {
+  animation: proto-land 1000ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+  transform-origin: 50% 100%;
+}
+@keyframes proto-land {
+  from {
+    opacity: 0;
+    transform: translateY(72px) scale(0.94);
+  }
+}
+
+/* A scene arrives piece by piece: its headline from the left, then each
+   control from below, one after another. */
+.proto-scene > div > *,
+.proto-scene[data-on] > div > * {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}
+.proto-scene > div > * > * {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 120ms ease-out,
+    transform 120ms ease-out;
+}
+.proto-scene > div > *:first-child > * {
+  transform: translateX(-48px);
+}
+.proto-scene[data-on] > div > * > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 260ms),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 260ms);
+}
+.proto-scene[data-on] > div > * > *:nth-child(2) {
+  --d: 340ms;
+}
+.proto-scene[data-on] > div > * > *:nth-child(3) {
+  --d: 420ms;
+}
+.proto-scene[data-on] > div > * > *:nth-child(4) {
+  --d: 500ms;
+}
+.proto-scene[data-on] > div > *:nth-child(2) > *:nth-child(1) {
+  --d: 320ms;
+}
+.proto-scene[data-on] > div > *:nth-child(2) > *:nth-child(2) {
+  --d: 400ms;
+}
+.proto-scene[data-on] > div > *:nth-child(2) > *:nth-child(3) {
+  --d: 480ms;
+}
+.proto-scene[data-on] > div > *:nth-child(2) > *:nth-child(4) {
+  --d: 560ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-rise > span,
+  .proto-enter-frame {
+    animation: none;
+  }
+  .proto-scene > div > * > *,
+  .proto-scene[data-on] > div > * > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  ::view-transition-new(proto-hero) {
+    animation: none;
+  }
+}

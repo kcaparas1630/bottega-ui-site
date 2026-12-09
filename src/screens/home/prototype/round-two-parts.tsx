@@ -39,6 +39,7 @@ export function RoundTwoClose({ ground }: { ground: "ink" | "yellow" }) {
 
   return (
     <section
+      data-sweep
       className={`${onInk ? "bg-sign-ink text-panel-white" : "bg-line-yellow text-sign-ink"} px-6 py-24 md:px-14 md:py-36`}
     >
       <div className="mx-auto grid max-w-6xl gap-16">

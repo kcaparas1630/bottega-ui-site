@@ -7,6 +7,7 @@
 // and stops when someone takes over.
 import { Fraunces, JetBrains_Mono, Nunito } from "next/font/google";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { InstallActions } from "../ui/install-actions";
 import { looks } from "./looks";
 import { BloomScene, HouseScene, MaisonScene, NightScene } from "./scenes";
@@ -78,6 +79,43 @@ export function ShowcaseHero({ version }: { version: string }) {
   const [resting, setResting] = useState(false);
   const [started, setStarted] = useState(false);
   const look = looks[at];
+  const hero = useRef<HTMLElement>(null);
+
+  // The change of look is a wipe: the new look opens as a circle from the
+  // button that asked for it. Where the browser has no view transitions, or
+  // motion is reduced, the tokens morph or swap instead.
+  const go = (index: number) => {
+    const section = hero.current;
+    const from = section?.querySelectorAll<HTMLElement>(
+      ".proto-look[aria-pressed]",
+    )[index];
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!section || !from || still || !("startViewTransition" in document)) {
+      setAt(index);
+
+      return;
+    }
+    const box = section.getBoundingClientRect();
+    const spot = from.getBoundingClientRect();
+    const root = document.documentElement;
+    root.style.setProperty(
+      "--wipe-x",
+      `${String(spot.left + spot.width / 2 - box.left)}px`,
+    );
+    root.style.setProperty(
+      "--wipe-y",
+      `${String(spot.top + spot.height / 2 - box.top)}px`,
+    );
+    section.dataset.wiping = "";
+    const wipe = document.startViewTransition(() => {
+      flushSync(() => {
+        setAt(index);
+      });
+    });
+    void wipe.finished.finally(() => {
+      delete section.dataset.wiping;
+    });
+  };
   const wait = started ? hold : firstHold;
 
   useEffect(() => {
@@ -97,7 +135,7 @@ export function ShowcaseHero({ version }: { version: string }) {
       }
       const next = (at + 1) % looks.length;
       setStarted(true);
-      setAt(next);
+      go(next);
       if (next === 0) setPlaying(false);
     }, wait);
 
@@ -162,6 +200,7 @@ export function ShowcaseHero({ version }: { version: string }) {
 
   return (
     <section
+      ref={hero}
       aria-labelledby="claim"
       data-look={look.key}
       style={look.variables}
@@ -179,9 +218,9 @@ export function ShowcaseHero({ version }: { version: string }) {
       <div className="mx-auto grid w-full max-w-[92rem] gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <h1
           id="claim"
-          className="proto-enter proto-enter--1 text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-balance lg:col-span-2"
+          className="proto-rise text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em] lg:col-span-2"
         >
-          Looks like you made it.
+          <span>Looks like you made it.</span>
         </h1>
         <p className="proto-enter proto-enter--2 max-w-[40rem] text-lg leading-relaxed font-medium text-timetable-grey md:text-xl">
           One package of React components. Change a few tokens and the look is
@@ -232,7 +271,7 @@ export function ShowcaseHero({ version }: { version: string }) {
                     }
                     className="proto-look"
                     onClick={() => {
-                      setAt(index);
+                      go(index);
                       stop();
                     }}
                   >
@@ -267,7 +306,7 @@ export function ShowcaseHero({ version }: { version: string }) {
               />
             </p>
 
-            <div className="proto-scene-frame rounded-panel border-2 border-ink-edge bg-panel-white p-5 md:p-8">
+            <div className="proto-enter-frame proto-scene-frame rounded-panel border-2 border-ink-edge bg-panel-white p-5 md:p-8">
               {scenes.map((Scene, index) => (
                 <div
                   key={looks[index].key}
