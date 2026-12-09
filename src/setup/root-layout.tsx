@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { pageMetadata, siteAddress } from "@/shared/site-map";
@@ -26,6 +27,7 @@ export function RootLayout({ children }: { children: ReactNode }) {
           {children}
           <SiteFooter />
         </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );
