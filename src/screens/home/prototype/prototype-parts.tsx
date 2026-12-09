@@ -95,7 +95,10 @@ export function CloseActions() {
     <div className="grid gap-6">
       <InstallActions tone="ink" />
       <p className="flex flex-wrap gap-x-6 gap-y-2 text-base font-bold">
-        <Link className="underline decoration-2 underline-offset-4" href="/docs">
+        <Link
+          className="underline decoration-2 underline-offset-4"
+          href="/docs"
+        >
           Read the docs
         </Link>
         <Link
@@ -104,7 +107,10 @@ export function CloseActions() {
         >
           Make it yours
         </Link>
-        <a className="underline decoration-2 underline-offset-4" href="/llms.txt">
+        <a
+          className="underline decoration-2 underline-offset-4"
+          href="/llms.txt"
+        >
           llms.txt for your agent
         </a>
       </p>

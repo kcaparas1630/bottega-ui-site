@@ -52,7 +52,8 @@ export function VariantStage() {
     <div ref={track} className="relative h-[420svh] bg-sign-ink">
       <section
         ref={stage}
-        className="grid will-change-transform h-[100svh] content-center gap-8 overflow-hidden px-6 text-panel-white md:px-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16">
+        className="grid will-change-transform h-[100svh] content-center gap-8 overflow-hidden px-6 text-panel-white md:px-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16"
+      >
         <ol className="grid gap-1 lg:gap-2">
           {words.map((word, index) => (
             <li

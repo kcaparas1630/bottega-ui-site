@@ -1,6 +1,10 @@
 // PROTOTYPE, throw away. Draft copy for the home page story; Kent reviews
 // every word before anything here reaches main.
-import { type FamilySlug, componentCount, familyCount } from "@/shared/site-map";
+import {
+  type FamilySlug,
+  componentCount,
+  familyCount,
+} from "@/shared/site-map";
 
 export const stops = {
   states: {

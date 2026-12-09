@@ -6,10 +6,8 @@
 import { useEffect, useState } from "react";
 
 const variants = [
-  { key: "E", name: "Posters" },
-  { key: "F", name: "Giants" },
-  { key: "G", name: "Stage" },
-  { key: "D", name: "Objects (round 1)" },
+  { key: "H", name: "Showcase hero" },
+  { key: "G", name: "Stage (old hero)" },
 ] as const;
 
 type Key = (typeof variants)[number]["key"];
@@ -17,11 +15,11 @@ type Key = (typeof variants)[number]["key"];
 function fromUrl(): Key {
   const wanted = new URLSearchParams(window.location.search).get("variant");
 
-  return variants.find((variant) => variant.key === wanted)?.key ?? "E";
+  return variants.find((variant) => variant.key === wanted)?.key ?? "H";
 }
 
 export function PrototypeSwitcher() {
-  const [current, setCurrent] = useState<Key>("E");
+  const [current, setCurrent] = useState<Key>("H");
 
   useEffect(() => {
     setCurrent(fromUrl());
@@ -57,10 +55,8 @@ export function PrototypeSwitcher() {
   return (
     <>
       <style>{`
-        html:not([data-proto-active]) [data-proto]:not([data-proto="E"]),
-        html[data-proto-active="D"] [data-proto]:not([data-proto="D"]),
-        html[data-proto-active="E"] [data-proto]:not([data-proto="E"]),
-        html[data-proto-active="F"] [data-proto]:not([data-proto="F"]),
+        html:not([data-proto-active]) [data-proto]:not([data-proto="H"]),
+        html[data-proto-active="H"] [data-proto]:not([data-proto="H"]),
         html[data-proto-active="G"] [data-proto]:not([data-proto="G"]) { display: none; }
       `}</style>
       <div

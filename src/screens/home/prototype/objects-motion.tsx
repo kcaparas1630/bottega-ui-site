@@ -221,7 +221,8 @@ function roll(el: HTMLElement, from: number, to: number) {
       const total = (c.digit - c.from + 10) % 10;
       const pos = c.from + total * o.ease(local / (total * o.stepDur));
       const enter = Math.min(1, local / ENTER_MS);
-      if (c.landAt === undefined && c.from + total - pos < LAND_AT) c.landAt = t;
+      if (c.landAt === undefined && c.from + total - pos < LAND_AT)
+        c.landAt = t;
       const since = c.landAt === undefined ? -1 : t - c.landAt;
       if (since >= o.anticDur + o.landDur) {
         rest(c, c.digit);
@@ -235,8 +236,7 @@ function roll(el: HTMLElement, from: number, to: number) {
       let land: Land | null = null;
       if (since >= 0) {
         c.landFrom ??= look(c.from + total - pos, middle, o);
-        const arrive =
-          1 - smooth(since / (o.anticDur + o.landDur * ARRIVE_AT));
+        const arrive = 1 - smooth(since / (o.anticDur + o.landDur * ARRIVE_AT));
         if (since < o.anticDur) {
           const a = smooth(since / o.anticDur);
           land = {
@@ -286,7 +286,7 @@ export function ObjectsMotion() {
       { threshold: 0.2 },
     );
     document
-      .querySelectorAll('[data-proto] .t-stagger, [data-proto] [data-reel]')
+      .querySelectorAll("[data-proto] .t-stagger, [data-proto] [data-reel]")
       .forEach((el) => {
         seen.observe(el);
       });

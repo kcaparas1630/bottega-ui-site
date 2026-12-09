@@ -58,8 +58,8 @@ export function RoundTwoClose({ ground }: { ground: "ink" | "yellow" }) {
                 Lighthouse, on this site
               </h3>
               <p className="text-base font-medium">
-                Accessibility 100. Best practices 100. SEO 100. (Draft: a
-                first local run.)
+                Accessibility 100. Best practices 100. SEO 100. (Draft: a first
+                local run.)
               </p>
             </div>
             <p className="flex flex-wrap gap-x-6 gap-y-2 text-base font-bold">

@@ -1,35 +1,32 @@
+import { ObjectsMotion } from "../prototype/objects-motion";
 import { PrototypeSwitcher } from "../prototype/prototype-switcher";
 import { RoundTwoClose } from "../prototype/round-two-parts";
-import { VariantGiants } from "../prototype/variant-giants";
-import { VariantObjects } from "../prototype/variant-objects";
-import { VariantPosters } from "../prototype/variant-posters";
+import { ShowcaseHero } from "../prototype/showcase-hero";
+import { VariantShowcase } from "../prototype/variant-showcase";
 import { VariantStage } from "../prototype/variant-stage";
 import { readReceipts } from "../model/receipts";
 import { HomeMotion } from "./home-motion";
 import { SwitchHero } from "./switch-hero";
 
-// PROTOTYPE: the story below the hero is switchable with ?variant=D|E|F|G.
-// The hero is untouched. Round 1's A, B and C are in this branch's history.
+// PROTOTYPE: switchable with ?variant=H|G. H reopens the hero (round 3);
+// G keeps the old hero with round 2's pinned stage. Earlier variants are
+// in this branch's history.
 export function HomeScreen() {
   const receipts = readReceipts();
 
   return (
     <main id="content" tabIndex={-1}>
-      <SwitchHero version={receipts.version} />
-      <div data-proto="D">
-        <VariantObjects />
-      </div>
-      <div data-proto="E">
-        <VariantPosters />
-      </div>
-      <div data-proto="F">
-        <VariantGiants />
+      <div data-proto="H">
+        <ShowcaseHero version={receipts.version} />
+        <VariantShowcase />
       </div>
       <div data-proto="G">
+        <SwitchHero version={receipts.version} />
         <VariantStage />
         <RoundTwoClose ground="yellow" />
       </div>
       <PrototypeSwitcher />
+      <ObjectsMotion />
       <HomeMotion />
     </main>
   );
