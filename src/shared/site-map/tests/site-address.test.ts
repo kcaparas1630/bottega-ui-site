@@ -2,19 +2,17 @@ import { siteAddressFrom } from "..";
 
 test("uses the address the site is configured with", () => {
   expect(
-    siteAddressFrom({
-      SITE_ADDRESS: "https://bottega.example",
-      VERCEL_PROJECT_PRODUCTION_URL: "bottega-ui-site.vercel.app",
-    }),
+    siteAddressFrom({ SITE_ADDRESS: "https://bottega.example", VERCEL: "1" }),
   ).toBe("https://bottega.example");
 });
 
-test("otherwise uses the production domain Vercel reports", () => {
-  expect(
-    siteAddressFrom({
-      VERCEL_PROJECT_PRODUCTION_URL: "bottega-ui-site.vercel.app",
-    }),
-  ).toBe("https://bottega-ui-site.vercel.app");
+test("on Vercel, production and previews alike name the site's domain", () => {
+  expect(siteAddressFrom({ VERCEL: "1", VERCEL_ENV: "production" })).toBe(
+    "https://bottega-ui.dev",
+  );
+  expect(siteAddressFrom({ VERCEL: "1", VERCEL_ENV: "preview" })).toBe(
+    "https://bottega-ui.dev",
+  );
 });
 
 test("falls back to the local server when nothing is configured", () => {
