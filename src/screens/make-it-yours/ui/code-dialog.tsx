@@ -24,7 +24,7 @@ const covers = [
 ] as const;
 
 function CopyCss({ css }: { css: string }) {
-  const [state, copy] = useCopy();
+  const { state, copy } = useCopy();
 
   return (
     <div className="flex flex-wrap items-center gap-4">

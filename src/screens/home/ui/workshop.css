@@ -34,9 +34,12 @@
   initial-value: #171715;
 }
 
-.bench {
+.workshop {
   --paper: #f2b90c;
   --paper-ink: #171715;
+}
+
+.bench {
   --settle: cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
@@ -342,12 +345,12 @@
   width: 6.5rem;
   rotate: -12deg;
   fill: none;
-  stroke: var(--paper-ink, #171715);
+  stroke: var(--paper-ink);
   stroke-width: 3;
   mix-blend-mode: multiply;
 }
 .stamp text {
-  fill: var(--paper-ink, #171715);
+  fill: var(--paper-ink);
   stroke: none;
   font-family: var(--workshop-stencil), var(--font-house);
   font-weight: 800;
@@ -356,7 +359,7 @@
   font-size: 30px;
 }
 .stamp-line {
-  font-size: 18px;
+  font-size: 23px;
 }
 .stamp--ticket {
   position: absolute;
@@ -367,7 +370,7 @@
 }
 @media (max-width: 639px) {
   .stamp--ticket {
-    width: 5.2rem;
+    width: 5.5rem;
     right: 0.3rem;
     bottom: -1.7rem;
   }
@@ -389,9 +392,9 @@
   gap: 0.35rem 0.9rem;
   width: fit-content;
   padding: 0.45rem 0.9rem;
-  border: 2px solid #171715;
-  background: #f2b90c;
-  color: #171715;
+  border: 2px solid var(--paper-ink);
+  background: var(--paper);
+  color: var(--paper-ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 15px;
   font-weight: 700;
@@ -483,8 +486,15 @@
 }
 .station-stamp {
   position: absolute;
-  right: -4rem;
+  right: -1.5rem;
   bottom: -2.4rem;
+}
+@media (max-width: 639px) {
+  .station-stamp {
+    right: auto;
+    bottom: -0.75rem;
+    left: 8rem;
+  }
 }
 .station-stamp .stamp {
   width: clamp(5.5rem, 9vw, 7.5rem);

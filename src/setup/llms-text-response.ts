@@ -1,5 +1,5 @@
 import { siteAddress } from "@/shared/site-map";
-import { llmsText } from "./llms-text";
+import { llmsText } from "@/shared/llms-text";
 
 export function llmsTextResponse() {
   return new Response(llmsText(siteAddress), {

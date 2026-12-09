@@ -7,5 +7,5 @@ export {
   type SmoothMotion,
   type SplitMotion,
 } from "./load-motion";
-export { prefersStillness } from "./prefers-stillness";
+export { prefersStillness, watchStillness } from "./prefers-stillness";
 export { useMotion } from "./use-motion";

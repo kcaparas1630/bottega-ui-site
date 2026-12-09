@@ -2,7 +2,7 @@ import { CopyCommand } from "@/features/copy-command";
 import { TeachAgentButton } from "@/features/teach-agent";
 import { GetStartedLink } from "@/shared/ui";
 
-export function InstallActions({ tone }: { tone: "stone" | "ink" }) {
+export function InstallActions() {
   return (
     <div className="flex flex-wrap items-start gap-3.5">
       <GetStartedLink />
@@ -10,10 +10,10 @@ export function InstallActions({ tone }: { tone: "stone" | "ink" }) {
         <CopyCommand
           command="npm install bottega-ui"
           label="the install command"
-          tone={tone}
+          tone="stone"
         />
       </div>
-      <TeachAgentButton tone={tone} />
+      <TeachAgentButton />
     </div>
   );
 }

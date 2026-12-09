@@ -215,7 +215,7 @@ The four commissions also load the faces their looks name (JetBrains Mono, Fraun
 
 ### Hierarchy
 
-- **Display Billboard** (800, clamp(2.75rem, 5.2vw, 4.75rem), 0.95): the hero claim, once per page.
+- **Display Billboard** (800, clamp(2.75rem, 5.2vw, 4.75rem), 0.92): the hero claim, once per page.
 - **Display Close** (800, clamp(3.5rem, 12vw, 11rem), 0.84): "Collect your order." on ink.
 - **Headline** (800, clamp(2.75rem, 7vw, 6rem), 0.9): section headlines.
 - **Stencil Poster** (Saira Stencil 800, min(27vw, 46svh), 0.8): the job number on the bench, from lg.
@@ -271,11 +271,11 @@ The components themselves are `bottega-ui` and follow the package's DESIGN.md. T
 
 ### Teach your agent
 
-A 48px button at the control radius with a 2px border, in the copy command's two tones. It copies the agent lesson and reads "Copied for your agent" for 2 seconds, announced through a status region. Where the clipboard is blocked, a line under it links to the lesson.
+A 48px button at the control radius with a 2px Sign Ink border on Panel White, used on light grounds only. It copies the agent lesson and reads "Copied for your agent" for 2 seconds, announced through a status region. Where the clipboard is blocked, a line under it links to the lesson.
 
 ### The job ticket (signature)
 
-Line Yellow paper, a 2px Sign Ink border, square corners. A title row in Stencil Label: "Job ticket", the job number, and a Pause or Play control divided off by a 2px rule. Below it, "Client" with four tick boxes (20px, 2px ink border; ticked fills ink with a yellow check that lands with the package's arrive overshoot), then the fields: piece, type, corners, paint (the look's four colours as one swatch strip), and by hand. Each field is a 14px label over its value on a 1.5px ink rule. The PASS stamp sits across the perforation. Below sm the ticket keeps the clients, type, corners and paint and drops the piece and by-hand fields.
+Line Yellow paper, a 2px Sign Ink border, square corners. A title row in Stencil Label: "Job ticket", the job number, and a Pause or Play control divided off by a 2px rule. Below it, "Client" with four tick boxes (20px, 2px ink border; ticked fills ink with a yellow check that lands with the package's arrive overshoot), then the fields: piece, type, corners, paint (the look's four colours as one swatch strip), and by hand. Each field is a 14px label over its value on a 1.5px ink rule. The Pass stamp sits across the perforation. Below sm the ticket keeps the clients, type, corners and paint and drops the piece and by-hand fields.
 
 ### The job line
 
@@ -283,7 +283,7 @@ A single row of Line Yellow paper with a 2px ink border: the job number in the s
 
 ### The stamp
 
-An ink circle with an inner ring, a word set across its centre in the stencil face (Pass, Issued, Serviced, Taught), its claim running round the ring, and a short line beneath. Set at -12deg with `mix-blend-mode: multiply`. A station's stamp lands once, when the station is two thirds up the screen: it falls from 2.2× scale in 420ms on the arrive overshoot. Under reduced motion it is simply there.
+An ink circle with an inner ring, a word set across its centre in the stencil face (Pass, Issued, Serviced, Taught) and a short line beneath. No stamp is drawn under 5.5rem wide, so the line, at 23 of the stamp's 140 units, never falls under 14px. Set at -12deg with `mix-blend-mode: multiply`. A station's stamp lands once, when the station is two thirds up the screen: it falls from 2.2× scale in 420ms on the arrive overshoot. Under reduced motion it is simply there.
 
 ### The perforation
 

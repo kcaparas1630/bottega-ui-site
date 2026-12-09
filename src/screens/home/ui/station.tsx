@@ -1,29 +1,20 @@
 import type { ReactNode } from "react";
+import type { stationAt } from "../model/stations";
 import { StationStamp } from "./station-stamp";
 
 export type StationStampWords = { word: string; line: string; label: string };
 
 export function Station({
-  number,
-  name,
-  claim,
-  body,
+  station: { key, number, name, claim, body },
   stamp,
   children,
 }: {
-  number: number;
-  name: string;
-  claim: string;
-  body: string;
+  station: ReturnType<typeof stationAt>;
   stamp: StationStampWords;
   children: ReactNode;
 }) {
   return (
-    <li
-      id={`station-${name.toLowerCase()}`}
-      data-reveal-item
-      className="station"
-    >
+    <li id={`station-${key}`} data-reveal-item className="station">
       <div className="station-mark">
         <span aria-hidden="true" className="station-number">
           {String(number).padStart(2, "0")}

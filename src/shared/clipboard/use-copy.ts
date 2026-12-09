@@ -50,5 +50,5 @@ export function useCopy() {
     );
   };
 
-  return [state, copy, copyWhenLoaded] as const;
+  return { state, copy, copyWhenLoaded };
 }

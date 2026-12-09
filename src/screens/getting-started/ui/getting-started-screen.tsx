@@ -23,8 +23,8 @@ export function GettingStartedScreen() {
         </p>
         <div className="grid gap-2">
           <p className="text-base font-medium text-timetable-grey">
-            Using a coding agent? Copy this page and the docs index for it in
-            one click.
+            For a coding agent, one click copies this page and the docs index
+            for it.
           </p>
           <TeachAgentButton />
         </div>

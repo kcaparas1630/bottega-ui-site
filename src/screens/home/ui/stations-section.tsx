@@ -2,14 +2,15 @@ import Link from "next/link";
 import { readPackageFigures, readReleases } from "@/shared/package-facts";
 import { TeachAgentButton } from "@/features/teach-agent";
 import { CodeBlock } from "@/shared/ui";
-import { commissions } from "../model/commissions";
+import { llmsText } from "@/shared/llms-text";
+import { siteAddress } from "@/shared/site-map";
+import { commissionFor } from "../model/commissions";
+import { stationAt, stations } from "../model/stations";
 import { JobLine } from "./job-line";
 import { ReceiptFigure } from "./receipt-figure";
 import { Station } from "./station";
 
-const route = ["Materials", "Inspection", "Repairs", "Apprentices"];
-
-const radio = commissions[1];
+const radio = commissionFor("radio");
 
 function themeLines(theme: object) {
   return Object.entries(theme).map(
@@ -40,6 +41,12 @@ function Receipt({ figure, label }: { figure: number; label: string }) {
 function plainText(summary: string) {
   return summary.replaceAll("`", "");
 }
+
+const llmsOpening = llmsText(siteAddress)
+  .split("\n")
+  .filter(Boolean)
+  .slice(0, 3)
+  .join("\n");
 
 export function StationsSection() {
   const figures = readPackageFigures();
@@ -72,9 +79,9 @@ export function StationsSection() {
           <JobLine whereabouts="on the floor" />
           <nav aria-label="The workshop's stations">
             <ol className="route">
-              {route.map((stop) => (
-                <li key={stop}>
-                  <a href={`#station-${stop.toLowerCase()}`}>{stop}</a>
+              {stations.map((station) => (
+                <li key={station.key}>
+                  <a href={`#station-${station.key}`}>{station.name}</a>
                 </li>
               ))}
             </ol>
@@ -82,23 +89,17 @@ export function StationsSection() {
         </div>
         <ol className="grid">
           <Station
-            number={1}
-            name="Materials"
-            claim="Themed by tokens."
-            body="Colour, type, corners and motion. Set them once and every component follows. The package checks the contrast for you."
+            station={stationAt("materials")}
             stamp={{
               word: "Issued",
-              line: "tokens only",
-              label: "Stamped at Materials: issued, tokens only",
+              line: "tokens",
+              label: "Stamped at Materials: issued, tokens",
             }}
           >
             <CodeBlock code={themeCode} label="A whole look" />
           </Station>
           <Station
-            number={2}
-            name="Inspection"
-            claim="Tested in a real browser."
-            body="Arrow keys, focus and errors read aloud are checked on every change, in the browsers your visitors use."
+            station={stationAt("inspection")}
             stamp={{
               word: "Pass",
               line: `v${figures.version}`,
@@ -118,10 +119,7 @@ export function StationsSection() {
             </dl>
           </Station>
           <Station
-            number={3}
-            name="Repairs"
-            claim="Installed, then updated."
-            body="It is a dependency. A fix reaches you with npm update, and your look stays where you put it."
+            station={stationAt("repairs")}
             stamp={{
               word: "Serviced",
               line: `v${latest.version}`,
@@ -142,10 +140,7 @@ export function StationsSection() {
             </Link>
           </Station>
           <Station
-            number={4}
-            name="Apprentices"
-            claim="Readable by agents."
-            body="A workshop takes apprentices. Every page is also plain Markdown, indexed in one llms.txt, so your agent learns the parts before it uses them."
+            station={stationAt("apprentices")}
             stamp={{
               word: "Taught",
               line: "llms.txt",
@@ -153,15 +148,7 @@ export function StationsSection() {
             }}
           >
             <div className="grid gap-5">
-              <dl className="receipts receipts--one">
-                <div className="ticket-field">
-                  <dt>What it copies</dt>
-                  <dd>
-                    Getting started as Markdown, then the address of llms.txt,
-                    the index of every page.
-                  </dd>
-                </div>
-              </dl>
+              <CodeBlock code={llmsOpening} label="llms.txt, the first lines" />
               <div className="flex flex-wrap items-start gap-x-6 gap-y-2">
                 <TeachAgentButton />
                 <a

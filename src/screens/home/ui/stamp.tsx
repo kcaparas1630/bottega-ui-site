@@ -21,7 +21,7 @@ export function Stamp({
       <text x="70" y="70" textAnchor="middle" className="stamp-word">
         {word}
       </text>
-      <text x="70" y="94" textAnchor="middle" className="stamp-line">
+      <text x="70" y="96" textAnchor="middle" className="stamp-line">
         {line}
       </text>
     </svg>

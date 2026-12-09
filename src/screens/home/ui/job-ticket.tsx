@@ -50,7 +50,7 @@ export function JobTicket({
       </div>
       <div className="job-ticket-body">
         <fieldset className="job-ticket-clients">
-          <legend className="ticket-label">Client</legend>
+          <legend className="ticket-label">Client, tick one</legend>
           {commissions.map((commission, index) => (
             <label key={commission.key} className="tick" data-client>
               <input

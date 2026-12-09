@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { limits, readPackageFigures } from "@/shared/package-facts";
-import { CodeBlock } from "@/shared/ui";
-import { InstallActions } from "./install-actions";
+import { CopyCommand } from "@/features/copy-command";
+import { CodeBlock, GetStartedLink } from "@/shared/ui";
 import { JobLine } from "./job-line";
 
 const startCode = `/* app/globals.css */
@@ -32,11 +32,18 @@ export function CollectionDesk() {
           <JobLine whereabouts="ready for collection" />
           <h2
             id="collect"
-            className="text-[clamp(3.5rem,12vw,11rem)] leading-[0.84] font-extrabold tracking-[-0.05em] text-balance"
+            className="text-[clamp(3.5rem,12vw,11rem)] leading-[0.84] font-extrabold tracking-[-0.04em] text-balance"
           >
             Collect your order.
           </h2>
-          <InstallActions tone="ink" />
+          <div className="flex flex-wrap items-start gap-3.5">
+            <GetStartedLink />
+            <CopyCommand
+              command="npm install bottega-ui"
+              label="the install command"
+              tone="ink"
+            />
+          </div>
         </div>
         <div aria-hidden="true" className="perforation" />
         <div className="grid items-start gap-12 lg:grid-cols-2">
@@ -65,12 +72,11 @@ export function CollectionDesk() {
                   families, version {figures.version}, on npm.
                 </li>
                 <li>
-                  Every piece on this page is the package itself, running. None
-                  of it is a picture.
+                  The pieces on the bench are built from the package&apos;s
+                  components, running on this page.
                 </li>
                 <li>
-                  The four commissions differ by their theme tokens and nothing
-                  else.
+                  Each commission&apos;s look is set by its theme tokens alone.
                 </li>
               </ol>
             </div>

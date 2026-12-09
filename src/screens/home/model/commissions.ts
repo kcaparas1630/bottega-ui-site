@@ -92,6 +92,14 @@ export const commissions = orders.map((order) => {
 
 export type Commission = (typeof commissions)[number];
 
+export function commissionFor(key: CommissionKey) {
+  const commission = commissions.find((each) => each.key === key);
+
+  if (!commission) throw new Error(`There is no ${key} commission.`);
+
+  return commission;
+}
+
 export function ticketOf(commission: Commission) {
   const { theme } = commission;
   const number = commissions.indexOf(commission) + 1;

@@ -28,7 +28,7 @@ export function CopyCommand({
   label: string;
   tone?: keyof typeof tones;
 }) {
-  const [state, copy] = useCopy();
+  const { state, copy } = useCopy();
   const look = tones[tone];
 
   return (

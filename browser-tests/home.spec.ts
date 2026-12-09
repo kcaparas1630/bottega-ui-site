@@ -54,7 +54,9 @@ test("the bench keeps its height whichever commission is on it", async ({
 
   for (const client of ["The house", "Low Tide FM", "Maison Verte", "Bloom"]) {
     await page.locator("label", { hasText: client }).click();
-    heights.push(await piece.evaluate((element) => element.offsetHeight));
+    heights.push(
+      await piece.evaluate((element: HTMLElement) => element.offsetHeight),
+    );
   }
 
   expect(new Set(heights).size).toBe(1);
@@ -90,6 +92,10 @@ test("the commissions play once by themselves, and a click stops them", async ({
   await page
     .getByRole("button", { name: "Pause the four commissions" })
     .click();
+  await expect(
+    page.getByRole("button", { name: "Play the four commissions" }),
+  ).toBeVisible();
+  await page.mouse.move(0, 0);
   await page.waitForTimeout(5600);
   await expect(bench).toHaveAttribute("data-commission", "radio");
 });
@@ -169,7 +175,7 @@ for (const [width, height] of [
 
 for (const [width, height, most] of [
   [390, 844, Math.ceil(844 * 8)],
-  [1366, 850, Math.ceil(850 * 4.9)],
+  [1366, 850, Math.ceil(850 * 5)],
 ]) {
   test.describe(`at ${String(width)}×${String(height)}, at rest`, () => {
     test.use({ viewport: { width, height }, reducedMotion: "reduce" });

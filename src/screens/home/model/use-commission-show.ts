@@ -1,24 +1,13 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { prefersStillness } from "@/shared/motion";
+import { prefersStillness, watchStillness } from "@/shared/motion";
 import { holdBefore, nextInShow } from "./commission-show";
 import { setJob } from "./job";
 
 const showsWhileAbove = 320;
 
 export type Present = (index: number, apply: () => void) => void;
-
-const stillness = "(prefers-reduced-motion: reduce)";
-
-function watchStillness(change: () => void) {
-  const query = window.matchMedia(stillness);
-  query.addEventListener("change", change);
-
-  return () => {
-    query.removeEventListener("change", change);
-  };
-}
 
 function inView() {
   return window.scrollY < showsWhileAbove;

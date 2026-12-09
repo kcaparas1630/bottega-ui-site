@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import { flushSync } from "react-dom";
 import { prefersStillness } from "@/shared/motion";
-import { commissions } from "../model/commissions";
+import { type CommissionKey, commissions } from "../model/commissions";
 import { type Present, useCommissionShow } from "../model/use-commission-show";
 import { InstallActions } from "./install-actions";
 import { JobTicket } from "./job-ticket";
@@ -12,7 +12,12 @@ import { RadioApp } from "./pieces/radio-app";
 import { TableBooking } from "./pieces/table-booking";
 import { TicketDesk } from "./pieces/ticket-desk";
 
-const pieces = [TicketDesk, RadioApp, TableBooking, HabitTracker];
+const pieces: Record<CommissionKey, () => ReactNode> = {
+  house: TicketDesk,
+  radio: RadioApp,
+  booking: TableBooking,
+  habits: HabitTracker,
+};
 
 function wipeFrom(bench: HTMLElement, origin: HTMLElement) {
   const box = bench.getBoundingClientRect();
@@ -66,7 +71,7 @@ export function Bench({ version, tests }: { version: string; tests: number }) {
       className="bench bg-stone-ground px-6 pt-8 pb-12 font-house text-sign-ink md:px-14 lg:grid lg:min-h-[calc(100svh-72px)] lg:content-center lg:py-8"
       onPointerDown={show.stop}
       onKeyDown={show.stop}
-      onFocusCapture={show.stop}
+      onFocus={show.stop}
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") show.rest(true);
       }}
@@ -81,7 +86,7 @@ export function Bench({ version, tests }: { version: string; tests: number }) {
         <div className="grid gap-5">
           <h1
             id="claim"
-            className="bench-rise text-[clamp(2.75rem,5.2vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-balance"
+            className="bench-rise text-[clamp(2.75rem,5.2vw,4.75rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
           >
             <span>Looks like you made it.</span>
           </h1>
@@ -91,7 +96,7 @@ export function Bench({ version, tests }: { version: string; tests: number }) {
             done.
           </p>
           <div className="bench-enter bench-enter--3">
-            <InstallActions tone="stone" />
+            <InstallActions />
           </div>
         </div>
 
@@ -105,17 +110,21 @@ export function Bench({ version, tests }: { version: string; tests: number }) {
             onToggle={show.toggle}
           />
           <div className="bench-piece rounded-panel border-2 border-ink-edge bg-panel-white p-5 md:p-8">
-            {pieces.map((Piece, index) => (
-              <div
-                key={commissions[index].key}
-                className="bench-piece-slot font-house"
-                style={{ "--font-house": commissions[index].face }}
-                data-on={index === show.at ? "" : undefined}
-                inert={index !== show.at}
-              >
-                <Piece />
-              </div>
-            ))}
+            {commissions.map((each, index) => {
+              const Piece = pieces[each.key];
+
+              return (
+                <div
+                  key={each.key}
+                  className="bench-piece-slot font-house"
+                  style={{ "--font-house": each.face }}
+                  data-on={index === show.at ? "" : undefined}
+                  inert={index !== show.at}
+                >
+                  <Piece />
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

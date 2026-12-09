@@ -66,7 +66,7 @@ One stop of the job on the home page, such as Inspection, holding the evidence f
 _Avoid_: Feature, pillar, reason
 
 **Stamp**:
-The ink mark a station sets once the visitor reaches it, and the PASS mark on the job ticket.
+The ink mark a station sets once the visitor reaches it, and the Pass mark on the job ticket.
 _Avoid_: Badge, seal
 
 **Collection desk**:
