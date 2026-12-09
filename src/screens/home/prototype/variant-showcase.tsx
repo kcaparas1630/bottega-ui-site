@@ -47,7 +47,9 @@ function Figure({ value, label }: { value: number; label: string }) {
   return (
     <div className="grid gap-1 border-l-2 border-sign-ink pl-4">
       <span className="text-[clamp(2.5rem,5vw,4rem)] leading-none font-extrabold tracking-[-0.04em]">
-        {value}
+        <span className="t-reel" data-reel={value}>
+          {value}
+        </span>
       </span>
       <span className="text-base font-bold text-timetable-grey">{label}</span>
     </div>

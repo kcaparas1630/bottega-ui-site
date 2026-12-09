@@ -6,7 +6,7 @@
 // tokens alone. It opens on the house look, plays through the others once,
 // and stops when someone takes over.
 import { Fraunces, JetBrains_Mono, Nunito } from "next/font/google";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { InstallActions } from "../ui/install-actions";
 import { looks } from "./looks";
 import { BloomScene, HouseScene, MaisonScene, NightScene } from "./scenes";
@@ -27,6 +27,46 @@ const round = Nunito({
   variable: "--proto-round",
   display: "swap",
 });
+
+// transitions.dev 04, text states swap: the old words leave upward, the new
+// ones settle in from below.
+function SwapText({ text }: { text: string }) {
+  const el = useRef<HTMLSpanElement>(null);
+  const [shown, setShown] = useState(text);
+
+  useEffect(() => {
+    if (text === shown || !el.current) return;
+    const dur =
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          "--text-swap-dur",
+        ),
+      ) || 150;
+    el.current.classList.add("is-exit");
+    const timer = window.setTimeout(() => {
+      setShown(text);
+    }, dur);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [text, shown]);
+
+  useLayoutEffect(() => {
+    const span = el.current;
+    if (!span?.classList.contains("is-exit")) return;
+    span.classList.remove("is-exit");
+    span.classList.add("is-enter-start");
+    void span.offsetHeight;
+    span.classList.remove("is-enter-start");
+  }, [shown]);
+
+  return (
+    <span ref={el} className="t-text-swap">
+      {shown}
+    </span>
+  );
+}
 
 const scenes = [HouseScene, NightScene, MaisonScene, BloomScene];
 const firstHold = 2600;
@@ -78,6 +118,44 @@ export function ShowcaseHero({ version }: { version: string }) {
     };
   }, []);
 
+  // transitions.dev 16, tabs sliding: the pill is measured onto the look on
+  // show. The first placement is written without a transition.
+  const group = useRef<HTMLDivElement>(null);
+  const pill = useRef<HTMLSpanElement>(null);
+  const placed = useRef(false);
+
+  useLayoutEffect(() => {
+    const move = () => {
+      const tab = group.current?.querySelector<HTMLElement>(
+        '[aria-pressed="true"]',
+      );
+      const mark = pill.current;
+      if (!tab || !mark) return;
+      const write = () => {
+        mark.style.transform = `translate(${String(tab.offsetLeft)}px, ${String(tab.offsetTop)}px)`;
+        mark.style.width = `${String(tab.offsetWidth)}px`;
+        mark.style.height = `${String(tab.offsetHeight)}px`;
+      };
+      if (placed.current) {
+        write();
+
+        return;
+      }
+      mark.style.transition = "none";
+      write();
+      void mark.offsetWidth;
+      mark.style.transition = "";
+      placed.current = true;
+    };
+    move();
+    const watch = new ResizeObserver(move);
+    if (group.current) watch.observe(group.current);
+
+    return () => {
+      watch.disconnect();
+    };
+  }, [at]);
+
   const stop = () => {
     setPlaying(false);
   };
@@ -101,97 +179,106 @@ export function ShowcaseHero({ version }: { version: string }) {
       <div className="mx-auto grid w-full max-w-[92rem] gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <h1
           id="claim"
-          className="text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-balance lg:col-span-2"
+          className="proto-enter proto-enter--1 text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-balance lg:col-span-2"
         >
           Looks like you made it.
         </h1>
-        <p className="max-w-[40rem] text-lg leading-relaxed font-medium text-timetable-grey md:text-xl">
+        <p className="proto-enter proto-enter--2 max-w-[40rem] text-lg leading-relaxed font-medium text-timetable-grey md:text-xl">
           One package of React components. Change a few tokens and the look is
           yours. The keyboard and the accessibility are already done.
         </p>
-        <div className="grid gap-1 lg:justify-items-end">
-          <InstallActions tone="stone" />
-          <p className="text-sm font-bold text-timetable-grey">
-            v{version} ·{" "}
-            <a
-              className="inline-flex min-h-11 items-center underline underline-offset-4"
-              href="/llms.txt"
-            >
-              or hand llms.txt to your agent
-            </a>
-          </p>
+        <div className="proto-enter proto-enter--3">
+          <div className="grid gap-1 lg:justify-items-end">
+            <InstallActions tone="stone" />
+            <p className="text-sm font-bold text-timetable-grey">
+              v{version} ·{" "}
+              <a
+                className="inline-flex min-h-11 items-center underline underline-offset-4"
+                href="/llms.txt"
+              >
+                or hand llms.txt to your agent
+              </a>
+            </p>
+          </div>
         </div>
 
-        <div className="grid gap-3 lg:col-span-2">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p id="look-label" className="text-base font-extrabold">
-              Same components, four looks
-            </p>
-            <div
-              role="group"
-              aria-labelledby="look-label"
-              className="flex flex-wrap items-center gap-2"
-            >
-              {looks.map((option, index) => (
+        <div className="proto-enter proto-enter--4 lg:col-span-2">
+          <div className="grid gap-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p id="look-label" className="text-base font-extrabold">
+                Same components, four looks
+              </p>
+              <div
+                ref={group}
+                role="group"
+                aria-labelledby="look-label"
+                className="relative flex flex-wrap items-center gap-2"
+              >
+                <span
+                  ref={pill}
+                  aria-hidden="true"
+                  className="t-tabs-pill proto-pill"
+                />
+                {looks.map((option, index) => (
+                  <button
+                    key={option.key}
+                    type="button"
+                    aria-pressed={index === at}
+                    data-timed={
+                      index === at && playing && !resting ? "" : undefined
+                    }
+                    style={
+                      { "--hold": `${String(wait)}ms` } as React.CSSProperties
+                    }
+                    className="proto-look"
+                    onClick={() => {
+                      setAt(index);
+                      stop();
+                    }}
+                  >
+                    {option.name}
+                  </button>
+                ))}
                 <button
-                  key={option.key}
                   type="button"
-                  aria-pressed={index === at}
-                  data-timed={
-                    index === at && playing && !resting ? "" : undefined
-                  }
-                  style={
-                    { "--hold": `${String(wait)}ms` } as React.CSSProperties
-                  }
-                  className="proto-look"
-                  onClick={() => {
-                    setAt(index);
-                    stop();
+                  className="proto-look proto-look--quiet"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setStarted(true);
+                    setPlaying(!playing);
+                  }}
+                  onPointerDown={(event) => {
+                    event.stopPropagation();
+                  }}
+                  onFocus={(event) => {
+                    event.stopPropagation();
+                  }}
+                  onKeyDown={(event) => {
+                    event.stopPropagation();
                   }}
                 >
-                  {option.name}
+                  <SwapText text={playing ? "Pause" : "Play"} />
                 </button>
-              ))}
-              <button
-                type="button"
-                className="proto-look proto-look--quiet"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  setStarted(true);
-                  setPlaying(!playing);
-                }}
-                onPointerDown={(event) => {
-                  event.stopPropagation();
-                }}
-                onFocus={(event) => {
-                  event.stopPropagation();
-                }}
-                onKeyDown={(event) => {
-                  event.stopPropagation();
-                }}
-              >
-                {playing ? "Pause" : "Play"}
-              </button>
-            </div>
-          </div>
-          <p className="text-base font-medium text-timetable-grey">
-            {look.made}{" "}
-            {look.tokens === 0
-              ? "No tokens changed."
-              : "Only the theme changed."}
-          </p>
-
-          <div className="proto-scene-frame rounded-panel border-2 border-ink-edge bg-panel-white p-5 md:p-8">
-            {scenes.map((Scene, index) => (
-              <div
-                key={looks[index].key}
-                className="proto-scene"
-                data-on={index === at ? "" : undefined}
-                inert={index !== at}
-              >
-                <Scene />
               </div>
-            ))}
+            </div>
+            <p className="text-base font-medium text-timetable-grey">
+              <SwapText
+                text={`${look.made} ${look.tokens === 0 ? "No tokens changed." : "Only the theme changed."}`}
+              />
+            </p>
+
+            <div className="proto-scene-frame rounded-panel border-2 border-ink-edge bg-panel-white p-5 md:p-8">
+              {scenes.map((Scene, index) => (
+                <div
+                  key={looks[index].key}
+                  className="proto-scene"
+                  data-on={index === at ? "" : undefined}
+                  inert={index !== at}
+                >
+                  <Scene />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
