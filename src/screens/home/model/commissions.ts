@@ -8,7 +8,6 @@ const house = {
   ink: "#171715",
   primary: "#f2b90c",
   corners: 4,
-  type: "Schibsted Grotesk",
   face: '"Schibsted Grotesk", system-ui, sans-serif',
 };
 
@@ -18,25 +17,31 @@ const fontFamilies = {
   round: "var(--commission-round), ui-rounded, system-ui, sans-serif",
 };
 
+export type LoadedFaces = Record<keyof typeof fontFamilies, string>;
+
+function firstFamily(stack: string) {
+  return stack
+    .split(",")[0]
+    .trim()
+    .replace(/^["']|["']$/g, "");
+}
+
 const orders: {
   key: CommissionKey;
   client: string;
   piece: string;
-  type: string;
   theme: Theme;
 }[] = [
   {
     key: "house",
     client: "The house",
     piece: "A ticket desk",
-    type: house.type,
     theme: {},
   },
   {
     key: "radio",
     client: "Low Tide FM",
     piece: "A radio app",
-    type: "JetBrains Mono",
     theme: {
       text: { colour: "#f4f1ff", mutedColour: "#a79fc4", fontFamily: "mono" },
       background: { page: "#0d0b14", panel: "#17132a" },
@@ -48,7 +53,6 @@ const orders: {
     key: "booking",
     client: "Maison Verte",
     piece: "A table booking",
-    type: "Fraunces",
     theme: {
       text: { colour: "#2a1512", mutedColour: "#6b4f48", fontFamily: "serif" },
       background: { page: "#f3e9dc", panel: "#fffaf2" },
@@ -60,7 +64,6 @@ const orders: {
     key: "habits",
     client: "Bloom",
     piece: "A habit tracker",
-    type: "Nunito",
     theme: {
       text: { colour: "#2b2350", mutedColour: "#5f578f", fontFamily: "round" },
       background: { page: "#e6e0ff", panel: "#ffffff" },
@@ -100,7 +103,20 @@ export function commissionFor(key: CommissionKey) {
   return commission;
 }
 
-export function ticketOf(commission: Commission) {
+function isLoaded(
+  family: string | undefined,
+  loaded: LoadedFaces,
+): family is keyof LoadedFaces {
+  return family !== undefined && family in loaded;
+}
+
+function typeOf(theme: Theme, loaded: LoadedFaces) {
+  const family = theme.text?.fontFamily;
+
+  return firstFamily(isLoaded(family, loaded) ? loaded[family] : house.face);
+}
+
+export function ticketOf(commission: Commission, loaded: LoadedFaces) {
   const { theme } = commission;
   const number = commissions.indexOf(commission) + 1;
 
@@ -108,7 +124,7 @@ export function ticketOf(commission: Commission) {
     number: `No. ${String(number).padStart(2, "0")}`,
     client: commission.client,
     piece: commission.piece,
-    type: commission.type,
+    type: typeOf(theme, loaded),
     corners: `${String(theme.border?.radius ?? house.corners)}px`,
     paint: [
       theme.background?.page ?? house.page,

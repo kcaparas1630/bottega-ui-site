@@ -275,7 +275,7 @@ A 48px button at the control radius with a 2px Sign Ink border on Panel White, u
 
 ### The job ticket (signature)
 
-Line Yellow paper, a 2px Sign Ink border, square corners. A title row in Stencil Label: "Job ticket", the job number, and a Pause or Play control divided off by a 2px rule. Below it, "Client" with four tick boxes (20px, 2px ink border; ticked fills ink with a yellow check that lands with the package's arrive overshoot), then the fields: piece, type, corners, paint (the look's four colours as one swatch strip), and by hand. Each field is a 14px label over its value on a 1.5px ink rule. The Pass stamp sits across the perforation. Below sm the ticket keeps the clients, type, corners and paint and drops the piece and by-hand fields.
+Line Yellow paper, a 2px Sign Ink border, square corners. A title row in Stencil Label: "Job ticket", the job number, and a Pause or Play control divided off by a 2px rule. Below it, "Client" with four tick boxes (20px, 2px ink border; ticked fills ink with a yellow check that lands with the package's arrive overshoot), then the fields: piece, type, corners, paint (the look's four colours as one swatch strip), and inspected (the package's browser test count). Each field is a 14px label over its value on a 1.5px ink rule. The Pass stamp sits in the ticket's lower right corner, on the paper, so it reads over every commission. Below sm the ticket keeps the clients, type and paint and drops the piece, corners and inspected fields.
 
 ### The job line
 

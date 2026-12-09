@@ -2,10 +2,11 @@
 
 import { commissions, ticketOf } from "../model/commissions";
 import { useJob } from "../model/job";
+import { loadedFaces } from "./fonts";
 import { PaintStrip } from "./paint-strip";
 
 export function JobLine({ whereabouts }: { whereabouts: string }) {
-  const ticket = ticketOf(commissions[useJob()]);
+  const ticket = ticketOf(commissions[useJob()], loadedFaces);
 
   return (
     <p className="job-line">

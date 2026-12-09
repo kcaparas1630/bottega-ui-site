@@ -1,3 +1,4 @@
+import type { LoadedFaces } from "../model/commissions";
 import {
   Fraunces,
   JetBrains_Mono,
@@ -35,3 +36,9 @@ const round = Nunito({
 });
 
 export const workshopFonts = `${stencil.variable} ${mono.variable} ${serif.variable} ${round.variable}`;
+
+export const loadedFaces: LoadedFaces = {
+  mono: mono.style.fontFamily,
+  serif: serif.style.fontFamily,
+  round: round.style.fontFamily,
+};

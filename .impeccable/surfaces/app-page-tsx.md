@@ -13,7 +13,7 @@ Audience and job: vibe coders who want the package to handle the design, and dev
 
 Action: "Get started" (to Getting started), with `npm install bottega-ui` copyable beside it and "Teach your agent" for their coding agent. Proof: every piece on the bench is live bottega-ui; every figure comes from the package facts; never reviews.
 
-Sections, each answering the copy principle's questions through the workshop (ADR 0002): the bench (what it is, show me); the stations Materials, Inspection, Repairs and Apprentices (does it hold up); the collection desk on ink (what it can't do, how to start).
+Sections, each answering the copy principle's questions through the workshop (ADR 0002): the bench (what it is, show me); the stations Materials, Inspection, Repairs and Apprentices (does it hold up); the collection desk on ink (how to start).
 
 Constraints: the job ticket's client choice is one radio group, complete by keyboard and screen reader; reduced motion makes the change of commission instant and plays nothing; WCAG 2.2 AA in every commission. The bench opens on the house commission in the first paint.
 

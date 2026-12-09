@@ -2,6 +2,7 @@
 
 import { SwapText } from "@/shared/ui";
 import { commissions, ticketOf } from "../model/commissions";
+import { loadedFaces } from "./fonts";
 import { PaintStrip } from "./paint-strip";
 import { Stamp } from "./stamp";
 
@@ -20,7 +21,7 @@ export function JobTicket({
   onChoose: (index: number) => void;
   onToggle: () => void;
 }) {
-  const ticket = ticketOf(commissions[at]);
+  const ticket = ticketOf(commissions[at], loadedFaces);
 
   return (
     <div className="job-ticket">
@@ -87,8 +88,8 @@ export function JobTicket({
             </dd>
           </div>
           <div className="ticket-field">
-            <dt>By hand</dt>
-            <dd>Nothing</dd>
+            <dt>Inspected</dt>
+            <dd>{tests} tests</dd>
           </div>
         </dl>
         <Stamp

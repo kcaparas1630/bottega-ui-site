@@ -70,7 +70,7 @@ The ink mark a station sets once the visitor reaches it, and the Pass mark on th
 _Avoid_: Badge, seal
 
 **Collection desk**:
-The home page's close: the install, what the workshop does not make, and the colophon.
+The home page's close: Get started, the install command and the links onward.
 _Avoid_: CTA, footer
 
 **Receipt**:

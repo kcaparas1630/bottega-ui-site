@@ -1,17 +1,7 @@
 import Link from "next/link";
-import { limits, readPackageFigures } from "@/shared/package-facts";
 import { CopyCommand } from "@/features/copy-command";
-import { CodeBlock, GetStartedLink } from "@/shared/ui";
+import { GetStartedLink } from "@/shared/ui";
 import { JobLine } from "./job-line";
-
-const startCode = `/* app/globals.css */
-@import "tailwindcss";
-@import "bottega-ui/styles.css";
-
-// any client component
-import { Switch } from "bottega-ui";
-
-<Switch label="Gift wrap" />`;
 
 const onwards = [
   { href: "/docs", label: "Read the docs" },
@@ -20,8 +10,6 @@ const onwards = [
 ];
 
 export function CollectionDesk() {
-  const figures = readPackageFigures();
-
   return (
     <section
       aria-labelledby="collect"
@@ -46,53 +34,17 @@ export function CollectionDesk() {
           </div>
         </div>
         <div aria-hidden="true" className="perforation" />
-        <div className="grid items-start gap-12 lg:grid-cols-2">
-          <div className="rounded-panel border-2 border-panel-white/25">
-            <CodeBlock code={startCode} label="Install and use" />
-          </div>
-          <div className="grid gap-10">
-            <div className="grid gap-3">
-              <h3 className="text-xl font-extrabold">
-                What the workshop does not make
-              </h3>
-              <ul className="grid gap-2 text-base leading-relaxed font-medium text-panel-white/70">
-                {limits.map((limit) => (
-                  <li key={limit.title}>
-                    <strong className="text-panel-white">{limit.title}.</strong>{" "}
-                    {limit.detail}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="grid gap-3">
-              <h3 className="text-xl font-extrabold">Colophon</h3>
-              <ol className="colophon text-panel-white/70">
-                <li>
-                  {figures.components} components in {figures.families}{" "}
-                  families, version {figures.version}, on npm.
-                </li>
-                <li>
-                  The pieces on the bench are built from the package&apos;s
-                  components, running on this page.
-                </li>
-                <li>
-                  Each commission&apos;s look is set by its theme tokens alone.
-                </li>
-              </ol>
-            </div>
-            <p className="flex flex-wrap gap-x-6 gap-y-2 text-base font-bold">
-              {onwards.map((link) => (
-                <Link
-                  key={link.href}
-                  className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-4"
-                  href={link.href}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </p>
-          </div>
-        </div>
+        <p className="flex flex-wrap gap-x-6 gap-y-2 text-base font-bold">
+          {onwards.map((link) => (
+            <Link
+              key={link.href}
+              className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-4"
+              href={link.href}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </p>
       </div>
     </section>
   );

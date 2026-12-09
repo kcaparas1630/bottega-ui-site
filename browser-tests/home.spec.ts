@@ -174,8 +174,8 @@ for (const [width, height] of [
 }
 
 for (const [width, height, most] of [
-  [390, 844, Math.ceil(844 * 8)],
-  [1366, 850, Math.ceil(850 * 5)],
+  [390, 844, Math.ceil(844 * 7)],
+  [1366, 850, Math.ceil(850 * 4.5)],
 ]) {
   test.describe(`at ${String(width)}×${String(height)}, at rest`, () => {
     test.use({ viewport: { width, height }, reducedMotion: "reduce" });

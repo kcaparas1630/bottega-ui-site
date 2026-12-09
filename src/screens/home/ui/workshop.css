@@ -329,7 +329,7 @@
 @media (max-width: 639px) {
   .ticket-fields {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding-right: 5.4rem;
+    padding-right: 6rem;
   }
   .ticket-field--wide,
   .ticket-fields .ticket-field:nth-child(3),
@@ -363,16 +363,16 @@
 }
 .stamp--ticket {
   position: absolute;
-  right: 0.5rem;
-  bottom: -1.9rem;
+  right: 0.75rem;
+  bottom: 0.5rem;
   z-index: 3;
   animation: stamp-land 420ms cubic-bezier(0.2, 1.4, 0.4, 1) 1000ms both;
 }
 @media (max-width: 639px) {
   .stamp--ticket {
     width: 5.5rem;
-    right: 0.3rem;
-    bottom: -1.7rem;
+    right: 0.4rem;
+    bottom: 0.4rem;
   }
 }
 @keyframes stamp-land {
@@ -536,24 +536,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.colophon {
-  display: grid;
-  gap: 0.4rem;
-  counter-reset: colophon;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.colophon li {
-  display: grid;
-  grid-template-columns: 2.2rem minmax(0, 1fr);
-  counter-increment: colophon;
-}
-.colophon li::before {
-  content: counter(colophon, decimal-leading-zero);
-  font-weight: 800;
-  color: var(--color-panel-white);
-}
-
 .radio-levels {
   display: flex;
   align-items: flex-end;
@@ -605,6 +587,11 @@
 }
 
 @media (min-width: 1024px) and (max-height: 820px) {
+  .stamp--ticket {
+    width: 5.5rem;
+    right: 0.4rem;
+    bottom: 0.3rem;
+  }
   .bench {
     padding-block: 1.25rem;
   }
