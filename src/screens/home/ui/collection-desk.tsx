@@ -1,16 +1,7 @@
 import Link from "next/link";
 import { CopyCommand } from "@/features/copy-command";
-import { CodeBlock, GetStartedLink } from "@/shared/ui";
+import { GetStartedLink } from "@/shared/ui";
 import { JobLine } from "./job-line";
-
-const startCode = `/* app/globals.css */
-@import "tailwindcss";
-@import "bottega-ui/styles.css";
-
-// any client component
-import { Switch } from "bottega-ui";
-
-<Switch label="Gift wrap" />`;
 
 const onwards = [
   { href: "/docs", label: "Read the docs" },
@@ -33,7 +24,7 @@ export function CollectionDesk() {
           >
             Collect your order.
           </h2>
-          <div className="flex flex-wrap items-start gap-3.5">
+          <div className="mt-6 flex flex-wrap items-start gap-x-6 gap-y-4">
             <GetStartedLink />
             <CopyCommand
               command="npm install bottega-ui"
@@ -43,28 +34,17 @@ export function CollectionDesk() {
           </div>
         </div>
         <div aria-hidden="true" className="perforation" />
-        <div className="grid items-start gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
-          <div className="grid min-w-0 gap-5">
-            <h3 className="text-xl font-extrabold">Your first component</h3>
-            <div className="rounded-panel border-2 border-panel-white/25">
-              <CodeBlock code={startCode} label="Your first component" />
-            </div>
-          </div>
-          <div className="grid gap-5">
-            <h3 className="text-xl font-extrabold">Then</h3>
-            <p className="grid justify-items-start gap-2 text-base font-bold">
-              {onwards.map((link) => (
-                <Link
-                  key={link.href}
-                  className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-4"
-                  href={link.href}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </p>
-          </div>
-        </div>
+        <p className="flex flex-wrap gap-x-6 gap-y-2 text-base font-bold">
+          {onwards.map((link) => (
+            <Link
+              key={link.href}
+              className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-4"
+              href={link.href}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </p>
       </div>
     </section>
   );

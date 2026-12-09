@@ -4,7 +4,7 @@ import { GetStartedLink } from "@/shared/ui";
 
 export function InstallActions() {
   return (
-    <div className="flex flex-wrap items-start gap-3.5">
+    <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
       <GetStartedLink />
       <div className="hidden sm:block">
         <CopyCommand
