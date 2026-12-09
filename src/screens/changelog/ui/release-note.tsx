@@ -1,5 +1,5 @@
 import { packageRepository } from "@/shared/site-map";
-import type { Note } from "../model/releases";
+import type { Note } from "@/shared/package-facts";
 import { NoteText } from "./note-text";
 
 function FullNote({ details }: { details: readonly string[] }) {

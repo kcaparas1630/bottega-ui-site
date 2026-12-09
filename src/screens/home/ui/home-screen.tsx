@@ -1,19 +1,19 @@
-import { readReceipts } from "../model/receipts";
-import { ClosingSection } from "./closing-section";
+import { readPackageFigures } from "@/shared/package-facts";
+import { Bench } from "./bench";
+import { CollectionDesk } from "./collection-desk";
+import { workshopFonts } from "./fonts";
 import { HomeMotion } from "./home-motion";
-import { LiveComponentsSection } from "./live-components-section";
-import { ReceiptsSection } from "./receipts-section";
-import { SwitchHero } from "./switch-hero";
+import { StationsSection } from "./stations-section";
+import "./workshop.css";
 
 export function HomeScreen() {
-  const receipts = readReceipts();
+  const figures = readPackageFigures();
 
   return (
-    <main id="content" tabIndex={-1}>
-      <SwitchHero version={receipts.version} />
-      <LiveComponentsSection />
-      <ReceiptsSection receipts={receipts} />
-      <ClosingSection />
+    <main id="content" tabIndex={-1} className={`workshop ${workshopFonts}`}>
+      <Bench version={figures.version} tests={figures.browserTests} />
+      <StationsSection />
+      <CollectionDesk />
       <HomeMotion />
     </main>
   );

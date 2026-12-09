@@ -4,7 +4,7 @@ import {
   packageRepository,
   pageMetadata,
 } from "@/shared/site-map";
-import { readReleases } from "../model/read-releases";
+import { readReleases } from "@/shared/package-facts";
 import { ReleasePart, releaseId } from "./release-part";
 
 export const changelogMetadata = pageMetadata({

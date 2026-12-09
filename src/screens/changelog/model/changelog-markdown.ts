@@ -1,5 +1,5 @@
 import { groupNotesByFamily } from "./group-notes";
-import type { Note, Release } from "./releases";
+import type { Note, Release } from "@/shared/package-facts";
 
 function noteMarkdown(note: Note) {
   const paragraphs = [note.summary, ...note.details];

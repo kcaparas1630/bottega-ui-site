@@ -26,3 +26,13 @@ test("lists every family with its plain-text page", () => {
     "- [Field and TextInput](https://example.com/docs/field.md):",
   );
 });
+
+test("names what the package does not do before the first step", () => {
+  const limitsAt = markdown.indexOf("## What it does not do");
+
+  expect(limitsAt).toBeGreaterThan(0);
+  expect(limitsAt).toBeLessThan(markdown.indexOf("## Install the package."));
+  expect(markdown).toContain(
+    "- No built-in dark mode: It ships one theme. A dark look is yours to make with tokens.",
+  );
+});

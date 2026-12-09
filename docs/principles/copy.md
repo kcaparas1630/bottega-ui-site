@@ -31,7 +31,9 @@ Only rules that need a reviewer's judgment are written here. They apply the glos
 4. What can't it do?
 5. How do I start?
 
-**We don't want**: a section that is there because landing pages have one, however well it is written. Philosophy, the problem essay, upgrade mechanics, comparisons and the story belong to other pages or to later.
+The home page asks them as a workshop (ADR 0002): the hero answers 1 and 2, the stations answer 3, and the collection desk answers 4 and 5. A workshop word names a block only when the block is that thing.
+
+**We don't want**: a section that is there because landing pages have one, however well it is written. Philosophy, the problem essay, comparisons and the story belong to other pages or to later. Upgrading gets one station that shows a release note, never the mechanics. A workshop word used only for colour.
 **Checked by**: the review agent.
 
 ## A claim sits beside its proof

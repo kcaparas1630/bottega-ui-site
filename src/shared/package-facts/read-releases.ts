@@ -1,4 +1,4 @@
-import { refuseFactsRecordedForAnotherVersion } from "@/shared/package-facts";
+import { refuseFactsRecordedForAnotherVersion } from "./installed-version";
 import { releases } from "./releases";
 
 export function readReleases() {

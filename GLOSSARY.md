@@ -33,21 +33,9 @@ _Avoid_: Raw page, export
 The list of a family page's sections, beside it on wide screens and folded under its title on narrow ones, marking the section being read.
 _Avoid_: Table of contents, TOC
 
-**Look**:
-How the home page's checkout is drawn: default, as a typical kit draws it, or designed, with the package.
-_Avoid_: Theme, mode
-
-**Live demo**:
-A live component in the home page's live components window, under a short label, loaded when it scrolls near.
-_Avoid_: Specimen (that is a state on a family page)
-
 **Default example**:
 A small drawn scene on the About page beside one of the default look's arguments, such as weeks of work by hand, which plays once its words are read.
 _Avoid_: Specimen (that is a state on a family page), illustration
-
-**Receipt**:
-One of the package's own figures on the home page, such as passing tests, shown instead of testimonials.
-_Avoid_: Stat, metric, social proof
 
 **Token editor**:
 The Make it yours page, where a visitor changes the package's tokens, sees a preview restyle and copies the CSS.
@@ -64,3 +52,31 @@ _Avoid_: Drawer, mobile menu
 **Release note**:
 One change in the package's changelog, filed under the family it changes, with its first sentence as its summary.
 _Avoid_: Entry, changeset (the package's word for the file that becomes a note)
+
+**Commission**:
+One of the four looks on the home page's bench, made from the same components by theme tokens alone, each with a client and a piece such as a table booking.
+_Avoid_: Theme, skin, variant
+
+**Job ticket**:
+The order form above the commission on the home page: the visitor ticks a client, and its fields list what that look is made of.
+_Avoid_: Picker, spec sheet, tag
+
+**Station**:
+One stop of the job on the home page, such as Inspection, holding the evidence for one claim and its stamp.
+_Avoid_: Feature, pillar, reason
+
+**Stamp**:
+The ink mark a station sets once the visitor reaches it, and the Pass mark on the job ticket.
+_Avoid_: Badge, seal
+
+**Collection desk**:
+The home page's close: Get started, the install command and the links onward.
+_Avoid_: CTA, footer
+
+**Receipt**:
+One of the package's own figures, such as browser tests, shown at the Inspection station instead of testimonials.
+_Avoid_: Stat, metric, social proof
+
+**Agent lesson**:
+The Markdown that Teach your agent copies: Getting started, then the `llms.txt` address as the index of every other page. Served at `/agent-lesson.md`.
+_Avoid_: Prompt, brief, briefing

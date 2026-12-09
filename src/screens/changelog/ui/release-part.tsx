@@ -1,5 +1,5 @@
 import { groupNotesByFamily } from "../model/group-notes";
-import type { ReleasePart as Part } from "../model/releases";
+import type { ReleasePart as Part } from "@/shared/package-facts";
 import { ReleaseNote } from "./release-note";
 
 export function releaseId(version: string) {

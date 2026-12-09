@@ -13,6 +13,8 @@ export type Page = {
 
 export const packageRepository = "https://github.com/kcaparas1630/bottega-ui";
 
+export const agentLessonHref = "/agent-lesson.md";
+
 export const packageOnNpm = "https://www.npmjs.com/package/bottega-ui";
 
 export const sitePages: readonly Page[] = [

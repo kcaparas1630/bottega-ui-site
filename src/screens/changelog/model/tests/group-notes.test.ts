@@ -1,5 +1,5 @@
 import { groupNotesByFamily } from "../group-notes";
-import type { Note } from "../releases";
+import type { Note } from "@/shared/package-facts";
 
 function note(commit: string, family: Note["family"]): Note {
   return { commit, family, summary: "", details: [] };

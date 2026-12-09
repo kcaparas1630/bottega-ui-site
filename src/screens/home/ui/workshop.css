@@ -1,0 +1,627 @@
+@property --color-stone-ground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ecece6;
+}
+@property --color-panel-white {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --color-sign-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #171715;
+}
+@property --color-timetable-grey {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #55554e;
+}
+@property --color-ink-edge {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #171715;
+}
+@property --color-line-yellow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f2b90c;
+}
+@property --color-on-yellow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #171715;
+}
+
+.workshop {
+  --paper: #f2b90c;
+  --paper-ink: #171715;
+}
+
+.bench {
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  view-transition-name: bench;
+  transition:
+    --color-stone-ground 700ms var(--settle),
+    --color-panel-white 700ms var(--settle),
+    --color-sign-ink 700ms var(--settle),
+    --color-timetable-grey 700ms var(--settle),
+    --color-ink-edge 700ms var(--settle),
+    --color-line-yellow 700ms var(--settle),
+    --color-on-yellow 700ms var(--settle);
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(bench),
+::view-transition-old(bench) {
+  animation: none;
+}
+::view-transition-old(bench) {
+  z-index: 1;
+}
+::view-transition-new(bench) {
+  z-index: 2;
+  animation: bench-wipe 900ms cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+@keyframes bench-wipe {
+  from {
+    clip-path: circle(0 at var(--wipe-x, 50%) var(--wipe-y, 50%));
+  }
+  to {
+    clip-path: circle(160vmax at var(--wipe-x, 50%) var(--wipe-y, 50%));
+  }
+}
+
+.bench-number {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .bench-number {
+    display: block;
+    position: absolute;
+    left: -0.05em;
+    bottom: -0.2em;
+    font-family: var(--workshop-stencil), var(--font-house);
+    font-weight: 800;
+    font-size: min(27vw, 46svh);
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    color: var(--color-sign-ink);
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+.bench-rise {
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+.bench-rise > span {
+  display: block;
+  animation: bench-rise 900ms var(--settle) both;
+}
+@keyframes bench-rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+.bench-enter {
+  animation: bench-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bench-enter--2 {
+  animation-delay: 180ms;
+}
+.bench-enter--3 {
+  animation-delay: 260ms;
+}
+.bench-enter--4 {
+  animation-delay: 340ms;
+}
+@keyframes bench-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(3px);
+  }
+}
+
+.bench-piece {
+  position: relative;
+  display: grid;
+  border-top-style: dashed;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.bench-piece::before,
+.bench-piece::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-ink-edge);
+  border-radius: 50%;
+  background: var(--color-stone-ground);
+}
+.bench-piece::before {
+  left: -12px;
+  clip-path: inset(0 0 0 50%);
+}
+.bench-piece::after {
+  right: -12px;
+  clip-path: inset(0 50% 0 0);
+}
+.bench-piece-slot {
+  grid-area: 1 / 1;
+  align-self: center;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 220ms ease-out,
+    visibility 0s 220ms;
+}
+.bench-piece-slot[data-on] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 600ms var(--settle) 180ms;
+}
+
+.job-ticket {
+  position: relative;
+  z-index: 1;
+  border: 2px solid var(--paper-ink);
+  border-bottom: 0;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.job-ticket-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-left: 0.9rem;
+  border-bottom: 2px solid var(--paper-ink);
+  font-family: var(--workshop-stencil), var(--font-house);
+  font-weight: 800;
+  font-size: 1.375rem;
+}
+.job-ticket-title {
+  font: inherit;
+}
+.job-ticket-number {
+  margin-left: auto;
+}
+.job-ticket-play {
+  min-height: 2.75rem;
+  min-width: 4.75rem;
+  padding: 0 0.9rem;
+  border-left: 2px solid var(--paper-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.job-ticket-play:hover {
+  background: var(--paper-ink);
+  color: var(--paper);
+}
+.job-ticket-play:focus-visible,
+.tick:has(.tick-input:focus-visible) {
+  outline: 3px solid var(--paper-ink);
+  outline-offset: -5px;
+}
+.job-ticket-body {
+  position: relative;
+  display: grid;
+  gap: 0.6rem 1.5rem;
+  padding: 0.7rem 0.9rem 0.9rem;
+}
+@media (min-width: 640px) {
+  .job-ticket-body {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.6rem 2rem;
+    padding-right: 7.5rem;
+  }
+}
+.ticket-label,
+.ticket-field dt {
+  font-size: 14px;
+  font-weight: 700;
+}
+.job-ticket-clients {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: start;
+  gap: 0 1rem;
+}
+.job-ticket-clients legend {
+  float: left;
+  grid-column: 1 / -1;
+}
+.tick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding-right: 0.25rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tick-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.tick-box {
+  position: relative;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--paper-ink);
+  transition: background 160ms ease-out;
+}
+.tick-box::after {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.05rem;
+  width: 0.4rem;
+  height: 0.75rem;
+  border: solid var(--paper);
+  border-width: 0 3px 3px 0;
+  rotate: 45deg;
+  scale: 0;
+  transition: scale 220ms cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+.tick:hover .tick-box {
+  background: color-mix(in srgb, var(--paper-ink) 25%, transparent);
+}
+.tick-input:checked + .tick-box {
+  background: var(--paper-ink);
+}
+.tick-input:checked + .tick-box::after {
+  scale: 1;
+}
+
+.ticket-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 0.45rem 1rem;
+}
+.ticket-field {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  padding-bottom: 0.2rem;
+  border-bottom: 1.5px solid currentColor;
+}
+.ticket-field--wide {
+  grid-column: 1 / -1;
+}
+.ticket-field dd {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.paint-strip {
+  display: inline-flex;
+  vertical-align: -0.15em;
+  border: 1.5px solid currentColor;
+}
+.paint-strip i {
+  display: block;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+@media (max-width: 639px) {
+  .ticket-fields {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-right: 6rem;
+  }
+  .ticket-field--wide,
+  .ticket-fields .ticket-field:nth-child(3),
+  .ticket-fields .ticket-field:last-child {
+    display: none;
+  }
+  .job-ticket-clients {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.stamp {
+  width: 6.5rem;
+  rotate: -12deg;
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 3;
+  mix-blend-mode: multiply;
+}
+.stamp text {
+  fill: var(--paper-ink);
+  stroke: none;
+  font-family: var(--workshop-stencil), var(--font-house);
+  font-weight: 800;
+}
+.stamp-word {
+  font-size: 30px;
+}
+.stamp-line {
+  font-size: 23px;
+}
+.stamp--ticket {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.5rem;
+  z-index: 3;
+  animation: stamp-land 420ms cubic-bezier(0.2, 1.4, 0.4, 1) 1000ms both;
+}
+@media (max-width: 639px) {
+  .stamp--ticket {
+    width: 5.5rem;
+    right: 0.4rem;
+    bottom: 0.4rem;
+  }
+}
+@keyframes stamp-land {
+  from {
+    opacity: 0;
+    scale: 2.2;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+.job-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  width: fit-content;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid var(--paper-ink);
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+}
+.job-line-number {
+  font-family: var(--workshop-stencil), var(--font-house);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.route {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--workshop-stencil), var(--font-house);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+.route li {
+  display: flex;
+  align-items: center;
+}
+.route li + li::before {
+  content: "→";
+  margin: 0 0.6em;
+  font-family: var(--font-house);
+}
+.route a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 160ms;
+}
+.route a:hover {
+  text-decoration-color: currentColor;
+}
+@media (max-width: 639px) {
+  .route {
+    flex-direction: column;
+  }
+  .route li + li::before {
+    content: "↓";
+    margin: 0 0.6em 0 0;
+  }
+}
+
+.perforation,
+.station {
+  background-image: radial-gradient(
+    circle,
+    currentColor 2.5px,
+    transparent 3px
+  );
+  background-size: 16px 6px;
+  background-repeat: repeat-x;
+}
+.perforation {
+  height: 6px;
+}
+.station {
+  display: grid;
+  gap: 1.5rem 3rem;
+  padding: 3rem 0 3.5rem;
+}
+@media (min-width: 768px) {
+  .station {
+    grid-template-columns: clamp(9rem, 17vw, 15rem) minmax(0, 1fr);
+  }
+}
+.station-mark {
+  position: relative;
+  align-self: start;
+  width: fit-content;
+}
+.station-number {
+  display: block;
+  font-family: var(--workshop-stencil), var(--font-house);
+  font-weight: 800;
+  font-size: clamp(6rem, 15vw, 13rem);
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+}
+.station-name {
+  font-family: var(--workshop-stencil), var(--font-house);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1;
+}
+.station-stamp {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -2.4rem;
+}
+@media (max-width: 639px) {
+  .station-stamp {
+    right: auto;
+    bottom: -0.75rem;
+    left: 8rem;
+  }
+}
+.station-stamp .stamp {
+  width: clamp(5.5rem, 9vw, 7.5rem);
+  opacity: 0;
+}
+.station-stamp[data-landed] .stamp {
+  opacity: 1;
+  animation: stamp-land 420ms cubic-bezier(0.2, 1.4, 0.4, 1) 250ms both;
+}
+
+.receipts {
+  display: grid;
+  gap: 1.25rem 2rem;
+}
+@media (min-width: 640px) {
+  .receipts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .receipts--one {
+    grid-template-columns: 1fr;
+  }
+}
+.receipts .ticket-field {
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom-width: 2px;
+}
+.receipts .ticket-field dd {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: normal;
+}
+.receipts .ticket-field--receipt dd {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.radio-levels {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 4rem;
+}
+.radio-levels span {
+  flex: 1;
+  height: 100%;
+  background: var(--color-line-yellow);
+  transform-origin: bottom;
+  animation: radio-level 1100ms ease-in-out 4 alternate both;
+}
+@keyframes radio-level {
+  from {
+    transform: scaleY(0.15);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bench,
+  .bench-piece-slot,
+  .bench-piece-slot[data-on],
+  .tick-box,
+  .tick-box::after,
+  .route a {
+    transition: none;
+  }
+  .bench-rise > span,
+  .bench-enter,
+  .stamp--ticket,
+  .station-stamp[data-landed] .stamp,
+  ::view-transition-new(bench) {
+    animation: none;
+  }
+  .radio-levels span {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+}
+
+@media (max-width: 639px) {
+  .ticket-field dd {
+    white-space: normal;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 820px) {
+  .stamp--ticket {
+    width: 5.5rem;
+    right: 0.4rem;
+    bottom: 0.3rem;
+  }
+  .bench {
+    padding-block: 1.25rem;
+  }
+  .job-ticket-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+    padding-block: 0.5rem 0.6rem;
+  }
+  .job-ticket-clients {
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: 0 1.25rem;
+  }
+  .tick {
+    min-height: 2.5rem;
+  }
+  .ticket-fields {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 0.4rem 2rem;
+  }
+  .ticket-field--wide,
+  .ticket-fields .ticket-field:last-child {
+    display: none;
+  }
+  .bench-piece {
+    padding: 1.25rem 1.5rem;
+  }
+  .bench-piece-slot .gap-6,
+  .bench-piece-slot .gap-7 {
+    row-gap: 1rem;
+  }
+}
