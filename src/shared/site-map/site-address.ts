@@ -2,6 +2,8 @@ type Environment = Readonly<Record<string, string | undefined>>;
 
 const localServer = "http://localhost:3000";
 
+const siteDomain = "https://bottega-ui.dev";
+
 function withoutTrailingSlash(address: string) {
   return address.endsWith("/") ? address.slice(0, -1) : address;
 }
@@ -9,9 +11,7 @@ function withoutTrailingSlash(address: string) {
 function configuredAddress(environment: Environment) {
   if (environment.SITE_ADDRESS) return environment.SITE_ADDRESS;
 
-  const productionDomain = environment.VERCEL_PROJECT_PRODUCTION_URL;
-
-  return productionDomain ? `https://${productionDomain}` : localServer;
+  return environment.VERCEL ? siteDomain : localServer;
 }
 
 export function siteAddressFrom(environment: Environment) {

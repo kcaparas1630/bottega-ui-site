@@ -68,7 +68,6 @@ Constraints:
 
 Open decisions:
 
-- The domain. The author will buy one; until then the site uses a temporary address, given as `kcaparas.bottega-ui.dev`, to be confirmed.
 - A drag-and-drop canvas for composing screens from the components, with a properties panel. Planned after the token editor, not in the first version.
 
 ## Brand Commitments
