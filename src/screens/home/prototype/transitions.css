@@ -410,3 +410,49 @@
     transform: scaleY(0.6);
   }
 }
+
+/* Round 3 fixes after the critique. */
+/* The site's own Get started link sits on the look's primary colour, so
+   its label takes the colour the theme pairs with that primary. */
+.proto-show .group\/start {
+  color: var(--color-on-yellow);
+  border-color: var(--color-ink-edge);
+}
+.proto-look {
+  position: relative;
+  overflow: hidden;
+}
+.proto-look:focus-visible {
+  outline: 3px solid var(--color-sign-ink);
+  outline-offset: 3px;
+}
+.proto-look--quiet {
+  border-style: dashed;
+}
+/* The look on show counts down along its bottom edge while the show plays. */
+.proto-look[data-timed]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background: var(--color-on-yellow);
+  transform-origin: left;
+  animation: proto-hold var(--hold, 5200ms) linear both;
+}
+@keyframes proto-hold {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proto-look[data-timed]::after {
+    animation: none;
+  }
+}
+.proto-close-actions .group\/start {
+  background: var(--color-sign-ink);
+  color: var(--color-panel-white);
+}

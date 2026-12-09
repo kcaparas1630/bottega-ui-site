@@ -10,6 +10,12 @@ const fontFamilies = {
 
 const themes: { key: string; name: string; made: string; theme: Theme }[] = [
   {
+    key: "house",
+    name: "House",
+    made: "The look it ships with. A ticket desk: Stepper, Radio, Switch, Button.",
+    theme: {},
+  },
+  {
     key: "night",
     name: "Low Tide FM",
     made: "A radio app. Tabs, List, Switch, Button.",
@@ -38,7 +44,7 @@ const themes: { key: string; name: string; made: string; theme: Theme }[] = [
     theme: {
       text: { colour: "#2b2350", mutedColour: "#5f578f", fontFamily: "round" },
       background: { page: "#e6e0ff", panel: "#ffffff" },
-      border: { colour: "#2b2350", radius: 12 },
+      border: { colour: "#2b2350", radius: 8 },
       colours: { primary: "#6c4cff", error: "#c2255c" },
     },
   },
@@ -50,6 +56,7 @@ export const looks = themes.map(({ theme, ...look }) => {
 
   return {
     ...look,
+    theme,
     variables: result.variables,
     tokens: Object.keys(result.variables).length,
   };

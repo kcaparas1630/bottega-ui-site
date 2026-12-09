@@ -60,13 +60,13 @@ function Tracks({ tracks }: { tracks: typeof queue }) {
 }
 
 export function NightScene() {
+  const [tuned, setTuned] = useState(false);
+
   return (
     <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
       <div className="grid content-between gap-6">
         <div className="grid gap-3">
-          <p className="text-sm font-bold tracking-[0.2em] text-line-yellow uppercase">
-            On air · 104.6
-          </p>
+          <p className="text-base font-bold text-line-yellow">On air, 104.6</p>
           <p className="text-[clamp(2.5rem,5vw,4.25rem)] leading-[0.9] font-extrabold tracking-[-0.04em] uppercase">
             Low
             <br />
@@ -103,8 +103,14 @@ export function NightScene() {
         />
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Switch label="Crossfade" defaultChecked />
-          <Button variant="primary" forward>
-            Tune in
+          <Button
+            variant="primary"
+            forward={!tuned}
+            onClick={() => {
+              setTuned(!tuned);
+            }}
+          >
+            {tuned ? "Listening. Stop" : "Tune in"}
           </Button>
         </div>
       </div>
@@ -120,6 +126,7 @@ const parties = [
 
 export function MaisonScene() {
   const [party, setParty] = useState("2");
+  const [held, setHeld] = useState(false);
 
   return (
     <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
@@ -138,6 +145,7 @@ export function MaisonScene() {
         className="grid content-start gap-5"
         onSubmit={(event) => {
           event.preventDefault();
+          setHeld(true);
         }}
       >
         <div className="grid gap-x-5 gap-y-1 sm:grid-cols-2">
@@ -155,13 +163,17 @@ export function MaisonScene() {
           </Field>
         </div>
         <RadioGroup legend="Sitting" defaultValue="2030">
-          <Radio value="1900" label="19:00" help="Two tables left" />
-          <Radio value="2030" label="20:30" help="By the window" />
+          <Radio value="1900" label="19:00, two tables left" />
+          <Radio value="2030" label="20:30, by the window" />
         </RadioGroup>
-        <Checkbox label="A table on the terrace" help="Weather allowing" />
-        <Button type="submit" variant="primary" forward className="w-fit">
-          Reserve the table
-        </Button>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Button type="submit" variant="primary" forward={!held}>
+            {held ? "Table held" : "Reserve the table"}
+          </Button>
+          <p role="status" className="text-base font-bold text-timetable-grey">
+            {held ? "We will keep it for ten minutes." : ""}
+          </p>
+        </div>
       </form>
     </div>
   );
@@ -221,6 +233,49 @@ export function BloomScene() {
             }}
           >
             Next part
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const desk = ["Ticket", "Seat", "Pay"];
+
+export function HouseScene() {
+  const [step, setStep] = useState(0);
+  const last = step === desk.length - 1;
+
+  return (
+    <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
+      <div className="grid content-between gap-6">
+        <p className="text-[clamp(2.5rem,5vw,4.25rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
+          Line 4
+          <br />
+          to the
+          <br />
+          harbour.
+        </p>
+        <p className="w-fit bg-line-yellow px-3 py-1.5 text-lg font-extrabold text-on-yellow">
+          Departs 14:32, platform 2
+        </p>
+      </div>
+      <div className="grid content-start gap-6">
+        <Stepper steps={desk} current={step} label="Buying a ticket" />
+        <RadioGroup legend="Ticket" defaultValue="single">
+          <Radio value="single" label="Single, €3.20" />
+          <Radio value="return" label="Return, €5.80" />
+        </RadioGroup>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Switch label="Quiet coach" />
+          <Button
+            variant="primary"
+            forward={!last}
+            onClick={() => {
+              setStep(last ? 0 : step + 1);
+            }}
+          >
+            {last ? "Start again" : "Continue"}
           </Button>
         </div>
       </div>

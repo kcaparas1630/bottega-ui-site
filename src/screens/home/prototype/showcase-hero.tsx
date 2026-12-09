@@ -1,14 +1,15 @@
 "use client";
 
 // PROTOTYPE round 3, throw away. The reopened hero: the first screen is the
-// proof. Three small apps share one package; picking a look re-skins the
+// proof. Four small apps share one package; picking a look re-skins the
 // whole hero (ground, type, corners, every component) through the theme
-// tokens alone. It plays by itself until someone touches it.
+// tokens alone. It opens on the house look, plays through the others once,
+// and stops when someone takes over.
 import { Fraunces, JetBrains_Mono, Nunito } from "next/font/google";
 import { useEffect, useState } from "react";
 import { InstallActions } from "../ui/install-actions";
 import { looks } from "./looks";
-import { BloomScene, MaisonScene, NightScene } from "./scenes";
+import { BloomScene, HouseScene, MaisonScene, NightScene } from "./scenes";
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
@@ -27,28 +28,58 @@ const round = Nunito({
   display: "swap",
 });
 
-const scenes = [NightScene, MaisonScene, BloomScene];
-const holdFor = 5200;
+const scenes = [HouseScene, NightScene, MaisonScene, BloomScene];
+const firstHold = 2600;
+const hold = 5200;
 
 export function ShowcaseHero({ version }: { version: string }) {
   const [at, setAt] = useState(0);
-  const [taken, setTaken] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [resting, setResting] = useState(false);
+  const [started, setStarted] = useState(false);
   const look = looks[at];
+  const wait = started ? hold : firstHold;
 
   useEffect(() => {
-    if (taken || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      if (document.documentElement.dataset.protoActive !== "H") return;
-      setAt((now) => (now + 1) % looks.length);
-    }, holdFor);
+    setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (!playing || resting) return;
+    const timer = window.setTimeout(() => {
+      const shown =
+        document.documentElement.dataset.protoActive === "H" &&
+        window.scrollY < 320;
+      if (!shown) {
+        setResting(true);
+
+        return;
+      }
+      const next = (at + 1) % looks.length;
+      setStarted(true);
+      setAt(next);
+      if (next === 0) setPlaying(false);
+    }, wait);
 
     return () => {
-      window.clearInterval(timer);
+      window.clearTimeout(timer);
     };
-  }, [taken]);
+  }, [at, playing, resting, wait]);
 
-  const take = () => {
-    setTaken(true);
+  // Scrolling away rests the show; coming back to the top resumes it.
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY < 320) setResting(false);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const stop = () => {
+    setPlaying(false);
   };
 
   return (
@@ -56,57 +87,99 @@ export function ShowcaseHero({ version }: { version: string }) {
       aria-labelledby="claim"
       data-look={look.key}
       style={look.variables}
-      className={`proto-show ${mono.variable} ${serif.variable} ${round.variable} bg-stone-ground px-6 pt-8 pb-12 font-house text-sign-ink md:px-14 lg:grid lg:min-h-[calc(100svh-72px)] lg:content-center lg:pt-10 lg:pb-14`}
-      onPointerDown={take}
-      onKeyDown={take}
+      className={`proto-show ${mono.variable} ${serif.variable} ${round.variable} bg-stone-ground px-6 pt-8 pb-12 font-house text-sign-ink md:px-14 lg:grid lg:min-h-[calc(100svh-72px)] lg:content-center lg:pt-8 lg:pb-10`}
+      onPointerDown={stop}
+      onKeyDown={stop}
+      onFocusCapture={stop}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setResting(true);
+      }}
+      onPointerLeave={() => {
+        setResting(false);
+      }}
     >
-      <div className="mx-auto grid w-full max-w-[92rem] items-end gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-7">
-        <div className="grid gap-3">
-          <h1
-            id="claim"
-            className="text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.9] font-extrabold tracking-[-0.04em] text-balance"
-          >
-            Looks like you made it.
-          </h1>
-          <p className="max-w-[38rem] text-lg leading-relaxed font-medium text-timetable-grey md:text-xl">
-            One package of React components. Change a few tokens and the look is
-            yours. The keyboard, the accessibility and the motion are already
-            done.
-          </p>
-        </div>
-        <div className="order-last grid gap-3 lg:order-none lg:justify-items-end">
+      <div className="mx-auto grid w-full max-w-[92rem] gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <h1
+          id="claim"
+          className="text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-balance lg:col-span-2"
+        >
+          Looks like you made it.
+        </h1>
+        <p className="max-w-[40rem] text-lg leading-relaxed font-medium text-timetable-grey md:text-xl">
+          One package of React components. Change a few tokens and the look is
+          yours. The keyboard and the accessibility are already done.
+        </p>
+        <div className="grid gap-1 lg:justify-items-end">
           <InstallActions tone="stone" />
           <p className="text-sm font-bold text-timetable-grey">
             v{version} ·{" "}
-            <a className="underline underline-offset-4" href="/llms.txt">
+            <a
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+              href="/llms.txt"
+            >
               or hand llms.txt to your agent
             </a>
           </p>
         </div>
 
-        <div className="grid gap-4 lg:col-span-2">
-          <div
-            role="group"
-            aria-label="Look"
-            className="flex flex-wrap items-center gap-2"
-          >
-            {looks.map((option, index) => (
+        <div className="grid gap-3 lg:col-span-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p id="look-label" className="text-base font-extrabold">
+              Same components, four looks
+            </p>
+            <div
+              role="group"
+              aria-labelledby="look-label"
+              className="flex flex-wrap items-center gap-2"
+            >
+              {looks.map((option, index) => (
+                <button
+                  key={option.key}
+                  type="button"
+                  aria-pressed={index === at}
+                  data-timed={
+                    index === at && playing && !resting ? "" : undefined
+                  }
+                  style={
+                    { "--hold": `${String(wait)}ms` } as React.CSSProperties
+                  }
+                  className="proto-look"
+                  onClick={() => {
+                    setAt(index);
+                    stop();
+                  }}
+                >
+                  {option.name}
+                </button>
+              ))}
               <button
-                key={option.key}
                 type="button"
-                aria-pressed={index === at}
-                className="proto-look"
-                onClick={() => {
-                  setAt(index);
+                className="proto-look proto-look--quiet"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setStarted(true);
+                  setPlaying(!playing);
+                }}
+                onPointerDown={(event) => {
+                  event.stopPropagation();
+                }}
+                onFocus={(event) => {
+                  event.stopPropagation();
+                }}
+                onKeyDown={(event) => {
+                  event.stopPropagation();
                 }}
               >
-                {option.name}
+                {playing ? "Pause" : "Play"}
               </button>
-            ))}
-            <p className="ml-auto hidden text-sm font-bold text-timetable-grey md:block">
-              {look.made} {look.tokens} tokens changed.
-            </p>
+            </div>
           </div>
+          <p className="text-base font-medium text-timetable-grey">
+            {look.made}{" "}
+            {look.tokens === 0
+              ? "No tokens changed."
+              : "Only the theme changed."}
+          </p>
 
           <div className="proto-scene-frame rounded-panel border-2 border-ink-edge bg-panel-white p-5 md:p-8">
             {scenes.map((Scene, index) => (
@@ -120,9 +193,6 @@ export function ShowcaseHero({ version }: { version: string }) {
               </div>
             ))}
           </div>
-          <p className="text-sm font-bold text-timetable-grey md:hidden">
-            {look.made} {look.tokens} tokens changed.
-          </p>
         </div>
       </div>
     </section>
