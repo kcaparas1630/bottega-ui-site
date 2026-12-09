@@ -9,7 +9,8 @@ import { Fraunces, JetBrains_Mono, Nunito } from "next/font/google";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { InstallActions } from "../ui/install-actions";
-import { JobTicket, materialsOf } from "./job-ticket";
+import { setJob } from "./job";
+import { Paints, Stamp, clientOf, faces, pieces } from "./job-ticket";
 import { looks } from "./looks";
 import { BloomScene, HouseScene, MaisonScene, NightScene } from "./scenes";
 
@@ -93,9 +94,7 @@ export function ShowcaseHero({
   // motion is reduced, the tokens morph or swap instead.
   const go = (index: number) => {
     const section = hero.current;
-    const from = section?.querySelectorAll<HTMLElement>(
-      ".proto-look[aria-pressed]",
-    )[index];
+    const from = section?.querySelectorAll<HTMLElement>(".ws-check")[index];
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!section || !from || still || !("startViewTransition" in document)) {
       setAt(index);
@@ -163,43 +162,11 @@ export function ShowcaseHero({
     };
   }, []);
 
-  // transitions.dev 16, tabs sliding: the pill is measured onto the look on
-  // show. The first placement is written without a transition.
-  const group = useRef<HTMLDivElement>(null);
-  const pill = useRef<HTMLSpanElement>(null);
-  const placed = useRef(false);
-
-  useLayoutEffect(() => {
-    const move = () => {
-      const tab = group.current?.querySelector<HTMLElement>(
-        '[aria-pressed="true"]',
-      );
-      const mark = pill.current;
-      if (!tab || !mark) return;
-      const write = () => {
-        mark.style.transform = `translate(${String(tab.offsetLeft)}px, ${String(tab.offsetTop)}px)`;
-        mark.style.width = `${String(tab.offsetWidth)}px`;
-        mark.style.height = `${String(tab.offsetHeight)}px`;
-      };
-      if (placed.current) {
-        write();
-
-        return;
-      }
-      mark.style.transition = "none";
-      write();
-      void mark.offsetWidth;
-      mark.style.transition = "";
-      placed.current = true;
-    };
-    move();
-    const watch = new ResizeObserver(move);
-    if (group.current) watch.observe(group.current);
-
-    return () => {
-      watch.disconnect();
-    };
+  useEffect(() => {
+    setJob(at);
   }, [at]);
+
+  const radius = look.theme.border?.radius ?? 4;
 
   const stop = () => {
     setPlaying(false);
@@ -211,7 +178,7 @@ export function ShowcaseHero({
       aria-labelledby="claim"
       data-look={look.key}
       style={look.variables}
-      className={`proto-show ${mono.variable} ${serif.variable} ${round.variable} bg-stone-ground px-6 pt-8 pb-12 font-house text-sign-ink md:px-14 lg:grid lg:min-h-[calc(100svh-72px)] lg:content-center lg:pt-8 lg:pb-10`}
+      className={`proto-show ws-bench ${mono.variable} ${serif.variable} ${round.variable} bg-stone-ground px-6 pt-8 pb-12 font-house text-sign-ink md:px-14 lg:grid lg:min-h-[calc(100svh-72px)] lg:content-center lg:py-8`}
       onPointerDown={stop}
       onKeyDown={stop}
       onFocusCapture={stop}
@@ -222,26 +189,28 @@ export function ShowcaseHero({
         setResting(false);
       }}
     >
-      <div className="mx-auto grid w-full max-w-[92rem] gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-        <h1
-          id="claim"
-          className="proto-rise text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em]"
-        >
-          <span>Looks like you made it.</span>
-        </h1>
-        <p className="ws-definition proto-enter proto-enter--2">
-          <b>bottega</b>, noun, Italian. A workshop where a master's pieces are
-          made, and where apprentices learn by making them.
-        </p>
-        <p className="proto-enter proto-enter--2 max-w-[40rem] text-lg leading-relaxed font-medium text-timetable-grey md:text-xl">
-          One package of React components. Change a few tokens and the look is
-          yours. The keyboard and the accessibility are already done.
-        </p>
-        <div className="proto-enter proto-enter--3">
-          <div className="grid gap-1 lg:justify-items-end">
+      <span aria-hidden="true" className="ws-poster">
+        0{at + 1}
+      </span>
+      <div className="relative mx-auto grid w-full max-w-[92rem] items-start gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="grid gap-5">
+          <p className="ws-kicker proto-enter">
+            Order form · bottega-ui v{version}
+          </p>
+          <h1
+            id="claim"
+            className="proto-rise text-[clamp(2.75rem,5.2vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.04em]"
+          >
+            <span>Looks like you made it.</span>
+          </h1>
+          <p className="proto-enter proto-enter--2 max-w-[34rem] text-lg leading-relaxed font-medium text-timetable-grey md:text-xl">
+            One package of React components. Commission a look with a few tokens
+            and it is yours. The keyboard and the accessibility are already
+            done.
+          </p>
+          <div className="proto-enter proto-enter--3 grid gap-1">
             <InstallActions tone="stone" />
             <p className="text-sm font-bold text-timetable-grey">
-              v{version} ·{" "}
               <a
                 className="inline-flex min-h-11 items-center underline underline-offset-4"
                 href="/llms.txt"
@@ -252,91 +221,106 @@ export function ShowcaseHero({
           </div>
         </div>
 
-        <div className="proto-enter proto-enter--4 lg:col-span-2">
-          <div className="grid gap-3">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <p id="look-label" className="text-base font-extrabold">
-                Same parts, four commissions
-              </p>
+        <div className="proto-enter proto-enter--4 min-w-0">
+          <div className="ws-docket">
+            <div className="ws-docket-head">
+              <span>Job ticket</span>
+              <span className="ws-no">No. 0{at + 1}</span>
+              <button
+                type="button"
+                className="ws-play"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setStarted(true);
+                  setPlaying(!playing);
+                }}
+                onPointerDown={(event) => {
+                  event.stopPropagation();
+                }}
+                onFocus={(event) => {
+                  event.stopPropagation();
+                }}
+                onKeyDown={(event) => {
+                  event.stopPropagation();
+                }}
+              >
+                <SwapText text={playing ? "Pause" : "Play"} />
+              </button>
+            </div>
+            <div className="ws-docket-body">
               <div
-                ref={group}
                 role="group"
                 aria-labelledby="look-label"
-                className="relative flex flex-wrap items-center gap-2"
+                className="ws-clients"
               >
-                <span
-                  ref={pill}
-                  aria-hidden="true"
-                  className="t-tabs-pill proto-pill"
-                />
+                <p id="look-label" className="ws-label">
+                  Client, tick one
+                </p>
                 {looks.map((option, index) => (
                   <button
                     key={option.key}
                     type="button"
                     aria-pressed={index === at}
-                    data-timed={
-                      index === at && playing && !resting ? "" : undefined
-                    }
-                    style={
-                      { "--hold": `${String(wait)}ms` } as React.CSSProperties
-                    }
-                    className="proto-look"
+                    className="ws-check"
                     onClick={() => {
                       go(index);
                       stop();
                     }}
                   >
-                    <span aria-hidden="true" className="ws-pot">
-                      {Object.values(materialsOf(index)).map((colour) => (
-                        <i key={colour} style={{ background: colour }} />
-                      ))}
-                    </span>
-                    {option.name}
+                    <span aria-hidden="true" className="ws-box" />
+                    {clientOf(index)}
                   </button>
                 ))}
-                <button
-                  type="button"
-                  className="proto-look proto-look--quiet"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    setStarted(true);
-                    setPlaying(!playing);
-                  }}
-                  onPointerDown={(event) => {
-                    event.stopPropagation();
-                  }}
-                  onFocus={(event) => {
-                    event.stopPropagation();
-                  }}
-                  onKeyDown={(event) => {
-                    event.stopPropagation();
-                  }}
-                >
-                  <SwapText text={playing ? "Pause" : "Play"} />
-                </button>
               </div>
-            </div>
-            <p className="text-base font-medium text-timetable-grey xl:hidden">
-              <SwapText
-                text={`${look.made} ${look.tokens === 0 ? "No tokens changed." : "Only the theme changed."}`}
+              <dl className="ws-fields">
+                <div className="ws-field ws-field--wide">
+                  <dt>Piece</dt>
+                  <dd>
+                    <SwapText text={pieces[look.key]} />
+                  </dd>
+                </div>
+                <div className="ws-field">
+                  <dt>Type</dt>
+                  <dd>
+                    <SwapText text={faces[look.key]} />
+                  </dd>
+                </div>
+                <div className="ws-field">
+                  <dt>Corners</dt>
+                  <dd>{radius}px</dd>
+                </div>
+                <div className="ws-field">
+                  <dt>Paint</dt>
+                  <dd>
+                    <Paints index={at} />
+                  </dd>
+                </div>
+                <div className="ws-field">
+                  <dt>By hand</dt>
+                  <dd>Nothing</dd>
+                </div>
+              </dl>
+              <Stamp
+                key={look.key}
+                className="ws-stamp--docket"
+                word="PASS"
+                ring={`INSPECTED IN A REAL BROWSER · ${String(tests)} TESTS ·`}
+                small={`v${version}`}
+                label={`Inspected: ${String(tests)} browser tests, version ${version}`}
               />
-            </p>
-
-            <div className="grid items-start gap-x-8 gap-y-10 xl:grid-cols-[minmax(0,1fr)_17.5rem]">
-              <div className="proto-enter-frame proto-scene-frame rounded-panel border-2 border-ink-edge bg-panel-white p-5 md:p-8">
-                {scenes.map((Scene, index) => (
-                  <div
-                    key={looks[index].key}
-                    className="proto-scene"
-                    data-on={index === at ? "" : undefined}
-                    inert={index !== at}
-                  >
-                    <Scene />
-                  </div>
-                ))}
-              </div>
-              <JobTicket index={at} version={version} tests={tests} />
             </div>
+          </div>
+          <div className="proto-enter-frame proto-scene-frame ws-piece rounded-panel border-2 border-ink-edge bg-panel-white p-5 md:p-8">
+            {scenes.map((Scene, index) => (
+              <div
+                key={looks[index].key}
+                className="proto-scene"
+                data-on={index === at ? "" : undefined}
+                inert={index !== at}
+              >
+                <Scene />
+              </div>
+            ))}
           </div>
         </div>
       </div>
