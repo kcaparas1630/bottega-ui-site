@@ -3,6 +3,7 @@ import { TeachAgentButton } from "@/features/teach-agent";
 import { DocumentationPager } from "@/widgets/documentation-page";
 import { introduction, steps } from "../model/steps";
 import { FamilyIndex } from "./family-index";
+import { LimitsList } from "./limits-list";
 import { Step } from "./step";
 
 export const gettingStartedMetadata = pageMetadata({
@@ -29,6 +30,8 @@ export function GettingStartedScreen() {
           <TeachAgentButton />
         </div>
       </header>
+
+      <LimitsList />
 
       {steps.map((step) => (
         <Step key={step.id} step={step} />

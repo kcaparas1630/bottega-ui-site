@@ -1,3 +1,4 @@
+import { limits } from "@/shared/package-facts";
 import { markdownOf } from "@/shared/rich-text";
 import { componentsOf, familyHref, families } from "@/shared/site-map";
 import { introduction, type Step, steps } from "./steps";
@@ -20,10 +21,18 @@ function familyIndexMarkdown(origin: string, version: string) {
   return [`## What is in version ${version}`, lines.join("\n")];
 }
 
+function limitsMarkdown() {
+  return [
+    "## What it does not do",
+    limits.map((limit) => `- ${limit.title}: ${limit.detail}`).join("\n"),
+  ];
+}
+
 export function gettingStartedMarkdown(origin: string, version: string) {
   const blocks = [
     "# Getting started",
     introduction,
+    ...limitsMarkdown(),
     ...steps.flatMap((step) => stepMarkdown(step, origin)),
     ...familyIndexMarkdown(origin, version),
   ];

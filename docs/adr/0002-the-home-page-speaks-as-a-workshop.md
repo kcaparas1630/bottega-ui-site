@@ -4,7 +4,7 @@ The home page drew a line between a default kit and the package. It showed what 
 
 - The home page is a workshop, which is what _bottega_ means. The visitor is a client commissioning a piece. The page may use the workshop's words as the names of what it shows: commission, job ticket, station, stamp, collection.
 - A workshop word is a label only when the block is that thing. The job ticket lists what a look is made of; a station holds the evidence for one claim; a stamp marks a station the visitor has reached. A workshop word used for colour alone is cut.
-- The sections still answer the five questions in `docs/principles/copy.md`. The hero answers "What is it?" and "Show me." The stations answer "Does it hold up?" The collection desk answers "How do I start?" The limits, which answer "What can't it do?", are in `llms.txt`, not on the home page.
+- The sections still answer the five questions in `docs/principles/copy.md`. The hero answers "What is it?" and "Show me." The stations answer "Does it hold up?" The collection desk answers "How do I start?" The limits, which answer "What can't it do?", are on Getting started, before the first step, and in `llms.txt`, not on the home page.
 - Upgrading earns one station, Repairs, because staying current after install is part of whether the package holds up. It holds one release note and a link, not the mechanics.
 - Every claim still sits beside its proof, every figure is read from the package facts, and the six tells stay banned. Comparisons with other libraries stay off.
 
