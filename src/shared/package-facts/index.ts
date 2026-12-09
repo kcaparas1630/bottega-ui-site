@@ -16,3 +16,11 @@ export {
   type ScreenReaderCheck,
 } from "./hand-checks";
 export { wcagCriterionNames } from "./wcag-criteria";
+export { readReleases } from "./read-releases";
+export {
+  everythingElse,
+  type Note,
+  type NoteFamily,
+  type Release,
+  type ReleasePart,
+} from "./releases";

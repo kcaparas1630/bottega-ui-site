@@ -17,9 +17,9 @@ export function useCopy() {
     [],
   );
 
-  const copy = (text: string) => {
+  const settle = (writing: Promise<void>) => {
     window.clearTimeout(backToIdle.current);
-    navigator.clipboard.writeText(text).then(
+    writing.then(
       () => {
         setState("copied");
         backToIdle.current = window.setTimeout(() => {
@@ -32,5 +32,23 @@ export function useCopy() {
     );
   };
 
-  return [state, copy] as const;
+  const copy = (text: string) => {
+    settle(navigator.clipboard.writeText(text));
+  };
+
+  const copyWhenLoaded = (text: Promise<string>) => {
+    settle(
+      "ClipboardItem" in window
+        ? navigator.clipboard.write([
+            new ClipboardItem({
+              "text/plain": text.then(
+                (loaded) => new Blob([loaded], { type: "text/plain" }),
+              ),
+            }),
+          ])
+        : text.then((loaded) => navigator.clipboard.writeText(loaded)),
+    );
+  };
+
+  return [state, copy, copyWhenLoaded] as const;
 }

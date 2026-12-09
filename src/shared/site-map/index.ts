@@ -13,6 +13,7 @@ export { findPages } from "./find-pages";
 export { isCurrentPage, isCurrentSection } from "./is-current-page";
 export { pageNeighbours } from "./page-neighbours";
 export {
+  agentLessonHref,
   descriptionOf,
   packageOnNpm,
   packageRepository,

@@ -1,7 +1,7 @@
 export const limits = [
   {
-    title: "No dark theme yet",
-    detail: "There is one theme. A dark one has not been designed.",
+    title: "No built-in dark mode",
+    detail: "It ships one theme. A dark look is yours to make with tokens.",
   },
   {
     title: "React and Tailwind CSS v4 only",

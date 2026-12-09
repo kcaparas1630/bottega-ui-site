@@ -1,40 +1,97 @@
 import { expect, test } from "@playwright/test";
 
-test("the home page's first paint holds the designed checkout", async ({
+test("the first paint holds the house commission with its ticket", async ({
   request,
 }) => {
   const html = await (await request.get("/")).text();
 
-  expect(html).toContain("This checkout, with bottega-ui");
-  expect(html).not.toContain("This checkout, with a default kit");
+  expect(html).toContain('data-commission="house"');
+  expect(html).toContain("Line 4");
+  expect(html).toContain("A ticket desk");
 });
 
-test("the hero starts on Designed, and the keyboard flips it to Default and back", async ({
+test("the client choice is one radio group, and the keyboard changes the commission", async ({
   page,
 }) => {
   await page.goto("/");
 
-  const lookSwitch = page.getByRole("switch", {
-    name: "Show the checkout designed with bottega-ui",
-  });
-  const heroWindow = page.locator("[data-hero-window]");
+  const house = page.getByRole("radio", { name: "The house" });
+  const radio = page.getByRole("radio", { name: "Low Tide FM" });
+  const bench = page.locator("[data-commission]");
 
-  await expect(lookSwitch).toBeChecked();
-  await expect(heroWindow).toContainText("This checkout, with bottega-ui");
+  await expect(house).toBeChecked();
+  await house.focus();
+  await page.keyboard.press("ArrowDown");
 
-  await lookSwitch.focus();
-  await page.keyboard.press("Space");
-
-  await expect(lookSwitch).not.toBeChecked();
-  await expect(heroWindow).toContainText("This checkout, with a default kit");
+  await expect(radio).toBeChecked();
+  await expect(bench).toHaveAttribute("data-commission", "radio");
+  await expect(page.locator(".job-ticket")).toContainText("JetBrains Mono");
+  await expect(page.locator(".job-line").first()).toContainText("Low Tide FM");
   await expect(
-    page.locator('[data-look="default"]').getByRole("button").first(),
+    page.getByRole("tab", { name: "Queue", exact: true }),
   ).toBeVisible();
+});
 
-  await page.keyboard.press("Space");
+test("only the commission on the bench can be reached", async ({ page }) => {
+  await page.goto("/");
 
-  await expect(lookSwitch).toBeChecked();
-  await expect(heroWindow).toContainText("This checkout, with bottega-ui");
+  await expect(
+    page.getByRole("button", { name: "Reserve the table" }),
+  ).toHaveCount(0);
+  await page.locator("label", { hasText: "Maison Verte" }).click();
+  await expect(
+    page.getByRole("button", { name: "Reserve the table" }),
+  ).toBeVisible();
+});
+
+test("the bench keeps its height whichever commission is on it", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const piece = page.locator(".bench-piece");
+  const heights = [];
+
+  for (const client of ["The house", "Low Tide FM", "Maison Verte", "Bloom"]) {
+    await page.locator("label", { hasText: client }).click();
+    heights.push(await piece.evaluate((element) => element.offsetHeight));
+  }
+
+  expect(new Set(heights).size).toBe(1);
+});
+
+test.describe("with reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("the commissions do not play by themselves", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForTimeout(3200);
+
+    await expect(page.locator("[data-commission]")).toHaveAttribute(
+      "data-commission",
+      "house",
+    );
+    await expect(
+      page.getByRole("button", { name: "Play the four commissions" }),
+    ).toBeVisible();
+  });
+});
+
+test("the commissions play once by themselves, and a click stops them", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const bench = page.locator("[data-commission]");
+
+  await expect(bench).toHaveAttribute("data-commission", "radio", {
+    timeout: 4000,
+  });
+  await page
+    .getByRole("button", { name: "Pause the four commissions" })
+    .click();
+  await page.waitForTimeout(5600);
+  await expect(bench).toHaveAttribute("data-commission", "radio");
 });
 
 test("the hero does not shift while the page loads and hydrates", async ({
@@ -66,51 +123,53 @@ test("the hero does not shift while the page loads and hydrates", async ({
 
 for (const [width, height] of [
   [390, 844],
-  [1366, 850],
+  [1280, 720],
+  [1440, 900],
 ]) {
-  test.describe(`at ${String(width)}×${String(height)} with no JavaScript`, () => {
+  test.describe(`at ${String(width)}×${String(height)}`, () => {
     test.use({ viewport: { width, height }, javaScriptEnabled: false });
 
-    test("the first screen shows the designed checkout", async ({ page }) => {
+    test("the first screen shows the ticket's client choices", async ({
+      page,
+    }) => {
       await page.goto("/");
 
-      const designed = page.locator('[data-look="designed"]');
+      const bloom = await page
+        .getByRole("radio", { name: "Bloom" })
+        .locator("..")
+        .boundingBox();
 
-      await expect(designed).toBeVisible();
-      await expect(
-        designed.getByRole("button", { name: "Continue to payment" }),
-      ).toBeVisible();
+      expect((bloom?.y ?? height) + (bloom?.height ?? 0)).toBeLessThanOrEqual(
+        height,
+      );
     });
   });
 }
 
-test("no generic-kit form appears outside the hero window", async ({
-  page,
-}) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+for (const [width, height] of [
+  [1280, 720],
+  [1440, 900],
+]) {
+  test.describe(`at ${String(width)}×${String(height)}, the piece`, () => {
+    test.use({ viewport: { width, height }, reducedMotion: "reduce" });
 
-  const defaultLooks = page.locator('[data-look="default"]');
+    test("is not cut off by the bottom of the first screen", async ({
+      page,
+    }) => {
+      await page.goto("/");
 
-  await expect(defaultLooks).toHaveCount(
-    await page.locator('[data-hero-window] [data-look="default"]').count(),
-  );
+      const piece = await page.locator(".bench-piece").boundingBox();
 
-  const arialOutsideHero = await page.evaluate(() => {
-    const heroWindow = document.querySelector("[data-hero-window]");
-
-    return [...document.querySelectorAll("main *")].filter(
-      (element) =>
-        !heroWindow?.contains(element) &&
-        getComputedStyle(element).fontFamily.toLowerCase().includes("arial"),
-    ).length;
+      expect((piece?.y ?? 0) + (piece?.height ?? height)).toBeLessThanOrEqual(
+        height,
+      );
+    });
   });
-
-  expect(arialOutsideHero).toBe(0);
-});
+}
 
 for (const [width, height, most] of [
-  [390, 844, Math.ceil(844 * 4.15)],
-  [1366, 850, Math.ceil(850 * 3.12)],
+  [390, 844, Math.ceil(844 * 8)],
+  [1366, 850, Math.ceil(850 * 4.9)],
 ]) {
   test.describe(`at ${String(width)}×${String(height)}, at rest`, () => {
     test.use({ viewport: { width, height }, reducedMotion: "reduce" });

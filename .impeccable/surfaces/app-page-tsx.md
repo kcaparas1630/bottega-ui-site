@@ -1,5 +1,5 @@
 ---
-version: 1
+version: 2
 slug: "app-page-tsx"
 primary_target: "app/page.tsx"
 related_targets: []
@@ -9,26 +9,24 @@ related_targets: []
 
 Scope: the site's home route only. Mode: persuade.
 
-Audience and job: a developer arriving from npm or GitHub, comparing component libraries, who must understand within one screen what bottega-ui is and why it is different, then start. The author is the second visitor, judging the components in use.
+Audience and job: vibe coders who want the package to handle the design, and developers coming from other component libraries who want a complete package (PRODUCT.md). Within one screen they must see that the same components make finished looks that are far apart and their own, then start.
 
-Action: "Get started" (to getting started), with `npm install bottega-ui` copyable beside it. Proof: every component on the page is a live bottega-ui component; numbers come from the package repo; never reviews.
+Action: "Get started" (to Getting started), with `npm install bottega-ui` copyable beside it and "Teach your agent" for their coding agent. Proof: every piece on the bench is live bottega-ui; every figure comes from the package facts; never reviews.
 
-Sections after the hero, in order, each answering one of an early product's five questions (docs/principles/copy.md): one product window of live demos on stone under short labels (Every state: the Gift wrap checkbox in a mixed group; Motion: the three-stop stepper; Tested: the Continue to payment button with its focus and loading states); the receipts on the yellow drench with one upgrade line; the ink close, "Are you ready to make it yours?", holding the limits. The component catalogue lives on the Docs tab, not here.
+Sections, each answering the copy principle's questions through the workshop (ADR 0002): the bench (what it is, show me); the stations Materials, Inspection, Repairs and Apprentices (does it hold up); the collection desk on ink (what it can't do, how to start).
 
-Constraints: the switch and both checkout skins work by keyboard and screen reader; reduced motion makes the re-skin instant; WCAG 2.2 AA. The page loads with the switch on, showing the designed checkout in the first paint. The default skin is a deliberately generic kit, built from plain HTML, never from bottega-ui.
-
-Open: Kent reviews the copy and spacing from the 2026-12-05 cut.
+Constraints: the job ticket's client choice is one radio group, complete by keyboard and screen reader; reduced motion makes the change of commission instant and plays nothing; WCAG 2.2 AA in every commission. The bench opens on the house commission in the first paint.
 
 ## Direction contract
 
-THESIS: You draw the line yourself. One giant, working bottega-ui Switch on an ink stage flips a real checkout between a generic default kit and bottega-ui, so the claim "between default and designed" is something the visitor does, not reads. It refuses the scattered-specimen hero and any static before-and-after picture.
+THESIS: The visitor commissions a look. A flat yellow job ticket above a live piece lets them tick one of four clients, and the whole bench re-skins through theme tokens alone. The job then travels the page, collecting a stamp at each station. It refuses the craft costume (wood, kraft, tilted tags) and the default-versus-designed hero it replaces.
 
-OWN-WORLD: The package's house language, on a bold stage (Kent's "bold stage, strict pieces"): Sign Ink grounds the hero and closing sections; Line Yellow is spent at sculpture scale on the switch, on the forward action, and once as a drench behind the receipts' numerals; Stone Ground and Panel White carry the selling sections; Schibsted Grotesk at 800 for display. The components themselves stay exactly as DESIGN.md designs them. Playful touches come from one sticker set at an angle, never from extra colours.
+OWN-WORLD: The house language on a workshop floor: ink top bar and ink collection desk, Stone Ground stations, Line Yellow as the workshop's paper, Sign Ink stamps, Saira Stencil for job numbers and station names, system monospace for the ticket's data.
 
-STORY: The visitor reads the claim, flips the switch, sees the designed checkout, flips to Default to see what the package replaces, tries the live demos, reads the receipts and the limits, then presses Get started or copies the install command.
+STORY: The visitor reads the claim, watches the bench play through four commissions or ticks one, reads the ticket, follows the job through the stations and its stamps, and collects the order: Get started, the install command, or Teach your agent.
 
-FIRST VIEWPORT: An ink top bar (wordmark left, links centred, GitHub outlined right). On the ink stage, the left half holds "We draw the line." at billboard scale, the subline, one line of description, Get started and the copyable install command. The right half holds the giant switch (about a third of the screen wide, on arrival set to Designed) with the version sticker on its corner and "Default / Designed" with the hint "Switch to Default to see the same checkout with a default kit." beneath. A live checkout framed as an app window starts at the bottom edge.
+FIRST VIEWPORT: Ink top bar. On the bench, left: "Looks like you made it.", one paragraph, Get started, the install command and Teach your agent. Right: the job ticket over the live piece. The job number at poster scale runs off the bottom-left from lg.
 
-FORM: The switch hero, chosen after a reference round (Playdate's one hero object with Linear's polish), replacing the scattered collection hero; first-round roll seed:2b4c15d30603cb85. Signature interaction: flipping the switch, whose thumb travels with the house travel timing, re-skins the live checkout between designed and default.
+FORM: Chosen from prototype round 5 (branch `ccr-bfae3b9e-lv0f35`, commit `e9faf1f`) after rounds of directions and a reference round. Signature interaction: ticking a client wipes the new commission open from the tick box.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+FINISH: unreviewed and undocumented is unfinished.

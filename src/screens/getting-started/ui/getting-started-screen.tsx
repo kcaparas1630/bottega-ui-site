@@ -1,4 +1,5 @@
 import { descriptionOf, pageMetadata } from "@/shared/site-map";
+import { TeachAgentButton } from "@/features/teach-agent";
 import { DocumentationPager } from "@/widgets/documentation-page";
 import { introduction, steps } from "../model/steps";
 import { FamilyIndex } from "./family-index";
@@ -20,6 +21,13 @@ export function GettingStartedScreen() {
         <p className="text-xl leading-relaxed font-medium text-timetable-grey">
           {introduction}
         </p>
+        <div className="grid gap-2">
+          <p className="text-base font-medium text-timetable-grey">
+            Using a coding agent? Copy this page and the docs index for it in
+            one click.
+          </p>
+          <TeachAgentButton />
+        </div>
       </header>
 
       {steps.map((step) => (

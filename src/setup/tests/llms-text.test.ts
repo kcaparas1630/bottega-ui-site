@@ -20,7 +20,7 @@ test("lists every documentation page as plain text", () => {
 
 test("says what the package does not do yet, from the home page's limits", () => {
   expect(text).toContain(
-    "## Limits\n\n- No dark theme yet: There is one theme.",
+    "## Limits\n\n- No built-in dark mode: It ships one theme.",
   );
 });
 
